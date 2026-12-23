@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>营销雷达 · 郑州行业竞争智能监测台 V4.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:#1c3244;font:14px "Microsoft YaHei UI",sans-serif;overflow:hidden}button,input{font:inherit;color:inherit;border:none;background:none;outline-offset:2px}button{cursor:pointer;padding:0}button:hover,button.active{color:#d82842;background:#fff2f4}canvas{position:absolute;inset:0;touch-action:none}#labels{pointer-events:none}.sheet,nav button{background:white;border-radius:12px;box-shadow:0 3px 14px #17355221,0 0 0 1px #10293308}
+header{position:fixed;left:22px;top:22px;width:min(410px,calc(100% - 44px))}form{height:56px;display:flex;align-items:center;padding:0 8px 0 15px;gap:9px}strong{font-size:17px;white-space:nowrap}input{min-width:0;flex:1;border-left:1px solid #dbe2e8;padding:3px 0 3px 12px}form button{background:#e32e46;color:white;border-radius:9px;width:40px;height:40px}svg{vertical-align:middle}nav{display:flex;gap:7px;margin-top:11px}nav button{font-size:13px;padding:8px 13px;border-radius:22px}
+#results{margin-top:6px;max-height:52vh;overflow:auto}#results button{display:block;width:100%;padding:13px 17px;text-align:left;border-bottom:1px solid #edf0f4}small{color:#6c7f8e}#results small{float:right;margin-left:9px}
+article{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:14px 18px;border-left:5px solid #e32e46}article b{min-width:min(230px,46vw);font-size:17px;display:block;max-width:min(46vw,460px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}article button{float:right;padding:7px;margin-left:12px;border-radius:7px;color:#ce2941}article small{display:block;min-width:min(235px,48vw);margin-top:5px}
+footer,#scale{position:fixed;bottom:9px;font-size:11px;color:#405769;text-shadow:0 0 4px white,0 0 4px white}footer{left:16px;background:#ffffffdc;padding:4px 8px;border-radius:5px}a{color:inherit}#scale{right:22px;text-align:center;border:solid currentColor;border-width:0 2px 2px;padding-bottom:2px}#load{position:fixed;top:47%;width:100%;text-align:center}#tip{position:fixed;background:white;padding:6px 10px;border-radius:6px;pointer-events:none}
+@media(max-width:680px){header{top:10px;left:10px;width:calc(100% - 20px)}aside{top:120px;right:10px}#opts{top:120px;right:62px}nav button{font-size:12px;padding:7px 10px}footer span{display:none}article{padding:10px;font-size:12px}article button{margin-left:2px}article b{font-size:14px}form{gap:6px;padding-left:8px}strong{font-size:14px}input{font-size:13px}}
+</style><style>
+header{z-index:2}#tabs{display:flex;padding:4px;margin-top:10px;gap:3px}#tabs button{flex:1;font-size:14px;font-weight:600;border-radius:9px;height:36px}#tabs .chosen{background:#dc1534;color:white}#key{margin-top:10px;padding:13px 16px;width:300px;font-size:13px}
+#key i{display:block;height:7px;background:linear-gradient(90deg,#ffe2e4,#ff99a4,#f74a5c,#ce0026,#940015);margin:10px 0 4px;border-radius:6px}
+#key div{display:flex;justify-content:space-between}#source{color:#b10d29;float:right}#key small{font-size:11px}#key p{margin:8px 0 0;color:#68727f;font-size:12px}
+#metrics{clear:both;padding-top:10px;line-height:1.55;min-width:310px}
+#metrics strong{font:700 32px Arial;color:#cc0b2a;margin-right:10px}
+#metrics .bar{display:flex;height:6px;border-radius:6px;overflow:hidden;margin:7px 0}
+#metrics .row{display:flex;gap:16px;justify-content:space-between;font-size:12px}
+#metrics em{color:#ad1531;font-size:12px;background:#fff0f2;padding:3px 6px;border-radius:5px;font-style:normal}
+#metrics button{float:none;margin:4px 0 0;padding:4px 0}article{z-index:1}article small{max-width:440px}
+dialog{border:0;border-radius:16px;width:min(450px,92vw);color:#22384b;padding:24px;line-height:1.8}dialog::backdrop{background:#18263255}dialog button{float:right;font-size:19px}
+#tabs[hidden],#metrics[hidden],nav[hidden]{display:none}
+@media(max-width:680px){#key{width:246px;padding:9px 11px}#tabs button{font-size:13px;height:32px}#metrics{min-width:0}#metrics .row{gap:6px;font-size:11px}article{width:94%}body:has(article:not([hidden])) #key p{display:none}#metrics strong{font-size:24px}}
+</style>
+
+<style>
+nav{width:max-content;max-width:100%;white-space:nowrap}nav button{padding:8px 11px}
+@media(max-width:680px){nav{overflow:auto;width:100%;gap:4px}nav button{padding:7px;font-size:11px}#key{width:255px}#metrics small{font-size:10px}article small{max-width:100%}}
+</style><style>
+:root{--ink:#d80732}
+#tools{margin-top:9px;padding:7px;width:100%}
+#topics{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+#topics button{border-radius:7px;padding:8px 2px;font-weight:600;font-size:13px;white-space:nowrap}
+#topics button:before{content:"";display:inline-block;width:8px;height:8px;background:var(--dot);border-radius:50%;margin-right:6px}
+#topics button[aria-pressed=true],#tabs .chosen{background:var(--ink);color:white}
+#topics button[aria-pressed=true]:before{background:white}
+#key{width:100%;margin-top:8px}#source,#metrics strong,article button{color:var(--ink)}article{border-color:var(--ink)}
+#key #ticks{display:flex}#results:not([hidden])~#tools{display:none}
+#metrics strong{font-size:27px}nav button{padding:8px 10px}#metrics{max-width:470px}
+@media(max-width:680px){#topics button{font-size:12px;padding:5px 0}#topics button:before{margin-right:3px;width:6px;height:6px}#metrics strong{font-size:21px}#key{max-width:100%}#key p{font-size:11px}nav button{padding:6px}article{bottom:40px}}
+@media(max-height:630px){nav,#key p{display:none}#tools,#key,#tabs{margin-top:4px}header{top:6px;max-width:340px}#topics button{padding:4px 0;font-size:12px}article{bottom:28px;padding:8px}}
+</style><canvas id="gl"></canvas><canvas id="labels"></canvas><div id="load">正在加载郑州行业竞争智能监测台…</div>
+
+<header><form class="sheet"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#e32e46" stroke-width="2.5"><path d="M26 14A12 12 0 1 1 14 2M21 14A7 7 0 1 1 14 7M14 14 24 4"/><circle cx="14" cy="14" r="2" fill="#e32e46"/></svg><strong>营销雷达</strong><input type="search" id="q" placeholder="搜小区、写字楼、道路" autocomplete="off"><button title="搜索"><svg width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="9" r="6.5"/><path d="M14 14 20 20"/></svg></button></form>
+<div id="results" class="sheet" hidden></div><nav><button>大玉米</button><button>未来路街道</button><button>浅水湾</button><button>正商博雅广场</button><button>全城</button></nav><div class="sheet" id="tabs"><button>城市底图</button><button>小区</button><button>办公区</button><button>街道</button></div>
+<section class="sheet" id="tools"><div id="topics" aria-label="经营专题"></div></section>
+<section class="sheet" id="key" hidden><button id="source">指标说明 ↗</button><b id="metric"></b><i id="gradient"></i><div id="ticks"></div><p id="cap"></p></section>
+</header>
+<article class="sheet" hidden><button id="close" title="取消选中">✕</button><button id="again">看全貌</button><b></b><small></small><div id="metrics" hidden></div></article><dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明 · 模拟演示</strong><p id="explain"></p>
+<p>2024 年 6 月，欢网大数据监测的河南联通家庭宽带份额约为 <b>35%</b>。这是全省第三方监测值。</p>
+<p>地图仅包含模拟经营数据。小区模拟家庭宽带账户，办公区模拟企业宽带账户。份额按联通账户数除以三家账户总数计算。街道只汇总已匹配小区，按账户数加权。</p>
+<p>柱高按当层图例归一化，最高档封顶。街道只汇总家庭宽带样本，流失率、覆盖率按账户数重算。柱宽由楼宇或片区轮廓决定。柱底固定在地图上，密集处可放大查看。没有柱子不代表零份额。</p>
+<small>专题模拟数据不代表运营商实际经营、网络能力或竞品行为。</small></dialog>
+
+<footer>郑州 · 模拟演示 V4.0　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
+<script>/*APP*/</script></html>

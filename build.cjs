@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+const read=n=>fs.readFileSync(n,'utf8')
+const data=n=>read(n+'.json').replace(/</g,'\\u003c')
+const assets=['map','market','geometry','areas'].map((file,i)=>'const '+['data','market','dimensions','sqm'][i]+'='+data(file)+';').join('\n')
+const script=read('map.js').replace('/*MARKET*/',()=>read('market.js').replace('/*TOPICS*/',()=>read('topics.js')))
+fs.writeFileSync('index.html',read('template.html').replace('/*APP*/',()=>[read('three.min.js'),assets,script].join('\n')))
