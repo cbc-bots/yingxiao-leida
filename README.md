@@ -27,7 +27,9 @@ node --experimental-sqlite backend/server.js
 - 本地工作目录浏览 `E:\联通黑客送` 下的文本文件，屏蔽隐藏目录、`.git`、`.data`、`node_modules` 及工作目录以外的符号链接。选择的文件作为项目资料加入当前请求；使用云端模型时，文件内容会发送到你配置的模型服务。模型设置保存在被 Git 忽略的 `.data/model-config.json` 中。
 - 服务启动时会把同级 `xinxi-fuwushang-tongji` 的 README、knowledge 和 samples 文本索引到本地搜索库；添加或更新内容后重启服务即可刷新索引。
 - 舆情部分复用该项目的宽带公开样本和历史关键词统计，并增加可解释的中文关键词规则分析。原项目没有独立的软件情感模型；历史数据只有 89 条可见评论记录，主题词可重叠且未完整翻页。统计会区分当前采集信息与历史本地样本，不推断总体满意率或实时舆情。
-- 雷达的“全平台与本地资料”搜索覆盖已采集 RSS/Atom、公开 JSON、本地舆情资料、地图专题和对话索引。联网内容通过你明确配置的公开来源手动刷新，不会自动抓取任意网页。
+- 信息雷达已接入同机的[声澜舆情监测台](https://github.com/cbc-bots/xinxi-fuwushang-tongji/tree/main/radar)（`radar`）作为舆情监控后台，默认地址为 `http://127.0.0.1:18737`（可通过环境变量 `RADAR_BACKEND_URL` 指定本机回环地址覆盖）。左侧导航「舆情监控后台 ↗」与信息雷达卡片右上角的「打开舆情监控程序 ↗」会直接打开声澜舆情监控程序页面；若后台尚未运行，会先自动在后台拉起再打开，方便现场演示。信息雷达页顶部「声澜舆情监控后台」卡片支持：查看后台与小红书 MCP 连通状态、一键在后台启动本机 `server.py`（隐藏窗口、不自动开浏览器）、按关键词并行实时检索小红书/运营商官网/渠道报价并自动入库、同步声澜后台已累计的监测数据（含主题分布与高频词）。同步或入库后的数据会进入 SQLite `radar_items` 与全文索引，自动参与「舆情分析引擎」规则研判和「新对话」检索引用；渠道报价/官网归入「竞家公开信息」，小红书/抖音等归入「市场信息」，命中政策类关键词的归入「行业政策」。抖音 FeedMCP 付费搜索默认不勾选，勾选时需确认单次费用上限（0.03 美元）且后台已配置 `FEEDMCP_API_KEY`。
+- 声澜后台接入仅允许本机回环地址（`127.0.0.1`/`localhost`），由工作台后端代理调用，不会放宽普通 RSS/JSON 来源禁止访问内网地址的 SSRF 防护；右侧信息源列表中的「声澜舆情后台 · 监测数据」也会随「刷新已配置来源」一起更新。
+- 雷达的“全平台与本地资料”搜索覆盖已采集 RSS/Atom、公开 JSON、声澜后台同步情报、本地舆情资料、地图专题和对话索引。联网内容通过你明确配置的公开来源手动刷新，不会自动抓取任意网页。
 
 ![营销潜力专题预览](frontend/potential.png)
 
@@ -51,7 +53,7 @@ node --experimental-sqlite backend/server.js
 
 ## 开发
 
-- `backend/server.js` 提供本地 HTTP API、SQLite 持久化和运行时页面组装；`backend/sentiment.js` 提供舆情关键词规则分析。
+- `backend/server.js` 提供本地 HTTP API、SQLite 持久化和运行时页面组装；`backend/sentiment.js` 提供舆情关键词规则分析；`backend/shenglan.js` 封装与本机声澜舆情监控后台（`radar`）的连接、字段映射、超时控制与本地后台拉起。新增接口：`GET /api/radar/backend/status`、`POST /api/radar/backend/sync`、`POST /api/radar/backend/search`、`POST /api/radar/backend/start`。
 - `frontend/workbench.js` 管理工作台导航、仪表盘、雷达与检索对话；`frontend/template.html` 为工作台布局，`frontend/map.js` 管理地图与相机，`frontend/market.js` 管理样本与柱状图，`frontend/topics.js` 生成可复现的演示指标。
 - `node build.cjs` 生成 `frontend/index.html` 独立地图演示网页；完整工作台请运行本地服务访问 `http://127.0.0.1:4173`。
 - `frontend/market.json` 包含账户样本、建筑归属和街道映射。`frontend/geometry.json` 保存柱子位置与宽度，`frontend/areas.json` 为近似面积（平方米），均按样本顺序排列。

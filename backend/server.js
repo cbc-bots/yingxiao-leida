@@ -10,6 +10,7 @@ const zlib = require('node:zlib')
 const { spawn } = require('node:child_process')
 const { DatabaseSync } = require('node:sqlite')
 const sentiment = require('./sentiment')
+const shenglan = require('./shenglan')
 
 const ROOT = path.resolve(__dirname, '..')
 const FRONTEND_ROOT = path.join(ROOT, 'frontend')
@@ -437,7 +438,7 @@ function addItem(item, sourceId = null, isDemo = false) {
   const publishedAt = item.publishedAt ? new Date(item.publishedAt) : null
   const published = publishedAt && !Number.isNaN(publishedAt.valueOf()) ? publishedAt.toISOString() : null
   const value = { title, category, sourceName, url, summary: asText(item.summary, 3000), body: asText(item.body, 20000), publishedAt: published }
-  const key = dedupeKey(value)
+  const key = item.dedupeKey ? stableHash(String(item.dedupeKey)) : dedupeKey(value)
   const timestamp = now()
   let result
   if (sourceId) {
@@ -715,10 +716,83 @@ async function searchEnabledExternalSources(query) {
   }))
   return { results: results.slice(0, 20), errors, sourceCount: sources.length }
 }
+async function refreshShenglanFeed(row, query = '') {
+  const fetchedAt = now()
+  try {
+    const params = new URLSearchParams({ limit: '500' })
+    if (query) params.set('q', asText(query, 60))
+    const feed = await shenglan.request(`/api/feed?${params}`, { timeoutMs: 20000 })
+    const entries = (Array.isArray(feed.items) ? feed.items : []).map(shenglan.mapEntry)
+    let count = 0
+    db.exec('BEGIN')
+    try {
+      for (const entry of entries) {
+        const item = addItem(entry, row.id, Boolean(entry.isDemo))
+        if (item) count++
+      }
+      db.exec('COMMIT')
+    } catch (error) { db.exec('ROLLBACK'); throw error }
+    const status = `成功 · ${count} 条（声澜后台同步）`
+    db.prepare('UPDATE radar_sources SET last_fetched_at=?,last_status=?,last_error=NULL,updated_at=? WHERE id=?').run(fetchedAt, status, fetchedAt, row.id)
+    return { sourceId: row.id, status: 'ok', count, total: feed.total || count, stats: feed.stats || null, backend: 'shenglan' }
+  } catch (error) {
+    const message = asText(error.message || '声澜后台同步失败', 400)
+    db.prepare('UPDATE radar_sources SET last_fetched_at=?,last_status=?,last_error=?,updated_at=? WHERE id=?').run(fetchedAt, '失败', message, fetchedAt, row.id)
+    return { sourceId: row.id, status: 'error', error: message, count: 0, backend: 'shenglan' }
+  }
+}
+async function searchShenglanBackend(body = {}) {
+  const q = asText(body.q, 60)
+  if (!q) throw Object.assign(new Error('请输入实时监测关键词'), { status: 400 })
+  const allowedSources = ['xhs', 'official', 'ads', 'dy']
+  const sources = Array.isArray(body.sources) ? [...new Set(body.sources.filter(value => allowedSources.includes(value)))] : ['xhs', 'official', 'ads']
+  if (!sources.length) throw Object.assign(new Error('请至少选择一个搜索来源'), { status: 400 })
+  const result = await shenglan.request('/api/search', { method: 'POST', body: { q, sources, paid: body.paid === true }, timeoutMs: 105000 })
+  const row = seedShenglanSource()
+  const entries = (Array.isArray(result.items) ? result.items : []).map(shenglan.mapEntry)
+  let imported = 0
+  const fetchedAt = now()
+  db.exec('BEGIN')
+  try {
+    for (const entry of entries) {
+      const item = addItem(entry, row.id, Boolean(entry.isDemo))
+      if (item) imported++
+    }
+    db.exec('COMMIT')
+  } catch (error) { db.exec('ROLLBACK'); throw error }
+  const statusText = asText(result.statusText || `成功 · ${imported} 条`, 400)
+  db.prepare('UPDATE radar_sources SET last_fetched_at=?,last_status=?,last_error=NULL,updated_at=? WHERE id=?').run(fetchedAt, statusText, fetchedAt, row.id)
+  return {
+    ok: true,
+    imported,
+    total: (result.items || []).length,
+    statusText: result.statusText || '',
+    errors: result.errors || {},
+    bySource: Object.fromEntries(Object.entries(result.results || {}).map(([key, value]) => [key, Number(value?.count || 0)])),
+    douyinUrl: result.douyinUrl || '',
+    searchedAt: result.searchedAt || fetchedAt,
+  }
+}
+function findShenglanSource() {
+  const feed = shenglan.feedUrl()
+  return db.prepare('SELECT * FROM radar_sources WHERE url=? OR name=? LIMIT 1').get(feed, shenglan.SOURCE_NAME) || null
+}
+function seedShenglanSource() {
+  const feed = shenglan.feedUrl(), timestamp = now()
+  const existing = findShenglanSource()
+  if (existing) {
+    if (existing.url !== feed) db.prepare('UPDATE radar_sources SET url=?,type=?,updated_at=? WHERE id=?').run(feed, 'json', timestamp, existing.id)
+    return db.prepare('SELECT * FROM radar_sources WHERE id=?').get(existing.id)
+  }
+  const result = db.prepare(`INSERT INTO radar_sources(name,category,type,url,field_map,enabled,created_at,updated_at) VALUES(?,?,'json',?,'{}',1,?,?)`)
+    .run(shenglan.SOURCE_NAME, '市场信息', feed, timestamp, timestamp)
+  return db.prepare('SELECT * FROM radar_sources WHERE id=?').get(Number(result.lastInsertRowid))
+}
 async function refreshSource(sourceId) {
   const row = db.prepare('SELECT * FROM radar_sources WHERE id=?').get(sourceId)
   if (!row) throw Object.assign(new Error('未找到信息源'), { status: 404 })
   if (!row.enabled) throw Object.assign(new Error('该信息源已停用'), { status: 409 })
+  if (shenglan.isRadarFeedUrl(row.url)) return refreshShenglanFeed(row)
   let fetchedAt = now()
   try {
     const response = await fetchBounded(row.url)
@@ -983,6 +1057,37 @@ async function routeApi(req, res, url) {
     for (const source of sources) results.push(await refreshSource(source.id))
     return jsonResponse(res, 200, { results })
   }
+  if (method === 'GET' && pathname === '/api/radar/backend/status') {
+    const source = findShenglanSource()
+    try {
+      const status = await shenglan.request('/api/status', { timeoutMs: 5000 })
+      return jsonResponse(res, 200, { connected: true, baseUrl: shenglan.baseUrl(), sourceId: source?.id || null, sourceEnabled: source ? Boolean(source.enabled) : false, backend: status })
+    } catch (error) {
+      return jsonResponse(res, 200, { connected: false, baseUrl: shenglan.baseUrl(), sourceId: source?.id || null, error: asText(error.message || '未连接', 300) })
+    }
+  }
+  if (method === 'POST' && pathname === '/api/radar/backend/sync') {
+    const body = await readBody(req)
+    const row = seedShenglanSource()
+    const result = await refreshShenglanFeed(row, asText(body?.q, 60))
+    if (result.status !== 'ok') return errorResponse(res, 503, result.error || '声澜后台同步失败')
+    return jsonResponse(res, 200, result)
+  }
+  if (method === 'POST' && pathname === '/api/radar/backend/search') {
+    return jsonResponse(res, 200, await searchShenglanBackend(await readBody(req)))
+  }
+  if (method === 'POST' && pathname === '/api/radar/backend/start') {
+    const candidates = [
+      process.env.RADAR_SERVER_DIR,
+      path.join(WORKSPACE_ROOT, 'radar'),
+      path.join(WORKSPACE_ROOT, 'xinxi-fuwushang-tongji', 'radar'),
+      path.join(ROOT, 'radar'),
+      'D:\\codex\\赛题37\\radar',
+    ]
+    const started = await shenglan.startLocalServer(candidates)
+    seedShenglanSource()
+    return jsonResponse(res, 200, started)
+  }
   if (method === 'GET' && pathname === '/api/conversations') {
     const conversations = db.prepare(`SELECT c.id,c.title,c.created_at,c.updated_at,COUNT(m.id) AS message_count
       FROM conversations c LEFT JOIN messages m ON m.conversation_id=c.id GROUP BY c.id ORDER BY c.updated_at DESC LIMIT 100`).all()
@@ -1074,6 +1179,7 @@ seedStaticDocuments()
 seedLocalCorpusDocuments()
 seedDemoItems()
 seedStarterRadarFeeds()
+seedShenglanSource()
 
 const requestHandler = async (req, res) => {
   const url = new URL(req.url || '/', `http://${HOST}:${PORT}`)

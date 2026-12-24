@@ -24,7 +24,7 @@
     return data
   }
 
-  const state = { page: 'dashboard', conversationId: null, conversations: [], messages: [], radarCategory: '', radarPage: 1, radarQuery: '', radarSort: 'published', radarPages: 1, radarItems: [], selectedRadarItem: null, model: 'local-search', llmModelName: '大模型', deepThinking: false, contextPaths: [], workspacePath: '.', previewPath: '' }
+  const state = { page: 'dashboard', conversationId: null, conversations: [], messages: [], radarCategory: '', radarPage: 1, radarQuery: '', radarSort: 'published', radarPages: 1, radarItems: [], selectedRadarItem: null, model: 'local-search', llmModelName: '大模型', deepThinking: false, contextPaths: [], workspacePath: '.', previewPath: '', shenglanConnected: false, shenglanDyPaid: false }
   const pageIds = { dashboard: 'dashboard', chat: 'chat-page', radar: 'radar-page', profile: 'profile-page' }
   let dashboardMapInitialized = false
   let mapAppPromise = null
@@ -415,17 +415,131 @@
       if (state.selectedRadarItem) document.getElementById(`radar-item-${state.selectedRadarItem}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       await loadSources()
       await loadSentiment()
+      loadShenglanStatus()
     } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+  }
+  let lastSourceSummary = '正在读取信息源状态…'
+  function updateListenerLabel() {
+    $('#radar-listener-state').textContent = `${state.shenglanConnected ? '声澜舆情后台已连接 · ' : ''}${lastSourceSummary}`
   }
   async function loadSources() {
     try {
       const result = await api('/api/radar/sources')
       const host = $('#source-list')
       const enabledCount = (result.sources || []).filter(source => source.enabled).length
-      $('#radar-listener-state').textContent = enabledCount ? `${enabledCount} 个已启用来源 · 内容按手动刷新更新` : '尚无启用来源 · 可添加 RSS / JSON 后刷新'
+      lastSourceSummary = enabledCount ? `${enabledCount} 个已启用来源 · 手动刷新与后台同步` : '尚无启用来源 · 可添加 RSS / JSON 后刷新'
+      updateListenerLabel()
       if (!result.sources.length) { host.innerHTML = '<div class="empty">暂无已配置来源。<br>可以添加 RSS / Atom 或公开 JSON API；演示情报不代表真实信息。</div>'; return }
-      host.innerHTML = result.sources.map(source => `<article class="source-item" data-source-id="${source.id}"><div class="source-item-top"><div><div class="source-name">${escapeHtml(source.name)} ${source.enabled ? '' : '<span class="chip">已停用</span>'}</div><div class="source-status">${escapeHtml(source.category)} · ${source.type.toUpperCase()}<br><a class="source-feed-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">查看 RSS 原地址 ↗</a><br>${source.lastFetchedAt ? `最近刷新 ${escapeHtml(dateText(source.lastFetchedAt))}` : '尚未刷新'}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? `<br><span style="color:#b43c4b">${escapeHtml(source.lastError)}</span>` : ''}</div></div></div><div class="source-actions"><button class="mini-btn" data-source-action="refresh">刷新</button><button class="mini-btn" data-source-action="edit">编辑</button><button class="mini-btn" data-source-action="toggle">${source.enabled ? '停用' : '启用'}</button><button class="mini-btn" data-source-action="delete" title="删除来源">删除</button></div></article>`).join('')
+      host.innerHTML = result.sources.map(source => `<article class="source-item" data-source-id="${source.id}"><div class="source-item-top"><div><div class="source-name">${escapeHtml(source.name)} ${source.enabled ? '' : '<span class="chip">已停用</span>'}</div><div class="source-status">${escapeHtml(source.category)} · ${source.type.toUpperCase()}<br><a class="source-feed-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${source.type === 'rss' ? '查看 RSS 原地址 ↗' : '查看接口地址 ↗'}</a><br>${source.lastFetchedAt ? `最近刷新 ${escapeHtml(dateText(source.lastFetchedAt))}` : '尚未刷新'}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? `<br><span style="color:#b43c4b">${escapeHtml(source.lastError)}</span>` : ''}</div></div></div><div class="source-actions"><button class="mini-btn" data-source-action="refresh">刷新</button><button class="mini-btn" data-source-action="edit">编辑</button><button class="mini-btn" data-source-action="toggle">${source.enabled ? '停用' : '启用'}</button><button class="mini-btn" data-source-action="delete" title="删除来源">删除</button></div></article>`).join('')
     } catch (error) { $('#radar-listener-state').textContent = '无法读取信息源状态'; $('#source-list').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+  }
+  let shenglanStatusPromise = null
+  let shenglanStatusAt = 0
+  function renderShenglanStatus(data) {
+    state.shenglanConnected = Boolean(data.connected)
+    state.shenglanDyPaid = Boolean(data.backend?.channels?.dyPaid)
+    updateListenerLabel()
+    const badge = $('#shenglan-badge')
+    badge.className = data.connected ? 'chip real' : 'chip demo'
+    badge.textContent = data.connected ? '已连接后台' : '未连接'
+    $('#shenglan-sub').textContent = data.connected
+      ? `声澜 · 郑州舆情监测台 · ${data.baseUrl}`
+      : `目标后台：${data.baseUrl} · ${data.error || '未连接'}`
+    $('#shenglan-open').href = data.baseUrl || 'http://127.0.0.1:18737'
+    $('#shenglan-start-btn').classList.toggle('hidden', Boolean(data.connected))
+    const statusRow = $('#shenglan-status-row')
+    const insights = $('#shenglan-insights')
+    if (!data.connected) {
+      statusRow.innerHTML = `<span class="muted" style="font-size:12px">声澜监控程序作为本机后台提供小红书、运营商官网、渠道报价等实时检索。未运行时，点击下方「启动本地后台」可在后台拉起（不弹出浏览器）。</span>`
+      insights.innerHTML = ''
+      return
+    }
+    const backend = data.backend || {}, channels = backend.channels || {}, counts = backend.counts || {}, bySource = counts.bySource || {}
+    statusRow.innerHTML = [
+      `<span class="stat-chip ${channels.xhsMcp ? 'ok' : 'off'}">小红书 MCP ${channels.xhsMcp ? '在线' : '离线'}</span>`,
+      '<span class="stat-chip ok">运营商官网 可用</span>',
+      '<span class="stat-chip ok">渠道报价 可用</span>',
+      `<span class="stat-chip ${channels.dyPaid ? 'ok' : ''}">抖音付费接口 ${channels.dyPaid ? '已配置' : '未配置'}</span>`,
+      `<span class="stat-chip">后台累计 ${Number(counts.total || 0)} 条</span>`,
+      `<span class="stat-chip">小红书 ${Number(bySource['小红书'] || 0)} · 官网 ${Number(bySource['运营商官网'] || 0)} · 报价 ${Number(bySource['渠道报价'] || 0)} · 抖音 ${Number(bySource['抖音'] || 0)}</span>`,
+    ].join('')
+    const topics = (backend.stats?.topics || []).slice(0, 7).map(t => `<button type="button" class="shenglan-chip" data-shenglan-filter="${escapeHtml(t.name)}" title="筛选信息雷达中该主题的条目">${escapeHtml(t.name)} ${Number(t.count)}</button>`).join('')
+    const words = (backend.stats?.keywords || []).slice(0, 10).map(k => `<button type="button" class="shenglan-chip kw" data-shenglan-filter="${escapeHtml(k.word)}" title="筛选信息雷达中该关键词的条目">${escapeHtml(k.word)} ${Number(k.count)}</button>`).join('')
+    insights.innerHTML = `${topics ? `<div class="shenglan-chip-row"><span class="label">后台主题分布</span>${topics}</div>` : ''}${words ? `<div class="shenglan-chip-row"><span class="label">后台高频关键词</span>${words}</div>` : ''}`
+  }
+  async function loadShenglanStatus(force = false) {
+    if (!$('#shenglan-panel')) return
+    if (shenglanStatusPromise) return shenglanStatusPromise
+    if (!force && Date.now() - shenglanStatusAt < 8000) return
+    shenglanStatusPromise = (async () => {
+      try {
+        const data = await api('/api/radar/backend/status')
+        shenglanStatusAt = Date.now()
+        renderShenglanStatus(data)
+      } catch (error) { renderShenglanStatus({ connected: false, error: error.message, baseUrl: 'http://127.0.0.1:18737' }) }
+    })().finally(() => { shenglanStatusPromise = null })
+    return shenglanStatusPromise
+  }
+  function showFreshCollectedView() {
+    state.radarQuery = ''; state.radarPage = 1; state.radarCategory = ''; state.radarSort = 'collected'
+    $('#radar-search').value = ''; $('#radar-sort').value = 'collected'
+    $$('.filter-tab', $('#radar-tabs')).forEach(node => node.classList.toggle('active', !node.dataset.category))
+  }
+  async function runShenglanSearch(event) {
+    event.preventDefault()
+    const q = $('#shenglan-q').value.trim()
+    if (!q || q.length > 60) { toast('请输入 1–60 个字符的关键词'); return }
+    const sources = $$('input[name="src"]:checked', $('#shenglan-search-form')).map(node => node.value)
+    if (!sources.length) { toast('请至少勾选一个监测来源'); return }
+    const paid = sources.includes('dy')
+    if (paid && !window.confirm('本次包含抖音 FeedMCP 付费搜索，一页费用上限 0.03 美元，无结果也可能收费。确认继续吗？')) return
+    const searchBtn = $('#shenglan-search-btn'), syncBtn = $('#shenglan-sync-btn')
+    searchBtn.disabled = true; syncBtn.disabled = true
+    const oldText = searchBtn.textContent; searchBtn.textContent = '后台实时检索中…'
+    const names = { xhs: '小红书', official: '运营商官网', ads: '渠道报价', dy: '抖音' }
+    $('#shenglan-feedback').innerHTML = `正在通过声澜后台并行检索：${sources.map(s => names[s]).join('、')}。小红书实时检索通常需要 10–30 秒，结果会自动写入下方信息雷达列表。`
+    try {
+      const result = await api('/api/radar/backend/search', { method: 'POST', body: JSON.stringify({ q, sources, paid }) })
+      const errorLines = Object.entries(result.errors || {}).map(([key, message]) => `<div style="color:#b5542d">${escapeHtml(names[key] || key)}：${escapeHtml(message)}</div>`).join('')
+      const dyLink = (sources.includes('dy') || result.errors?.dy) && result.douyinUrl ? `<a href="${escapeHtml(result.douyinUrl)}" target="_blank" rel="noopener noreferrer">打开抖音站内搜索 ↗</a>` : ''
+      $('#shenglan-feedback').innerHTML = `<div><strong>实时搜索完成：</strong>${escapeHtml(result.statusText || `入库 ${result.imported} 条`)}（本次已入库/更新 ${Number(result.imported)} 条）${dyLink}</div>${errorLines}`
+      showFreshCollectedView()
+      await loadRadar()
+      await loadShenglanStatus(true)
+      toast(`声澜后台检索完成，已入库 ${result.imported} 条`)
+    } catch (error) {
+      $('#shenglan-feedback').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`
+      toast(error.message)
+    } finally { searchBtn.disabled = false; syncBtn.disabled = false; searchBtn.textContent = oldText }
+  }
+  async function syncShenglanFeed() {
+    const searchBtn = $('#shenglan-search-btn'), syncBtn = $('#shenglan-sync-btn')
+    searchBtn.disabled = true; syncBtn.disabled = true
+    $('#shenglan-feedback').textContent = '正在从声澜后台同步已积累的监测数据…'
+    try {
+      const result = await api('/api/radar/backend/sync', { method: 'POST', body: '{}' })
+      $('#shenglan-feedback').textContent = `同步完成：本次处理 ${result.count} 条（后台累计 ${result.total} 条），已加入信息雷达列表、站内索引与舆情分析。`
+      await loadRadar()
+      await loadShenglanStatus(true)
+      toast(`已同步 ${result.count} 条声澜监测数据`)
+    } catch (error) {
+      $('#shenglan-feedback').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`
+      toast(error.message)
+    } finally { searchBtn.disabled = false; syncBtn.disabled = false }
+  }
+  async function startShenglanBackend() {
+    const button = $('#shenglan-start-btn')
+    button.disabled = true
+    const oldText = button.textContent; button.textContent = '正在启动…'
+    try {
+      await api('/api/radar/backend/start', { method: 'POST', body: '{}' })
+      toast('声澜舆情后台已在本地后台启动')
+      await loadShenglanStatus(true)
+      await loadRadar()
+    } catch (error) {
+      $('#shenglan-feedback').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`
+      toast(error.message)
+    } finally { button.disabled = false; button.textContent = oldText }
   }
   async function refreshSource(sourceId) {
     toast('正在刷新来源…')
@@ -947,6 +1061,43 @@
   $('#toggle-manual').addEventListener('click', () => showForm('manual-panel'))
   $('#toggle-source').addEventListener('click', () => showForm('source-form'))
   $('#refresh-all').addEventListener('click', refreshAll)
+  async function openShenglanApp() {
+    const fallback = 'http://127.0.0.1:18737'
+    const opened = window.open(fallback, '_blank')
+    if (opened) { try { opened.opener = null } catch {} }
+    try {
+      const status = await api('/api/radar/backend/status')
+      const targetUrl = `${status.baseUrl || fallback}/`
+      if (!status.connected) {
+        toast('正在后台启动声澜舆情监控服务…')
+        await api('/api/radar/backend/start', { method: 'POST', body: '{}' })
+        await loadShenglanStatus(true)
+      }
+      if (opened) { try { opened.location.href = targetUrl } catch {} }
+      if (status.connected) toast('已打开声澜舆情监控台')
+    } catch (error) {
+      toast(`已打开页面，但声澜后台启动未完成：${error.message}`)
+    }
+  }
+  $('#sidebar-shenglan-open').addEventListener('click', openShenglanApp)
+  $('#shenglan-open').addEventListener('click', event => { event.preventDefault(); openShenglanApp() })
+  $('#shenglan-search-form').addEventListener('submit', runShenglanSearch)
+  $('#shenglan-sync-btn').addEventListener('click', syncShenglanFeed)
+  $('#shenglan-start-btn').addEventListener('click', startShenglanBackend)
+  $('#shenglan-dy').addEventListener('change', event => {
+    if (event.target.checked && !state.shenglanDyPaid) {
+      event.target.checked = false
+      toast('抖音付费接口未配置（FEEDMCP_API_KEY），未勾选。可点「打开声澜控制台」跳转抖音站内搜索。')
+    }
+  })
+  $('#shenglan-insights').addEventListener('click', event => {
+    const chip = event.target.closest('[data-shenglan-filter]')
+    if (!chip) return
+    const keyword = chip.dataset.shenglanFilter
+    state.radarQuery = keyword; $('#radar-search').value = keyword; state.radarPage = 1; state.radarCategory = ''
+    $$('.filter-tab', $('#radar-tabs')).forEach(node => node.classList.toggle('active', !node.dataset.category))
+    loadRadar()
+  })
   $('#source-form').addEventListener('submit', submitSource)
   $('#manual-form').addEventListener('submit', submitManual)
   $('#source-list').addEventListener('click', sourceAction)

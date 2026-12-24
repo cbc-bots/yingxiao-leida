@@ -31,6 +31,7 @@
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#F0A5AF}
 .brand-mark{background:linear-gradient(145deg,#F02B40,#C8102E);box-shadow:0 6px 15px #E6001233}
 .side-link:hover{background:#FFF6F7;color:#A90C1E}
+.side-ext-arrow{margin-left:auto;font-size:11px;opacity:.65}
 .side-link[aria-current=page]{background:#FFF0F2;color:#C8102E;box-shadow:inset 3px 0 #E60012}
 .btn:hover{border-color:#F2B7BF;color:#C8102E;background:#FFF8F8}
 .btn-primary{box-shadow:0 6px 14px #E6001226}
@@ -257,6 +258,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <style id="radar-source-links">
 .source-feed-link{display:inline-block;margin:4px 0;color:#b80f22;text-decoration:none}.source-feed-link:hover{text-decoration:underline}
 </style>
+<style id="shenglan-backend-styles">
+.shenglan-panel{max-width:1280px;margin:0 auto 16px;overflow:hidden}
+.shenglan-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shenglan-head-actions .btn{text-decoration:none;font-size:11px;padding:7px 11px}
+.shenglan-body{padding:14px 19px 16px}
+.shenglan-status-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.shenglan-status-row .stat-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;background:#f7f8fb;border:1px solid #eef0f6;color:#4b5368;font-size:11px}
+.shenglan-status-row .stat-chip.ok{background:#eefaf3;border-color:#d6f1e2;color:#1f7a45}
+.shenglan-status-row .stat-chip.off{background:#fff5f0;border-color:#fbe3d7;color:#b5542d}
+.shenglan-search-form{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto auto auto auto;gap:10px;align-items:center}
+.shenglan-search-form input[type=search]{width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.shenglan-search-form .btn{min-height:40px;font-size:12px}
+.shenglan-check{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#4f576c;white-space:nowrap;cursor:pointer}
+.shenglan-check input{margin:0;accent-color:#E60012}
+.shenglan-feedback{margin-top:10px;font-size:12px;line-height:1.6;color:#4b5368}
+.shenglan-feedback:empty{display:none}
+.shenglan-feedback .error{margin:4px 0}
+.shenglan-feedback a{color:#c8102e;font-weight:650;text-decoration:none;margin-left:8px}
+.shenglan-insights{margin-top:12px;display:grid;gap:8px}
+.shenglan-insights:empty{display:none}
+.shenglan-chip-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shenglan-chip-row .label{font-size:11px;color:#8a91a3;margin-right:4px}
+.shenglan-chip{border:1px solid #f0dadd;background:#fff8f9;color:#a41326;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.shenglan-chip:hover{background:#ffeef0}
+.shenglan-chip.kw{border-color:#e7e9f1;background:#f7f8fc;color:#50586e}
+@media(max-width:1180px){.shenglan-search-form{grid-template-columns:1fr 1fr}.shenglan-search-form input[type=search]{grid-column:1/-1}}
+@media(max-width:720px){.shenglan-body{padding:12px}.shenglan-search-form{grid-template-columns:1fr 1fr}.shenglan-search-form .btn{white-space:normal}}
+</style>
 <style>
 /* Explicit menu control keeps the plus menu operable inside the composer form. */
 .chat-tool-menu{position:relative;flex:0 0 auto}
@@ -378,6 +407,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <button class="side-link" data-page="dashboard" aria-current="page"><span class="side-icon">▦</span>仪表盘</button>
       <div class="side-chat-group"><button class="side-link" data-page="chat"><span class="side-icon">✧</span>新对话</button><details class="sidebar-history" open><summary>历史对话</summary><div id="sidebar-conversations"><div class="sidebar-history-empty">还没有历史对话</div></div></details></div>
       <button class="side-link" data-page="radar"><span class="side-icon">◉</span>信息雷达</button>
+      <button type="button" class="side-link" id="sidebar-shenglan-open" title="打开声澜舆情监控程序（未运行时会自动在后台拉起）"><span class="side-icon">◈</span>舆情监控后台<span class="side-ext-arrow" aria-hidden="true">↗</span></button>
     </div>
     <div class="side-spacer"></div>
     <button class="side-link" data-page="profile"><span class="side-icon">◉</span>个人页</button>
@@ -496,6 +526,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <section class="page" id="radar-page">
       <div class="page-head"><div><div class="eyebrow">实时公开信息 · 本地演示</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容会标记来源及真实/演示状态。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
       <section class="radar-explorer" aria-label="雷达探索与信息源监听状态"><div class="radar-scope" aria-hidden="true"><i></i><b></b><span></span><em></em></div><div class="radar-explorer-copy"><div class="eyebrow">RADAR EXPLORATION</div><h2>雷达探索 · 信息监听</h2><p>扫描已配置的公开来源与本地舆情索引</p><div class="radar-listener-state"><span class="radar-status-dot"></span><span id="radar-listener-state">正在读取信息源状态…</span></div></div><span class="radar-scan-label">探索扫描</span></section>
+      <section class="panel shenglan-panel" id="shenglan-panel" aria-label="声澜舆情监控后台接入">
+        <div class="panel-head">
+          <div><h2>声澜舆情监控后台</h2><div class="sub" id="shenglan-sub">正在连接本机舆情监控服务（127.0.0.1:18737）…</div></div>
+          <div class="shenglan-head-actions"><span class="chip" id="shenglan-badge">检测中</span><a class="btn" id="shenglan-open" href="http://127.0.0.1:18737" target="_blank" rel="noopener noreferrer">打开舆情监控程序 ↗</a></div>
+        </div>
+        <div class="shenglan-body">
+          <div class="shenglan-status-row" id="shenglan-status-row"></div>
+          <form class="shenglan-search-form" id="shenglan-search-form">
+            <input name="q" id="shenglan-q" type="search" maxlength="60" value="郑州联通宽带" placeholder="输入监测关键词，如：郑州联通宽带" aria-label="声澜实时搜索关键词" required>
+            <label class="shenglan-check"><input type="checkbox" name="src" value="xhs" checked>小红书</label>
+            <label class="shenglan-check"><input type="checkbox" name="src" value="official" checked>运营商官网</label>
+            <label class="shenglan-check"><input type="checkbox" name="src" value="ads" checked>渠道报价</label>
+            <label class="shenglan-check" title="需配置 FeedMCP 接口并确认费用，单次上限 0.03 美元"><input type="checkbox" name="src" value="dy" id="shenglan-dy">抖音</label>
+            <button class="btn btn-primary" type="submit" id="shenglan-search-btn">实时搜索并入库</button>
+            <button class="btn" type="button" id="shenglan-sync-btn">同步后台数据</button>
+            <button class="btn hidden" type="button" id="shenglan-start-btn">启动本地后台</button>
+          </form>
+          <div class="shenglan-feedback" id="shenglan-feedback" role="status" aria-live="polite"></div>
+          <div class="shenglan-insights" id="shenglan-insights"></div>
+        </div>
+      </section>
       <div class="radar-toolbar"><input class="search-field" id="radar-search" type="search" placeholder="搜索情报标题、摘要、舆情知识库"><select class="select-field" id="radar-scope"><option value="all">全平台与本地资料</option><option value="radar">已采集情报</option><option value="sentiment">舆情分析样本</option><option value="local">本地舆情资料</option><option value="map">地图与专题</option></select><button class="btn" id="radar-search-run">站内检索</button><select class="select-field" id="radar-sort"><option value="published">按发布时间排序</option><option value="collected">按采集时间排序</option></select><button class="btn" id="refresh-all">刷新已配置来源</button></div>
       <section class="panel radar-search-results hidden" id="radar-search-results"></section>
       <section class="panel sentiment-summary-panel"><div class="panel-head"><div><h2>舆情分析引擎</h2><div class="sub">公开采集内容与本地历史样本的关键词线索分析</div></div><span class="chip">规则研判</span></div><div id="sentiment-overview"><div class="loading">正在读取分析样本…</div></div></section>
