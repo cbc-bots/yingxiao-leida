@@ -681,7 +681,7 @@ async function searchExternalSource(source, query) {
 function runLbctlStatus() {
   return new Promise((resolve, reject) => {
     let child
-    try { child = spawn(process.platform === 'win32' ? 'lbctl.exe' : 'lbctl', ['status', '-o', 'json'], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }) }
+    try { child = spawn(process.platform === 'win32' ? 'lbctl.exe' : 'lbctl', ['status'], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }) }
     catch { reject(new Error('无法启动 lbctl CLI')); return }
     let stdout = '', stderr = '', settled = false
     const finish = (error, value) => { if (settled) return; settled = true; clearTimeout(timer); error ? reject(error) : resolve(value) }
@@ -689,8 +689,31 @@ function runLbctlStatus() {
     child.stdout.on('data', chunk => { stdout += chunk.toString(); if (stdout.length > 128_000) { child.kill(); finish(new Error('lbctl 输出超过 128 KB')) } })
     child.stderr.on('data', chunk => { stderr = (stderr + chunk.toString()).slice(-4000) })
     child.on('error', error => finish(new Error(error.code === 'ENOENT' ? '未检测到 lbctl；安装 LangBot CLI 后可再次检查' : '无法启动 lbctl CLI')))
-    child.on('close', code => code === 0 ? finish(null, { command: 'lbctl status -o json', output: stdout.trim().slice(0, 12000) }) : finish(new Error(`lbctl 状态检查退出码 ${code}${stderr.trim() ? `：${stderr.trim().slice(0, 400)}` : ''}`)))
+    child.on('close', code => code === 0 ? finish(null, { command: 'lbctl status', output: stdout.trim().slice(0, 12000) }) : finish(new Error(`lbctl 状态检查退出码 ${code}${stderr.trim() ? `：${stderr.trim().slice(0, 400)}` : ''}`)))
   })
+}
+function externalSearchSourceView(row) {
+  const url = row.url.replace(/\{query\}/gi, 'query')
+  let host = ''
+  try { host = new URL(url).hostname } catch {}
+  return { id: row.id, url: row.url, host, enabled: Boolean(row.enabled), lastCheckedAt: row.last_checked_at, lastStatus: row.last_status, lastError: row.last_error }
+}
+async function searchEnabledExternalSources(query) {
+  const sources = db.prepare('SELECT * FROM external_search_sources WHERE enabled=1 ORDER BY id DESC LIMIT 5').all()
+  const results = [], errors = []
+  await Promise.all(sources.map(async source => {
+    const checkedAt = now()
+    try {
+      const items = await searchExternalSource(source, query)
+      results.push(...items)
+      db.prepare('UPDATE external_search_sources SET last_checked_at=?,last_status=?,last_error=NULL,updated_at=? WHERE id=?').run(checkedAt, `成功 · ${items.length} 条`, checkedAt, source.id)
+    } catch (error) {
+      const message = asText(error.message || '指定网址检索失败', 400)
+      errors.push({ sourceId: source.id, host: externalSearchSourceView(source).host, error: message })
+      db.prepare('UPDATE external_search_sources SET last_checked_at=?,last_status=?,last_error=?,updated_at=? WHERE id=?').run(checkedAt, '失败', message, checkedAt, source.id)
+    }
+  }))
+  return { results: results.slice(0, 20), errors, sourceCount: sources.length }
 }
 async function refreshSource(sourceId) {
   const row = db.prepare('SELECT * FROM radar_sources WHERE id=?').get(sourceId)
@@ -769,6 +792,15 @@ async function routeApi(req, res, url) {
   const method = req.method || 'GET'
   const pathname = url.pathname
   if (method === 'GET' && pathname === '/api/health') return jsonResponse(res, 200, { ok: true, database: 'sqlite', path: path.relative(ROOT, DB_PATH), time: now() })
+  if (method === 'GET' && pathname === '/api/runtime/check') {
+    const model = readModelConfig()
+    const sources = db.prepare('SELECT COUNT(*) AS total,SUM(CASE WHEN enabled=1 THEN 1 ELSE 0 END) AS enabled FROM external_search_sources').get()
+    return jsonResponse(res, 200, { ok: true, node: process.version, database: path.relative(ROOT, DB_PATH).split(path.sep).join('/'), modelConfigured: model.configured, externalSources: { total: sources.total, enabled: sources.enabled || 0 }, checkedAt: now() })
+  }
+  if (method === 'POST' && pathname === '/api/integrations/langbot/check') {
+    try { return jsonResponse(res, 200, await runLbctlStatus()) }
+    catch (error) { return errorResponse(res, error.status || 503, error.message) }
+  }
   if (method === 'GET' && pathname === '/api/profile') return jsonResponse(res, 200, profileView())
   if (method === 'POST' && pathname === '/api/profile') {
     const body = await readBody(req)
@@ -830,6 +862,38 @@ async function routeApi(req, res, url) {
       { id: 'local-search', name: '本地资料检索', description: '引用地图、情报与本地知识库内容' },
       { id: 'sentiment-analysis', name: '舆情分析引擎', description: '本地关键词规则研判' },
     ] })
+  }
+  if (method === 'GET' && pathname === '/api/external-search/sources') {
+    const sources = db.prepare('SELECT * FROM external_search_sources ORDER BY id DESC').all().map(externalSearchSourceView)
+    return jsonResponse(res, 200, { sources })
+  }
+  if (method === 'POST' && pathname === '/api/external-search/sources') {
+    const body = await readBody(req), sourceUrl = await validateExternalSearchUrl(body.url)
+    const count = db.prepare('SELECT COUNT(*) AS n FROM external_search_sources').get().n
+    if (count >= 20 && !db.prepare('SELECT id FROM external_search_sources WHERE url=?').get(sourceUrl)) return errorResponse(res, 400, '最多保存 20 个指定网址')
+    const timestamp = now()
+    db.prepare(`INSERT INTO external_search_sources(url,enabled,created_at,updated_at) VALUES(?,1,?,?)
+      ON CONFLICT(url) DO UPDATE SET enabled=1,updated_at=excluded.updated_at`).run(sourceUrl, timestamp, timestamp)
+    return jsonResponse(res, 201, externalSearchSourceView(db.prepare('SELECT * FROM external_search_sources WHERE url=?').get(sourceUrl)))
+  }
+  const externalSourceMatch = pathname.match(/^\/api\/external-search\/sources\/(\d+)$/)
+  if (externalSourceMatch && method === 'PUT') {
+    const sourceId = Number(externalSourceMatch[1]), body = await readBody(req)
+    if (!db.prepare('SELECT id FROM external_search_sources WHERE id=?').get(sourceId)) return errorResponse(res, 404, '未找到指定网址')
+    if (typeof body.enabled !== 'boolean') return errorResponse(res, 400, '启用状态必须是布尔值')
+    db.prepare('UPDATE external_search_sources SET enabled=?,updated_at=? WHERE id=?').run(body.enabled ? 1 : 0, now(), sourceId)
+    return jsonResponse(res, 200, externalSearchSourceView(db.prepare('SELECT * FROM external_search_sources WHERE id=?').get(sourceId)))
+  }
+  if (externalSourceMatch && method === 'DELETE') {
+    const sourceId = Number(externalSourceMatch[1])
+    if (!db.prepare('SELECT id FROM external_search_sources WHERE id=?').get(sourceId)) return errorResponse(res, 404, '未找到指定网址')
+    db.prepare('DELETE FROM external_search_sources WHERE id=?').run(sourceId)
+    return jsonResponse(res, 200, { ok: true })
+  }
+  if (method === 'POST' && pathname === '/api/external-search') {
+    const body = await readBody(req), query = asText(body.query, 240)
+    if (!query) return errorResponse(res, 400, '请输入检索关键词')
+    return jsonResponse(res, 200, { query, ...(await searchEnabledExternalSources(query)) })
   }
   if (method === 'GET' && pathname === '/api/dashboard') return jsonResponse(res, 200, dashboardData())
   if (method === 'GET' && pathname === '/api/workspace/tree') {
@@ -952,7 +1016,7 @@ async function routeApi(req, res, url) {
     const deepThinking = body.deepThinking === true
     const storedModel = model === 'llm' && deepThinking ? 'llm-deep' : model
     const contextPaths = [...new Set((Array.isArray(body.contextPaths) ? body.contextPaths : []).slice(0, 8).map(value => asText(value, 500)).filter(Boolean))]
-    const plugins = [...new Set((Array.isArray(body.plugins) ? body.plugins : []).filter(value => ['radar', 'map', 'knowledge'].includes(value)))]
+    const plugins = [...new Set((Array.isArray(body.plugins) ? body.plugins : []).filter(value => ['radar', 'map', 'knowledge', 'external'].includes(value)))]
     const timestamp = now()
     const userMessage = db.prepare('INSERT INTO messages(conversation_id,role,content,citations,created_at,model) VALUES(?,?,?,?,?,?)').run(conversationId, 'user', question, '[]', timestamp, storedModel)
     const userId = Number(userMessage.lastInsertRowid)
@@ -964,12 +1028,13 @@ async function routeApi(req, res, url) {
       projectFiles.push({ path: file.path, content: file.content })
       attached.push({ id: `local:${file.path}`, type: 'local', refId: file.path, path: file.path, title: path.basename(file.path), excerpt: excerpt(file.content, question), url: '', category: '本地工作目录', isDemo: false })
     }
-    const pluginScopes = plugins.flatMap(value => value === 'radar' ? ['radar'] : value === 'map' ? ['map', 'topic'] : ['local'])
+    const pluginScopes = plugins.flatMap(value => value === 'radar' ? ['radar'] : value === 'map' ? ['map', 'topic'] : value === 'knowledge' ? ['local'] : [])
     const searched = plugins.length ? pluginScopes.flatMap(scope => searchDocuments(question, scope, 12)) : searchDocuments(question, '', 12)
+    const externalSearch = plugins.includes('external') ? await searchEnabledExternalSources(question) : { results: [], errors: [], sourceCount: 0 }
     const results = searched.filter(result => !(result.type === 'message' && result.refId === String(userId)))
     const unique = new Map(results.map(result => [result.id, result]))
     for (const item of attached) unique.set(item.id, item)
-    const matched = [...unique.values()].slice(0, 12)
+    const matched = [...externalSearch.results, ...unique.values()].slice(0, 12)
     const citations = matched.map((result, index) => ({ index: index + 1, ...result }))
     let answer
     if (model === 'llm') {
@@ -989,7 +1054,12 @@ async function routeApi(req, res, url) {
         ? `在平台索引和本地工作目录中找到 ${citations.length} 条相关资料。下面列出可追溯引用；当前使用本地检索引擎，不调用外部大模型生成额外结论。`
         : '暂未在平台索引和本地知识库中找到匹配资料。你可以换关键词、接入公开信息源，或选择本地文件作为对话资料。'
     }
-    if (plugins.length) answer += `\n本条消息启用了：${plugins.map(value => ({ radar: '信息雷达', map: '郑州地图与专题', knowledge: '本地舆情知识库' })[value]).join('、')}。`
+    if (plugins.includes('external')) {
+      answer += externalSearch.sourceCount
+        ? `\n指定网址检索完成：查询了 ${externalSearch.sourceCount} 个已启用网址，取得 ${externalSearch.results.length} 条结果${externalSearch.errors.length ? `，${externalSearch.errors.length} 个网址失败` : ''}。`
+        : '\n指定网址检索未执行：请先在个人页的外部接入中添加并启用网址。'
+    }
+    if (plugins.length) answer += `\n本条消息启用了：${plugins.map(value => ({ radar: '信息雷达', map: '郑州地图与专题', knowledge: '本地舆情知识库', external: '指定网址检索' })[value]).join('、')}。`
     const assistantCreatedAt = now()
     const assistantMessage = db.prepare('INSERT INTO messages(conversation_id,role,content,citations,created_at,model) VALUES(?,?,?,?,?,?)').run(conversationId, 'assistant', answer, JSON.stringify(citations), assistantCreatedAt, storedModel)
     const assistantId = Number(assistantMessage.lastInsertRowid)

@@ -229,6 +229,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .radar-entry-summary{position:absolute;display:none;left:0;right:auto;top:calc(100% + 5px);z-index:8;grid-template-columns:1fr;width:min(340px,calc(100vw - 48px));gap:7px;padding:12px 14px;border:1px solid #eceef3;border-radius:12px;background:#fff;box-shadow:0 12px 25px #2834491a;color:#687186;font-size:11px;line-height:1.6;white-space:normal}
 .radar-entry-summary strong{color:#30384c;font-size:10px}
 .radar-entry-summary small{color:#a1a6b2;font-size:9px}
+.radar-entry-detail-tags{margin:0}
 .radar-entry:hover .radar-entry-summary,.radar-entry:focus-within .radar-entry-summary{display:grid}
 .radar-detail-dialog{width:min(720px,94vw);max-width:94vw;max-height:88vh;overflow:hidden;border:0;border-radius:18px;padding:0;color:#273147;box-shadow:0 24px 80px #11182744}
 .radar-detail-dialog::backdrop{background:#17213570;backdrop-filter:blur(3px)}
@@ -261,15 +262,66 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .chat-tool-menu{position:relative;flex:0 0 auto}
 .chat-tool-trigger{display:grid;place-items:center;width:39px;height:36px;min-width:39px!important;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:#c8102e;font-size:20px;font-weight:750}
 .chat-tool-trigger:hover,.chat-tool-menu.open .chat-tool-trigger{background:#fff0f2;border-color:#f2b7bf;color:#c8102e}
-.chat-tool-menu .tool-popover{display:none;left:0;bottom:calc(100% + 9px)}
+.chat-tool-menu .tool-popover{display:none;left:0;bottom:calc(100% + 9px);width:min(500px,calc(100vw - 32px));max-height:min(66vh,540px);grid-template-columns:142px minmax(0,1fr);gap:10px;padding:10px}
 .chat-tool-menu.open .tool-popover{display:block}
+.chat-tool-menu.open .tool-popover{display:grid}
+.tool-menu-nav{display:grid;align-content:start;gap:4px;padding-right:9px;border-right:1px solid #f0f1f5}
+.tool-menu-nav button{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:8px 9px;border:0;border-radius:9px;background:transparent;text-align:left;color:#545c70;font-size:12px}
+.tool-menu-nav button:hover,.tool-menu-nav button.active{background:#f2f2f3;color:#20283d}
+.tool-menu-nav button.active{font-weight:700}
+.tool-menu-content{min-width:0;max-height:min(62vh,515px);overflow:auto;padding:2px 3px}
+.tool-menu-panel{display:none}.tool-menu-panel.active{display:block}
+.tool-menu-panel h3{margin:4px 5px 8px;font-size:13px;color:#333b4f}
+.tool-menu-panel>button,.tool-command{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:8px 10px;border:0;border-radius:9px;background:#fff;text-align:left;color:#485064;font-size:12px}
+.tool-menu-panel>button:hover,.tool-command:hover{background:#f1f1f2;color:#1f2937}
+.tool-command span{flex:1}.tool-command small{color:#999faf;font-size:10px}
+.tool-menu-panel label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:#485064;font-size:12px;cursor:pointer}
+.tool-menu-panel label:hover{background:#f7f7f8}
+.tool-menu-panel input{accent-color:#E60012}
+.tool-menu-separator{height:1px;margin:9px 5px;background:#f0f1f5}
+.tool-menu-status{margin:9px 5px 0;padding:9px 10px;border-radius:9px;background:#fff5f6;color:#9b4b55;font-size:10px;line-height:1.55}
 .composer-toolbar{overflow:visible}
 .composer-toolbar .selected-file-list{overflow-x:auto;scrollbar-width:thin}
 .tool-menu-note{display:block;padding:3px 8px 7px;color:#9298aa;font-size:10px;line-height:1.55}
 .model-config-dialog .action-form{max-height:76vh;overflow:auto}
 .model-config-dialog .action-form select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}
 .model-config-note{margin:0;padding:10px 12px;border-radius:10px;background:#fff5f6;color:#9b4b55;font-size:10px;line-height:1.65}
+.profile-layout{max-width:1120px;margin:0 auto}
+.profile-settings-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 auto 15px;max-width:1120px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.profile-settings-tabs button{border:0;border-radius:8px;padding:9px 13px;background:transparent;color:#72798c;font-size:12px;font-weight:650}
+.profile-settings-tabs button.active{background:#fff0f2;color:#b80f22;box-shadow:inset 0 0 0 1px #f2b7bf}
+.profile-settings-panel{display:none;max-width:1120px;margin:0 auto}
+.profile-settings-panel.active{display:block}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.88fr);gap:16px;align-items:start}
+.profile-card{padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #29345108}
+.profile-card h2{margin:0;font-size:16px}.profile-card>p{margin:6px 0 17px;color:var(--muted);font-size:12px;line-height:1.6}
+.profile-avatar{display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border-radius:18px;background:#fff0f2;color:#c8102e;font-size:23px;font-weight:750}
+.profile-form{display:grid;gap:13px}.profile-form label,.profile-setting-row{display:grid;gap:6px;color:#535b70;font-size:12px;font-weight:650}
+.profile-form input{width:100%;min-height:41px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.profile-account-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0;padding:12px;border-radius:10px;background:#f8f8fa;color:#70788c;font-size:11px}
+.profile-account-meta strong{color:#364052}.profile-password-state{color:#9a6a22;font-size:11px;font-weight:600}
+.profile-form-note{margin:0;color:#969cad;font-size:10px;line-height:1.55}
+.profile-model-status{display:grid;gap:8px;padding:13px;border-radius:12px;background:#fafafb;border:1px solid #f0f1f5}
+.profile-model-status strong{font-size:13px;color:#30394c}.profile-model-status span{color:#7d8499;font-size:11px;line-height:1.5}
+.profile-model-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.profile-settings-list{display:grid;gap:9px}.profile-setting-row{grid-template-columns:1fr auto;align-items:center;padding:11px 12px;border:1px solid #f0f1f5;border-radius:10px}
+.external-url-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin:12px 0}
+.external-url-form label,.external-search-test label{display:grid;gap:6px;color:#535b70;font-size:12px;font-weight:650}
+.external-url-form input,.external-search-test input{width:100%;min-height:40px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.external-source-list{display:grid;gap:8px;margin:13px 0}
+.external-source-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border:1px solid #f0f1f5;border-radius:10px}
+.external-source-item strong,.external-source-item small{display:block;overflow-wrap:anywhere}
+.external-source-item strong{font-size:12px;color:#384052}.external-source-item small{margin-top:4px;color:#8a90a1;font-size:10px}
+.external-source-actions{display:flex;gap:6px;flex:0 0 auto}.external-test-results{display:grid;gap:7px;margin-top:10px}
+.external-result{display:block;padding:10px 12px;border:1px solid #ececf4;border-radius:10px;text-decoration:none;color:#41495d;font-size:12px}
+.external-result strong,.external-result small{display:block}.external-result small{margin-top:4px;color:#858b9d;line-height:1.45}
+.cli-status-output{max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;padding:12px;border-radius:10px;background:#f7f8fb;color:#586075;font:11px/1.55 ui-monospace,Consolas,monospace}
+.profile-setting-row span{color:#83899c;font-weight:450}
+.model-test-status{display:block;min-height:18px;margin:0;color:#858b9c;font-size:11px;line-height:1.5}.model-test-status.success{color:#21804d}.model-test-status.error{color:#b43c4b;background:none;padding:0}
 @media(max-width:720px){
+  .chat-tool-menu .tool-popover{width:min(450px,calc(100vw - 24px));grid-template-columns:112px minmax(0,1fr);gap:7px;padding:8px}
+  .tool-menu-nav{padding-right:6px}.tool-menu-nav button{font-size:11px;padding:7px}
+  .profile-grid{grid-template-columns:1fr}
   .composer-toolbar .model-picker{padding:6px 6px}
   .composer-toolbar .model-picker select{max-width:78px}
   .composer-toolbar .chat-file-button{width:63px;padding:6px 4px;font-size:0}
@@ -328,6 +380,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <button class="side-link" data-page="radar"><span class="side-icon">◉</span>信息雷达</button>
     </div>
     <div class="side-spacer"></div>
+    <button class="side-link" data-page="profile"><span class="side-icon">◉</span>个人页</button>
     <div class="sidebar-note"><strong>本地演示工作台</strong><br>经营指标与示例情报均为模拟内容。</div>
   </aside>
   <main id="workspace">
@@ -420,13 +473,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <div class="chat-top"><div><div class="eyebrow">平台内容检索</div><h1>新对话</h1><p>根据已索引内容检索并附上来源，不生成未经引用支持的结论。</p></div><button class="btn btn-primary" id="new-chat">＋ 新建对话</button></div>
         <div class="chat-stream" id="chat-stream"><div class="chat-welcome" id="chat-welcome"><div class="chat-welcome-mark">✳</div><div class="chat-welcome-kicker">营销雷达 · 智能工作台</div><h2>今天想先了解什么？</h2><p>搜索行业政策、竞家公开信息与市场动态，也可以查询地图专题和本地资料。</p><div class="suggestion-grid"><button class="suggestion-card" data-question="最近有哪些行业政策情报？"><span>§</span><strong>行业政策追踪</strong><small>检索近期政策与公开通知</small></button><button class="suggestion-card" data-question="整理近期竞家公开信息，并附上来源。"><span>↗</span><strong>竞家公开信息</strong><small>梳理公开动态并查看引用</small></button><button class="suggestion-card" data-question="营销潜力专题的指标口径是什么？"><span>▦</span><strong>经营专题查询</strong><small>了解七类专题的指标说明</small></button><button class="suggestion-card" data-question="查找未来路街道的地图信息"><span>⌖</span><strong>地图地点搜索</strong><small>定位街道、小区与办公区</small></button></div></div></div>
         <div class="chat-dock"><form class="chat-compose" id="chat-form"><textarea id="chat-input" placeholder="输入问题，搜索平台内容与本地资料…" aria-label="输入问题"></textarea><div class="composer-toolbar">
-          <div class="chat-tool-menu" id="chat-tool-menu"><button type="button" class="btn chat-tool-trigger" id="chat-tools-toggle" aria-label="打开技能、插件和文件菜单" aria-expanded="false">＋</button><div class="tool-popover">
-            <strong>技能</strong><button type="button" data-chat-skill="local-search">本地资料检索</button><button type="button" data-chat-skill="sentiment-analysis">舆情分析</button><button type="button" data-chat-skill="workspace">读取工作目录</button>
-            <strong>插件</strong><label><input type="checkbox" data-chat-plugin="radar"> 信息雷达与公开订阅</label><label><input type="checkbox" data-chat-plugin="map"> 郑州三维地图</label><label><input type="checkbox" data-chat-plugin="knowledge"> 本地舆情知识库</label>
-            <strong>深度思考</strong><label><input type="checkbox" id="deep-thinking-toggle"> 为当前问题启用深度思考</label><small class="tool-menu-note">推理效果由模型能力决定；可选择 DeepSeek R1、QwQ 或支持推理的模型。</small>
-            <strong>项目文件</strong><button type="button" data-open-workspace-picker>＋ 添加本地文件 / 文档</button><button type="button" data-model-config-open>⚙ 配置大模型</button>
-            <strong>计划与目标</strong><button type="button" data-create-action="plan">＋ 新建计划</button><button type="button" data-create-action="goal">＋ 新建目标</button><button type="button" id="run-workspace-review">⌕ 审核工作台数据</button>
-            <div class="tool-feedback" id="tool-feedback">已选本地文件会作为项目资料加入当前请求。连接大模型后，请确认资料可发送至所配置的模型服务。</div><div class="tool-action-history" id="tool-action-history"></div>
+          <div class="chat-tool-menu" id="chat-tool-menu"><button type="button" class="btn chat-tool-trigger" id="chat-tools-toggle" aria-label="打开文件、命令、插件和技能菜单" aria-expanded="false">＋</button><div class="tool-popover" role="dialog" aria-label="对话工具菜单">
+            <nav class="tool-menu-nav" aria-label="工具类别">
+              <button type="button" data-tool-section="files">▤ 文件</button><button type="button" data-tool-section="commands" class="active">⌘ 命令</button><button type="button" data-tool-section="plugins">▧ 插件</button><button type="button" data-tool-section="skills">⚒ 技能</button><button type="button" data-tool-section="reasoning">✧ 深度思考</button><button type="button" data-tool-section="settings">⚙ 模型与设置</button>
+            </nav>
+            <div class="tool-menu-content">
+              <section class="tool-menu-panel" data-tool-panel="files"><h3>添加项目资料</h3><button type="button" data-open-workspace-picker>▤ 浏览本地工作目录</button><div class="tool-menu-status">选择项目里的文本资料后，可加入当前对话检索。发送给大模型时，文件内容会传到所配置的模型服务。</div></section>
+              <section class="tool-menu-panel active" data-tool-panel="commands"><h3>快捷命令</h3><button type="button" class="tool-command" data-chat-command="side-chat"><span>⚡ Side Chat</span><small>新建对话</small></button><button type="button" class="tool-command" data-chat-command="spec"><span>▣ Spec</span><small>整理需求</small></button><button type="button" class="tool-command" data-create-action="plan"><span>⌘ Plan</span><small>新建计划</small></button><button type="button" class="tool-command" data-create-action="goal"><span>◎ Goal</span><small>新建目标</small></button><button type="button" class="tool-command" data-chat-command="browser"><span>↗ Browser</span><small>打开信息雷达</small></button><button type="button" class="tool-command" id="run-workspace-review"><span>⌕ Review</span><small>审核工作台</small></button><div class="tool-action-history" id="tool-action-history">读取计划、目标与审核记录…</div></section>
+              <section class="tool-menu-panel" data-tool-panel="plugins"><h3>启用插件</h3><label><input type="checkbox" data-chat-plugin="radar"> 信息雷达与公开订阅</label><label><input type="checkbox" data-chat-plugin="map"> 郑州三维地图与专题</label><label><input type="checkbox" data-chat-plugin="knowledge"> 本地舆情知识库</label><label><input type="checkbox" data-chat-plugin="external"> 指定网址检索</label><div class="tool-menu-status" id="tool-feedback">勾选的插件仅用于当前这条消息，决定站内检索范围。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="skills"><h3>选择技能</h3><button type="button" data-chat-skill="local-search">⌕ 本地资料检索</button><button type="button" data-chat-skill="sentiment-analysis">◉ 舆情分析</button><button type="button" data-chat-skill="workspace">▤ 读取工作目录</button><div class="tool-menu-status">技能会切换当前对话的处理方式；读取目录会打开本地文件选择器。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="reasoning"><h3>推理设置</h3><label><input type="checkbox" id="deep-thinking-toggle"> 为当前问题启用深度思考</label><div class="tool-menu-status">推理效果取决于已连接的模型能力。可配置 DeepSeek、Qwen 或兼容推理的模型。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="settings"><h3>模型和个人设置</h3><button type="button" data-model-config-open>⚙ 配置大模型</button><button type="button" data-page="profile">◉ 打开个人页与设置</button></section>
+            </div>
           </div></div>
           <label class="model-picker">模型<select id="chat-model"><option value="local-search">本地资料检索</option><option value="sentiment-analysis">舆情分析引擎</option></select></label>
           <button type="button" class="btn chat-file-button" id="open-workspace-picker" aria-label="浏览本地工作目录并选择资料" title="浏览本地工作目录并选择资料">▣ 本地工作目录</button>
@@ -444,6 +502,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <div class="radar-columns">
         <section class="panel radar-main"><div class="radar-filter-tabs" id="radar-tabs"><button class="filter-tab active" data-category="">全部</button><button class="filter-tab" data-category="行业政策">行业政策</button><button class="filter-tab" data-category="竞家公开信息">竞家公开信息</button><button class="filter-tab" data-category="市场信息">市场信息</button></div><div id="radar-items"><div class="loading">正在读取信息…</div></div><div class="pagination" id="radar-pagination"></div></section>
         <aside class="panel source-panel"><div class="panel-head"><div><h2>信息源</h2><div class="sub">仅刷新你添加的公开来源</div></div><button class="link-btn" id="toggle-source">＋ 管理</button></div><form class="form-panel hidden" id="source-form"><h3>添加 RSS / JSON 来源</h3><div class="form-grid"><input name="name" placeholder="来源名称" required maxlength="100"><select name="category" required><option value="行业政策">行业政策</option><option value="竞家公开信息">竞家公开信息</option><option value="市场信息">市场信息</option></select><select name="type"><option value="rss">RSS / Atom</option><option value="json">公开 JSON API</option></select><input name="url" type="url" placeholder="https://…" required><div class="field-map hidden"><input name="titlePath" placeholder="标题字段路径，如 data.items"><input name="linkPath" placeholder="链接字段路径，如 url"><input name="summaryPath" placeholder="摘要字段路径，如 description"><input name="datePath" placeholder="发布时间字段路径，如 published_at"></div><div class="form-actions"><button class="btn" type="button" data-cancel-form="source-form">取消</button><button class="btn btn-primary" type="submit">保存来源</button></div></div></form><div class="form-panel hidden" id="manual-panel"><form id="manual-form"><h3>手动添加信息</h3><div class="form-grid"><input name="title" placeholder="标题" required maxlength="240"><select name="category"><option>行业政策</option><option>竞家公开信息</option><option>市场信息</option></select><input name="sourceName" placeholder="来源名称" required maxlength="160"><input name="url" type="url" placeholder="原文链接（可选）"><input name="publishedAt" type="datetime-local"><input name="summary" placeholder="摘要" maxlength="1200"><textarea name="body" placeholder="正文或补充说明"></textarea><div class="form-actions"><button class="btn" type="button" data-cancel-form="manual-panel">取消</button><button class="btn btn-primary" type="submit">保存信息</button></div></div></form></div><div class="source-list" id="source-list"><div class="loading">正在读取来源…</div></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="profile-page">
+      <div class="profile-layout">
+        <div class="page-head"><div><div class="eyebrow">PERSONAL WORKSPACE</div><h1>个人页与设置</h1><p>管理本机账号、大模型、外部信息接入，以及服务检查。</p></div><span class="chip">单人本机模式</span></div>
+        <nav class="profile-settings-tabs" role="tablist" aria-label="个人设置"><button type="button" role="tab" aria-selected="true" class="active" data-profile-tab="info">个人信息</button><button type="button" role="tab" aria-selected="false" data-profile-tab="model">模型配置</button><button type="button" role="tab" aria-selected="false" data-profile-tab="external">外部接入</button><button type="button" role="tab" aria-selected="false" data-profile-tab="updates">检查与更新</button></nav>
+        <section class="profile-settings-panel active" role="tabpanel" id="profile-tab-info" data-profile-panel="info"><div class="profile-card profile-card-narrow"><div class="profile-avatar" aria-hidden="true">欧</div><h2>个人信息</h2><p>个人资料保存在本机 SQLite 数据库中。</p><form class="profile-form" id="profile-form"><label>账号名称<input name="account" maxlength="80" required placeholder="输入账号名称"></label><div class="profile-account-meta"><span>工作台类型</span><strong>本机单人工作台</strong></div><label>设置或修改密码<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="留空则保持当前密码"></label><span class="profile-password-state" id="profile-password-state">正在读取密码状态…</span><p class="profile-form-note">密码以不可逆摘要形式存储，不会显示或回传明文。请勿填写其他网站正在使用的密码。</p><button class="btn btn-primary" type="submit">保存个人资料</button></form><div class="profile-account-meta"><span>资料目录</span><strong>E:\联通黑客送</strong></div></div></section>
+        <section class="profile-settings-panel" role="tabpanel" id="profile-tab-model" data-profile-panel="model" hidden><div class="profile-settings-list"><section class="profile-card"><h2>模型配置</h2><p>连接兼容 OpenAI 的大模型服务，配置后可在新对话中切换模型。</p><div class="profile-model-status"><strong id="profile-model-name">正在读取模型状态…</strong><span id="profile-model-detail">检查本机保存的服务地址和模型。</span></div><div class="profile-model-actions"><button type="button" class="btn btn-primary" data-model-config-open>模型配置</button><button type="button" class="btn" id="test-saved-model">测试连通性</button></div><p class="model-test-status" id="profile-model-test-status" role="status" aria-live="polite"></p></section><section class="profile-card"><h2>推理模式</h2><p>深度思考可在新对话加号菜单中按问题开启，效果取决于当前模型能力。</p></section></div></section>
+        <section class="profile-settings-panel" role="tabpanel" id="profile-tab-external" data-profile-panel="external" hidden><div class="profile-settings-list"><section class="profile-card"><h2>指定网址检索</h2><p>添加公开搜索页、RSS/Atom 或 JSON 搜索 API。新对话勾选“指定网址检索”后，会从已启用的网址取回结果并附上引用。</p><form class="external-url-form" id="external-url-form"><label>公开 HTTPS URL<input name="url" type="text" inputmode="url" required maxlength="1800" placeholder="https://example.com/search?q={query}"></label><button class="btn btn-primary" type="submit">添加 URL</button></form><p class="profile-form-note">URL 可用 <code>{query}</code> 标出关键词位置；未写占位符时自动追加 q 参数。只访问你指定的公网地址，不访问内网或跳转地址。</p><div class="external-source-list" id="external-source-list"><div class="loading">正在读取已保存的网址…</div></div><form class="external-search-test" id="external-search-test"><label>测试关键词<input id="external-test-query" name="query" type="search" placeholder="例如：行业政策" value="行业政策"></label><div class="profile-model-actions"><button class="btn" type="submit">检索已启用网址</button></div><div class="external-test-results" id="external-test-results" role="status" aria-live="polite"></div></form></section><section class="profile-card"><h2>CLI 接入</h2><p>参考 LangBot 的 CLI 运维方式，检查本机 LangBot 状态。此连接只运行固定只读的 <code>lbctl status</code>，不执行任意命令。</p><div class="profile-model-actions"><button type="button" class="btn" id="check-cli">检查 lbctl CLI</button><span class="chip" id="cli-status">尚未检查</span></div><pre class="cli-status-output hidden" id="cli-status-output"></pre></section></div></section>
+        <section class="profile-settings-panel" role="tabpanel" id="profile-tab-updates" data-profile-panel="updates" hidden><div class="profile-settings-list"><section class="profile-card"><h2>检查与更新</h2><p>检查本机服务、数据库、模型配置和外部来源状态。</p><div class="profile-model-status" id="runtime-check-status"><strong>尚未检查</strong><span>点击下方按钮读取本机服务状态。</span></div><div class="profile-model-actions"><button type="button" class="btn btn-primary" id="check-runtime">立即检查</button></div></section><section class="profile-card"><h2>应用更新</h2><p>当前未配置远程发布渠道，因此无法查询新版本。服务检查不会安装或修改任何内容。</p><div class="profile-account-meta"><span>版本来源</span><strong>未配置</strong></div></section></div></section>
       </div>
     </section>
 
@@ -467,7 +536,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </dialog>
 <dialog class="action-dialog model-config-dialog" id="model-config-dialog">
   <div class="dialog-head"><div><h2>连接大模型</h2><small class="muted">配置 OpenAI 兼容接口</small></div><button type="button" class="dialog-close" data-close-dialog="model-config-dialog" aria-label="关闭模型设置">×</button></div>
-  <form class="action-form" id="model-config-form"><label>服务类型<select name="provider"><option value="openai-compatible">OpenAI 兼容接口</option><option value="deepseek">DeepSeek</option><option value="dashscope">阿里云百炼 / Qwen</option><option value="ollama">Ollama 本地服务</option></select></label><label>接口地址<input name="baseUrl" type="url" required placeholder="https://api.openai.com/v1"></label><label>模型名称<input name="model" required maxlength="160" placeholder="例如 gpt-4o-mini / deepseek-chat / qwen-plus"></label><label>API Key<input name="apiKey" type="password" autocomplete="new-password" placeholder="本地模型可留空；留空时保留已保存的 Key"></label><p class="model-config-note">设置保存在本机。使用大模型时，问题和已选本地文件内容会发送到此处配置的服务；不要附加不应外传的资料。</p><div class="dialog-actions"><button type="button" class="btn" data-close-dialog="model-config-dialog">取消</button><button type="submit" class="btn btn-primary">保存并启用</button></div></form>
+  <form class="action-form" id="model-config-form"><label>服务类型<select name="provider"><option value="openai-compatible">OpenAI 兼容接口</option><option value="deepseek">DeepSeek</option><option value="dashscope">阿里云百炼 / Qwen</option><option value="ollama">Ollama 本地服务</option></select></label><label>接口地址<input name="baseUrl" type="url" required placeholder="https://api.openai.com/v1"></label><label>模型名称<input name="model" required maxlength="160" placeholder="例如 gpt-4o-mini / deepseek-chat / qwen-plus"></label><label>API Key<input name="apiKey" type="password" autocomplete="new-password" placeholder="本地模型可留空；留空时保留已保存的 Key"></label><p class="model-config-note">设置保存在本机。使用大模型时，问题和已选本地文件内容会发送到此处配置的服务；不要附加不应外传的资料。</p><p class="model-test-status" id="model-test-status" role="status" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="btn" data-close-dialog="model-config-dialog">取消</button><button type="button" class="btn" id="test-model-config">测试连通性</button><button type="submit" class="btn btn-primary">保存并启用</button></div></form>
 </dialog>
 <dialog class="workspace-dialog" id="workspace-picker-dialog">
   <div class="dialog-head"><div><h2>选择本地工作目录文件</h2><small class="muted">仅可读取 E:\联通黑客送 内的文本文件，文件内容只用于本地检索</small></div><button type="button" class="dialog-close" data-close-dialog="workspace-picker-dialog" aria-label="关闭">×</button></div>
@@ -506,7 +575,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
 
   const state = { page: 'dashboard', conversationId: null, conversations: [], messages: [], radarCategory: '', radarPage: 1, radarQuery: '', radarSort: 'published', radarPages: 1, radarItems: [], selectedRadarItem: null, model: 'local-search', llmModelName: '大模型', deepThinking: false, contextPaths: [], workspacePath: '.', previewPath: '' }
-  const pageIds = { dashboard: 'dashboard', chat: 'chat-page', radar: 'radar-page' }
+  const pageIds = { dashboard: 'dashboard', chat: 'chat-page', radar: 'radar-page', profile: 'profile-page' }
   let dashboardMapInitialized = false
   let mapAppPromise = null
   const chatWelcomeHtml = $('#chat-welcome').outerHTML
@@ -552,14 +621,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
 
   function navigate(page, options = {}) {
-    if (!['dashboard', 'chat', 'radar'].includes(page)) page = 'dashboard'
+    if (!Object.hasOwn(pageIds, page)) page = 'dashboard'
     state.page = page
     for (const button of $$('.side-link')) {
       const active = button.dataset.page === page
       if (active) button.setAttribute('aria-current', 'page')
       else button.removeAttribute('aria-current')
     }
-    for (const key of ['dashboard', 'chat', 'radar']) $(`#${pageIds[key]}`).classList.toggle('active', key === page)
+    for (const key of Object.keys(pageIds)) $(`#${pageIds[key]}`).classList.toggle('active', key === page)
     const mapScreen = $('#map-screen')
     $('.twin-map-stage').append(mapScreen)
     mapScreen.dataset.embedded = 'true'
@@ -569,6 +638,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     if (page === 'dashboard') loadDashboard().finally(() => setTimeout(() => { if (state.page === 'dashboard') loadMapApp().catch(() => {}) }, 350))
     if (page === 'radar') loadRadar()
     if (page === 'chat') loadConversationList()
+    if (page === 'profile') loadProfile()
     if (page === 'dashboard') requestAnimationFrame(() => {
       if (window.YingxiaoMap) initializeDashboardMap()
       else { renderTwinChart(); renderRadarTrend() }
@@ -837,7 +907,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     host.innerHTML = result.items.map(item => {
       const tone = item.sentiment?.label === '偏正面' ? 'positive' : item.sentiment?.label === '偏负面' ? 'negative' : ''
       const summary = item.summary || item.body || '暂无摘要'
-      return `<article class="radar-entry" id="radar-item-${escapeHtml(item.id)}" data-radar-entry="${escapeHtml(item.id)}" tabindex="0" aria-label="${escapeHtml(item.title)}，悬停查看概要，双击查看详情"><div class="radar-entry-heading"><h3>${escapeHtml(item.title)}</h3><span class="radar-entry-open-hint">双击查看详情</span></div><div class="radar-entry-tags">${categoryChip(item.category)}${itemOrigin(item)}<span class="chip radar-source-chip">${escapeHtml(item.sourceName || '未注明来源')}</span><span class="sentiment-label ${tone}">${escapeHtml(item.sentiment?.label || '待分析')}</span></div><div class="radar-entry-summary"><strong>信息概要</strong><span>${escapeHtml(summary)}</span><div class="radar-entry-meta"><span>发布 ${escapeHtml(dateText(item.publishedAt))}</span><span>采集 ${escapeHtml(dateText(item.collectedAt))}</span></div><small>双击词条可查看正文并跳转原文</small></div></article>`
+      return `<article class="radar-entry" id="radar-item-${escapeHtml(item.id)}" data-radar-entry="${escapeHtml(item.id)}" tabindex="0" aria-label="${escapeHtml(item.title)}，悬停查看概要，双击查看详情"><div class="radar-entry-heading"><h3>${escapeHtml(item.title)}</h3><span class="radar-entry-open-hint">双击查看详情</span></div><div class="radar-entry-tags">${categoryChip(item.category)}${itemOrigin(item)}</div><div class="radar-entry-summary"><strong>信息概要</strong><span>${escapeHtml(summary)}</span><div class="radar-entry-tags radar-entry-detail-tags"><span class="chip radar-source-chip">来源：${escapeHtml(item.sourceName || '未注明来源')}</span><span class="sentiment-label ${tone}">${escapeHtml(item.sentiment?.label || '待分析')}</span></div><div class="radar-entry-meta"><span>发布 ${escapeHtml(dateText(item.publishedAt))}</span><span>采集 ${escapeHtml(dateText(item.collectedAt))}</span></div><small>双击词条可查看正文并跳转原文</small></div></article>`
     }).join('')
     const pagination = $('#radar-pagination')
     pagination.innerHTML = `<button class="mini-btn" data-radar-page="${Math.max(1, result.page - 1)}" ${result.page <= 1 ? 'disabled' : ''}>← 上一页</button><span>第 ${result.page} / ${Math.max(1, result.pages)} 页 · 共 ${result.total} 条</span><button class="mini-btn" data-radar-page="${Math.min(result.pages || 1, result.page + 1)}" ${result.page >= result.pages ? 'disabled' : ''}>下一页 →</button>`
@@ -952,6 +1022,95 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       form.elements.apiKey.value = ''
       $('#model-config-dialog').showModal()
     } catch (error) { toast(error.message) }
+  }
+  async function loadProfile() {
+    try {
+      const [profile, config] = await Promise.all([api('/api/profile'), api('/api/model-config')])
+      const form = $('#profile-form')
+      form.elements.account.value = profile.account || ''
+      form.elements.password.value = ''
+      $('#profile-password-state').textContent = profile.passwordSet ? '密码已设置 · 原文不可回显' : '尚未设置本机个人密码'
+      $('#profile-model-name').textContent = config.configured ? config.model : '尚未连接大模型'
+      const providers = { 'openai-compatible': 'OpenAI 兼容接口', deepseek: 'DeepSeek', dashscope: '阿里云百炼 / Qwen', ollama: 'Ollama 本地服务' }
+      $('#profile-model-detail').textContent = config.configured ? `${providers[config.provider] || config.provider} · ${config.baseUrl}${config.apiKeySet ? ' · API Key 已保存' : ' · 本地无密钥'}` : '先填写接口地址、模型名称和 API Key，再执行连通性测试。'
+    } catch (error) {
+      $('#profile-password-state').textContent = error.message
+      $('#profile-model-name').textContent = '无法读取设置'
+      $('#profile-model-detail').textContent = error.message
+    }
+  }
+  async function loadExternalSources() {
+    const host = $('#external-source-list')
+    if (!host) return
+    host.innerHTML = '<div class="loading">正在读取已保存的网址…</div>'
+    try {
+      const { sources } = await api('/api/external-search/sources')
+      host.innerHTML = sources.length ? sources.map(source => `<article class="external-source-item" data-external-source-id="${source.id}"><div><strong>${escapeHtml(source.host || source.url)}</strong><small>${escapeHtml(source.url)}</small><small>${source.enabled ? '已启用' : '已停用'}${source.lastCheckedAt ? ` · 最近检索 ${escapeHtml(dateText(source.lastCheckedAt))}` : ''}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? ` · ${escapeHtml(source.lastError)}` : ''}</small></div><div class="external-source-actions"><button type="button" class="mini-btn" data-external-action="toggle">${source.enabled ? '停用' : '启用'}</button><button type="button" class="mini-btn" data-external-action="delete">删除</button></div></article>`).join('') : '<div class="empty">还没有指定网址。添加公开搜索页或 API URL 后，可在新对话中选择“指定网址检索”。</div>'
+    } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+  }
+  function renderExternalSearch(result) {
+    const host = $('#external-test-results')
+    const errors = (result.errors || []).map(item => `<div class="error">${escapeHtml(item.host || '指定网址')}: ${escapeHtml(item.error)}</div>`).join('')
+    const results = (result.results || []).map(item => `<a class="external-result" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.sourceName || item.category || '外部来源')}${item.excerpt ? ` · ${escapeHtml(item.excerpt)}` : ''}</small></a>`).join('')
+    host.innerHTML = `${results || (!errors ? '<div class="empty">没有检索到结果。</div>' : '')}${errors}`
+  }
+  async function runExternalSearch(event) {
+    event.preventDefault()
+    const form = event.currentTarget, button = form.querySelector('button[type="submit"]')
+    const query = $('#external-test-query').value.trim(), oldText = button.textContent
+    if (!query) { toast('请输入测试关键词'); return }
+    button.disabled = true; button.textContent = '正在检索…'
+    $('#external-test-results').innerHTML = '<div class="loading">正在查询已启用的网址…</div>'
+    try { renderExternalSearch(await api('/api/external-search', { method: 'POST', body: JSON.stringify({ query }) })); await loadExternalSources() }
+    catch (error) { $('#external-test-results').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  async function checkLangBotCli(button) {
+    const status = $('#cli-status'), output = $('#cli-status-output'), oldText = button.textContent
+    button.disabled = true; button.textContent = '正在检查…'; status.textContent = '检查中'
+    output.classList.add('hidden'); output.textContent = ''
+    try {
+      const result = await api('/api/integrations/langbot/check', { method: 'POST', body: '{}' })
+      status.textContent = '已连接'; output.textContent = result.output || 'CLI 已返回状态，但没有额外输出。'; output.classList.remove('hidden')
+    } catch (error) { status.textContent = '未连接'; output.textContent = error.message; output.classList.remove('hidden') }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  async function checkRuntime(button) {
+    const status = $('#runtime-check-status'), oldText = button.textContent
+    button.disabled = true; button.textContent = '检查中…'
+    status.innerHTML = '<strong>正在检查本机服务</strong><span>读取数据库、模型配置和外部来源状态。</span>'
+    try {
+      const result = await api('/api/runtime/check')
+      status.innerHTML = `<strong>本机服务正常 · ${escapeHtml(result.node)}</strong><span>SQLite：${escapeHtml(result.database)} · 模型：${result.modelConfigured ? '已配置' : '未配置'} · 指定网址：${Number(result.externalSources.enabled)} 个启用 / ${Number(result.externalSources.total)} 个 · 检查时间 ${escapeHtml(dateText(result.checkedAt))}</span>`
+    } catch (error) { status.innerHTML = `<strong>检查失败</strong><span>${escapeHtml(error.message)}</span>` }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  function selectProfileTab(name) {
+    $$('[data-profile-tab]').forEach(button => {
+      const active = button.dataset.profileTab === name
+      button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active))
+    })
+    $$('[data-profile-panel]').forEach(panel => {
+      const active = panel.dataset.profilePanel === name
+      panel.classList.toggle('active', active); panel.hidden = !active
+    })
+    if (name === 'external') loadExternalSources()
+  }
+  async function testModelConnection(form, statusNode, button) {
+    const oldText = button.textContent
+    button.disabled = true; button.textContent = '正在测试…'
+    statusNode.className = 'model-test-status'; statusNode.textContent = '正在向模型服务发送最小连接请求…'
+    try {
+      const values = form ? Object.fromEntries(new FormData(form).entries()) : {}
+      const result = await api('/api/model-config/test', { method: 'POST', body: JSON.stringify(values) })
+      statusNode.className = 'model-test-status success'; statusNode.textContent = `${result.message} · ${result.model}`
+      if (!form) toast('模型服务连接成功')
+      return true
+    } catch (error) {
+      statusNode.className = 'model-test-status error'; statusNode.textContent = error.message
+      if (!form) toast(error.message)
+      return false
+    } finally { button.disabled = false; button.textContent = oldText }
   }
   function closeChatTools() {
     $('#chat-tool-menu').classList.remove('open')
@@ -1081,6 +1240,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       $('#tool-feedback').textContent = `当前对话已切换到${state.model === 'sentiment-analysis' ? '舆情分析引擎' : '本地资料检索'}。`
       closeChatTools(); return
     }
+    const command = event.target.closest('[data-chat-command]')
+    if (command) {
+      const action = command.dataset.chatCommand
+      closeChatTools()
+      if (action === 'side-chat') { navigate('chat'); await createConversation(); return }
+      if (action === 'spec') {
+        const request = $('#chat-input').value.trim()
+        $('#chat-input').value = `${request ? `请把以下内容整理成清晰的功能需求规格，包含目标、范围、功能点和验收标准：\n${request}` : '请把我的想法整理成清晰的功能需求规格，包含目标、范围、功能点和验收标准。'}`
+        $('#chat-input').focus(); navigate('chat'); return
+      }
+      if (action === 'browser') {
+        const query = $('#chat-input').value.trim()
+        navigate('radar')
+        if (query) { state.radarQuery = query; state.radarPage = 1; $('#radar-search').value = query; loadRadar(); searchRadarIndex() }
+        $('#radar-search').focus(); return
+      }
+    }
     const createAction = event.target.closest('[data-create-action]')
     if (createAction) {
       closeChatTools()
@@ -1111,7 +1287,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       syncDashboardMapLayers(); return
     }
     const pageButton = event.target.closest('[data-page]')
-    if (pageButton) { navigate(pageButton.dataset.page); return }
+    if (pageButton) { closeChatTools(); navigate(pageButton.dataset.page); return }
     const goButton = event.target.closest('[data-go]')
     if (goButton) { navigate(goButton.dataset.go, { addSource: goButton.dataset.addSource === 'true' }); if (goButton.dataset.addSource === 'true') $('#source-form').classList.remove('hidden'); return }
     const conversation = event.target.closest('[data-conversation]')
@@ -1228,6 +1404,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   $('#chat-model').addEventListener('change', event => { state.model = event.target.value; updatePrivacyNote() })
   $('#deep-thinking-toggle').addEventListener('change', event => { state.deepThinking = event.target.checked })
   $('#open-workspace-picker').addEventListener('click', () => openWorkspacePicker())
+  $$('[data-tool-section]').forEach(button => button.addEventListener('click', () => {
+    const section = button.dataset.toolSection
+    $$('[data-tool-section]').forEach(item => item.classList.toggle('active', item === button))
+    $$('[data-tool-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.toolPanel === section))
+  }))
   $('#chat-tools-toggle').addEventListener('click', () => {
     const menu = $('#chat-tool-menu'), open = !menu.classList.contains('open')
     menu.classList.toggle('open', open)
@@ -1249,9 +1430,53 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       state.model = 'llm'; $('#chat-model').value = 'llm'
       updatePrivacyNote()
       $('#model-config-dialog').close()
+      await loadProfile()
       toast(`已启用大模型：${config.model}`)
     } catch (error) { toast(error.message) }
   })
+  $('#test-model-config').addEventListener('click', event => testModelConnection($('#model-config-form'), $('#model-test-status'), event.currentTarget))
+  $('#test-saved-model').addEventListener('click', event => testModelConnection(null, $('#profile-model-test-status'), event.currentTarget))
+  $$('[data-profile-tab]').forEach(button => button.addEventListener('click', () => selectProfileTab(button.dataset.profileTab)))
+  $('#profile-form').addEventListener('submit', async event => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const values = Object.fromEntries(new FormData(form).entries())
+    try {
+      const profile = await api('/api/profile', { method: 'POST', body: JSON.stringify(values) })
+      form.elements.password.value = ''
+      $('#profile-password-state').textContent = profile.passwordSet ? '密码已设置 · 原文不可回显' : '尚未设置本机个人密码'
+      toast('个人资料已保存')
+    } catch (error) { toast(error.message) }
+  })
+  $('#external-url-form').addEventListener('submit', async event => {
+    event.preventDefault()
+    const form = event.currentTarget, values = Object.fromEntries(new FormData(form).entries())
+    try {
+      await api('/api/external-search/sources', { method: 'POST', body: JSON.stringify(values) })
+      form.reset(); await loadExternalSources(); toast('已添加指定网址')
+    } catch (error) { toast(error.message) }
+  })
+  $('#external-source-list').addEventListener('click', async event => {
+    const button = event.target.closest('[data-external-action]')
+    if (!button) return
+    const card = button.closest('[data-external-source-id]'), sourceId = card?.dataset.externalSourceId
+    if (!sourceId) return
+    try {
+      if (button.dataset.externalAction === 'toggle') {
+        const source = (await api('/api/external-search/sources')).sources.find(item => String(item.id) === sourceId)
+        if (!source) return
+        await api(`/api/external-search/sources/${sourceId}`, { method: 'PUT', body: JSON.stringify({ enabled: !source.enabled }) })
+        toast(source.enabled ? '已停用指定网址' : '已启用指定网址')
+      } else if (button.dataset.externalAction === 'delete') {
+        if (!window.confirm('删除这个指定网址？')) return
+        await api(`/api/external-search/sources/${sourceId}`, { method: 'DELETE' }); toast('已删除指定网址')
+      }
+      await loadExternalSources()
+    } catch (error) { toast(error.message) }
+  })
+  $('#external-search-test').addEventListener('submit', runExternalSearch)
+  $('#check-cli').addEventListener('click', event => checkLangBotCli(event.currentTarget))
+  $('#check-runtime').addEventListener('click', event => checkRuntime(event.currentTarget))
   $('#attach-workspace-file').addEventListener('click', () => {
     if (!state.previewPath) return
     if (!state.contextPaths.includes(state.previewPath)) state.contextPaths.push(state.previewPath)
@@ -1287,7 +1512,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   const todayLabel = $('#today-label')
   if (todayLabel) todayLabel.textContent = new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })
   bindSuggestions()
-  const initialPage = ['dashboard', 'chat', 'radar', 'map'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard'
+  const initialPage = ['dashboard', 'chat', 'radar', 'profile', 'map'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dashboard'
   navigate(initialPage)
 })()
 </script>

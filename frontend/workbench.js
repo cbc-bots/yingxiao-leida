@@ -489,6 +489,63 @@
       $('#profile-model-detail').textContent = error.message
     }
   }
+  async function loadExternalSources() {
+    const host = $('#external-source-list')
+    if (!host) return
+    host.innerHTML = '<div class="loading">正在读取已保存的网址…</div>'
+    try {
+      const { sources } = await api('/api/external-search/sources')
+      host.innerHTML = sources.length ? sources.map(source => `<article class="external-source-item" data-external-source-id="${source.id}"><div><strong>${escapeHtml(source.host || source.url)}</strong><small>${escapeHtml(source.url)}</small><small>${source.enabled ? '已启用' : '已停用'}${source.lastCheckedAt ? ` · 最近检索 ${escapeHtml(dateText(source.lastCheckedAt))}` : ''}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? ` · ${escapeHtml(source.lastError)}` : ''}</small></div><div class="external-source-actions"><button type="button" class="mini-btn" data-external-action="toggle">${source.enabled ? '停用' : '启用'}</button><button type="button" class="mini-btn" data-external-action="delete">删除</button></div></article>`).join('') : '<div class="empty">还没有指定网址。添加公开搜索页或 API URL 后，可在新对话中选择“指定网址检索”。</div>'
+    } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+  }
+  function renderExternalSearch(result) {
+    const host = $('#external-test-results')
+    const errors = (result.errors || []).map(item => `<div class="error">${escapeHtml(item.host || '指定网址')}: ${escapeHtml(item.error)}</div>`).join('')
+    const results = (result.results || []).map(item => `<a class="external-result" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.sourceName || item.category || '外部来源')}${item.excerpt ? ` · ${escapeHtml(item.excerpt)}` : ''}</small></a>`).join('')
+    host.innerHTML = `${results || (!errors ? '<div class="empty">没有检索到结果。</div>' : '')}${errors}`
+  }
+  async function runExternalSearch(event) {
+    event.preventDefault()
+    const form = event.currentTarget, button = form.querySelector('button[type="submit"]')
+    const query = $('#external-test-query').value.trim(), oldText = button.textContent
+    if (!query) { toast('请输入测试关键词'); return }
+    button.disabled = true; button.textContent = '正在检索…'
+    $('#external-test-results').innerHTML = '<div class="loading">正在查询已启用的网址…</div>'
+    try { renderExternalSearch(await api('/api/external-search', { method: 'POST', body: JSON.stringify({ query }) })); await loadExternalSources() }
+    catch (error) { $('#external-test-results').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  async function checkLangBotCli(button) {
+    const status = $('#cli-status'), output = $('#cli-status-output'), oldText = button.textContent
+    button.disabled = true; button.textContent = '正在检查…'; status.textContent = '检查中'
+    output.classList.add('hidden'); output.textContent = ''
+    try {
+      const result = await api('/api/integrations/langbot/check', { method: 'POST', body: '{}' })
+      status.textContent = '已连接'; output.textContent = result.output || 'CLI 已返回状态，但没有额外输出。'; output.classList.remove('hidden')
+    } catch (error) { status.textContent = '未连接'; output.textContent = error.message; output.classList.remove('hidden') }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  async function checkRuntime(button) {
+    const status = $('#runtime-check-status'), oldText = button.textContent
+    button.disabled = true; button.textContent = '检查中…'
+    status.innerHTML = '<strong>正在检查本机服务</strong><span>读取数据库、模型配置和外部来源状态。</span>'
+    try {
+      const result = await api('/api/runtime/check')
+      status.innerHTML = `<strong>本机服务正常 · ${escapeHtml(result.node)}</strong><span>SQLite：${escapeHtml(result.database)} · 模型：${result.modelConfigured ? '已配置' : '未配置'} · 指定网址：${Number(result.externalSources.enabled)} 个启用 / ${Number(result.externalSources.total)} 个 · 检查时间 ${escapeHtml(dateText(result.checkedAt))}</span>`
+    } catch (error) { status.innerHTML = `<strong>检查失败</strong><span>${escapeHtml(error.message)}</span>` }
+    finally { button.disabled = false; button.textContent = oldText }
+  }
+  function selectProfileTab(name) {
+    $$('[data-profile-tab]').forEach(button => {
+      const active = button.dataset.profileTab === name
+      button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active))
+    })
+    $$('[data-profile-panel]').forEach(panel => {
+      const active = panel.dataset.profilePanel === name
+      panel.classList.toggle('active', active); panel.hidden = !active
+    })
+    if (name === 'external') loadExternalSources()
+  }
   async function testModelConnection(form, statusNode, button) {
     const oldText = button.textContent
     button.disabled = true; button.textContent = '正在测试…'
@@ -829,6 +886,7 @@
   })
   $('#test-model-config').addEventListener('click', event => testModelConnection($('#model-config-form'), $('#model-test-status'), event.currentTarget))
   $('#test-saved-model').addEventListener('click', event => testModelConnection(null, $('#profile-model-test-status'), event.currentTarget))
+  $$('[data-profile-tab]').forEach(button => button.addEventListener('click', () => selectProfileTab(button.dataset.profileTab)))
   $('#profile-form').addEventListener('submit', async event => {
     event.preventDefault()
     const form = event.currentTarget
@@ -840,6 +898,35 @@
       toast('个人资料已保存')
     } catch (error) { toast(error.message) }
   })
+  $('#external-url-form').addEventListener('submit', async event => {
+    event.preventDefault()
+    const form = event.currentTarget, values = Object.fromEntries(new FormData(form).entries())
+    try {
+      await api('/api/external-search/sources', { method: 'POST', body: JSON.stringify(values) })
+      form.reset(); await loadExternalSources(); toast('已添加指定网址')
+    } catch (error) { toast(error.message) }
+  })
+  $('#external-source-list').addEventListener('click', async event => {
+    const button = event.target.closest('[data-external-action]')
+    if (!button) return
+    const card = button.closest('[data-external-source-id]'), sourceId = card?.dataset.externalSourceId
+    if (!sourceId) return
+    try {
+      if (button.dataset.externalAction === 'toggle') {
+        const source = (await api('/api/external-search/sources')).sources.find(item => String(item.id) === sourceId)
+        if (!source) return
+        await api(`/api/external-search/sources/${sourceId}`, { method: 'PUT', body: JSON.stringify({ enabled: !source.enabled }) })
+        toast(source.enabled ? '已停用指定网址' : '已启用指定网址')
+      } else if (button.dataset.externalAction === 'delete') {
+        if (!window.confirm('删除这个指定网址？')) return
+        await api(`/api/external-search/sources/${sourceId}`, { method: 'DELETE' }); toast('已删除指定网址')
+      }
+      await loadExternalSources()
+    } catch (error) { toast(error.message) }
+  })
+  $('#external-search-test').addEventListener('submit', runExternalSearch)
+  $('#check-cli').addEventListener('click', event => checkLangBotCli(event.currentTarget))
+  $('#check-runtime').addEventListener('click', event => checkRuntime(event.currentTarget))
   $('#attach-workspace-file').addEventListener('click', () => {
     if (!state.previewPath) return
     if (!state.contextPaths.includes(state.previewPath)) state.contextPaths.push(state.previewPath)
