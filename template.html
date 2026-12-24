@@ -1,54 +1,538 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>营销雷达 · 郑州行业竞争智能监测台 V4.0</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>营销雷达 · 行业竞争智能工作台</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e8edf0;color:#1c3244;font:14px "Microsoft YaHei UI",sans-serif;overflow:hidden}button,input{font:inherit;color:inherit;border:none;background:none;outline-offset:2px}button{cursor:pointer;padding:0}button:hover,button.active{color:#d82842;background:#fff2f4}canvas{position:absolute;inset:0;touch-action:none}#labels{pointer-events:none}.sheet,nav button{background:white;border-radius:12px;box-shadow:0 3px 14px #17355221,0 0 0 1px #10293308}
-header{position:fixed;left:22px;top:22px;width:min(410px,calc(100% - 44px))}form{height:56px;display:flex;align-items:center;padding:0 8px 0 15px;gap:9px}strong{font-size:17px;white-space:nowrap}input{min-width:0;flex:1;border-left:1px solid #dbe2e8;padding:3px 0 3px 12px}form button{background:#e32e46;color:white;border-radius:9px;width:40px;height:40px}svg{vertical-align:middle}nav{display:flex;gap:7px;margin-top:11px}nav button{font-size:13px;padding:8px 13px;border-radius:22px}
-#results{margin-top:6px;max-height:52vh;overflow:auto}#results button{display:block;width:100%;padding:13px 17px;text-align:left;border-bottom:1px solid #edf0f4}small{color:#6c7f8e}#results small{float:right;margin-left:9px}
-article{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:14px 18px;border-left:5px solid #e32e46}article b{min-width:min(230px,46vw);font-size:17px;display:block;max-width:min(46vw,460px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}article button{float:right;padding:7px;margin-left:12px;border-radius:7px;color:#ce2941}article small{display:block;min-width:min(235px,48vw);margin-top:5px}
-footer,#scale{position:fixed;bottom:9px;font-size:11px;color:#405769;text-shadow:0 0 4px white,0 0 4px white}footer{left:16px;background:#ffffffdc;padding:4px 8px;border-radius:5px}a{color:inherit}#scale{right:22px;text-align:center;border:solid currentColor;border-width:0 2px 2px;padding-bottom:2px}#load{position:fixed;top:47%;width:100%;text-align:center}#tip{position:fixed;background:white;padding:6px 10px;border-radius:6px;pointer-events:none}
-@media(max-width:680px){header{top:10px;left:10px;width:calc(100% - 20px)}aside{top:120px;right:10px}#opts{top:120px;right:62px}nav button{font-size:12px;padding:7px 10px}footer span{display:none}article{padding:10px;font-size:12px}article button{margin-left:2px}article b{font-size:14px}form{gap:6px;padding-left:8px}strong{font-size:14px}input{font-size:13px}}
-</style><style>
-header{z-index:2}#tabs{display:flex;padding:4px;margin-top:10px;gap:3px}#tabs button{flex:1;font-size:14px;font-weight:600;border-radius:9px;height:36px}#tabs .chosen{background:#dc1534;color:white}#key{margin-top:10px;padding:13px 16px;width:300px;font-size:13px}
-#key i{display:block;height:7px;background:linear-gradient(90deg,#ffe2e4,#ff99a4,#f74a5c,#ce0026,#940015);margin:10px 0 4px;border-radius:6px}
-#key div{display:flex;justify-content:space-between}#source{color:#b10d29;float:right}#key small{font-size:11px}#key p{margin:8px 0 0;color:#68727f;font-size:12px}
-#metrics{clear:both;padding-top:10px;line-height:1.55;min-width:310px}
-#metrics strong{font:700 32px Arial;color:#cc0b2a;margin-right:10px}
-#metrics .bar{display:flex;height:6px;border-radius:6px;overflow:hidden;margin:7px 0}
-#metrics .row{display:flex;gap:16px;justify-content:space-between;font-size:12px}
-#metrics em{color:#ad1531;font-size:12px;background:#fff0f2;padding:3px 6px;border-radius:5px;font-style:normal}
-#metrics button{float:none;margin:4px 0 0;padding:4px 0}article{z-index:1}article small{max-width:440px}
-dialog{border:0;border-radius:16px;width:min(450px,92vw);color:#22384b;padding:24px;line-height:1.8}dialog::backdrop{background:#18263255}dialog button{float:right;font-size:19px}
-#tabs[hidden],#metrics[hidden],nav[hidden]{display:none}
-@media(max-width:680px){#key{width:246px;padding:9px 11px}#tabs button{font-size:13px;height:32px}#metrics{min-width:0}#metrics .row{gap:6px;font-size:11px}article{width:94%}body:has(article:not([hidden])) #key p{display:none}#metrics strong{font-size:24px}}
+:root{font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:#20283d;background:#f6f7fb;font-synthesis:none;--brand:#E60012;--brand-soft:#FFF0F2;--muted:#7d8499;--line:#e7e9f1;--panel:#fff;--sidebar:252px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-size:14px}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b9b5ff;outline-offset:2px}a{color:inherit}#app-shell{height:100%;min-height:0;display:flex;background:#f6f7fb}
+#sidebar{position:relative;z-index:20;flex:0 0 var(--sidebar);width:var(--sidebar);height:100%;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);padding:22px 14px 14px;transition:transform .22s ease}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 24px;font-size:18px;font-weight:750;letter-spacing:-.3px}.brand-mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,#736afa,#5147db);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 6px 15px #675df344}.brand small{display:block;color:#9ba0b0;font-size:10px;font-weight:500;letter-spacing:.5px;margin-top:1px}
+.side-label{padding:10px 12px 7px;color:#a0a5b4;font-size:11px;letter-spacing:.7px;font-weight:700}.side-nav{display:grid;gap:5px}.side-link{height:43px;display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:11px;background:transparent;color:#616a80;text-align:left;padding:0 12px;font-weight:550;transition:background .15s,color .15s}.side-link:hover{background:#f6f6fc;color:#343954}.side-link[aria-current=page]{background:var(--brand-soft);color:var(--brand);font-weight:700}.side-icon{width:20px;text-align:center;font-size:17px}.side-spacer{flex:1}.sidebar-note{border-top:1px solid var(--line);padding:13px 10px 4px;color:#9298aa;font-size:11px;line-height:1.55}.sidebar-note strong{color:#626a80;font-weight:650}
+#workspace{position:relative;flex:1;min-width:0;height:100%;overflow:hidden}.page{position:absolute;inset:0;overflow:auto;padding:34px clamp(22px,4vw,60px) 48px;display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 auto 25px;max-width:1280px}.eyebrow{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.35px;margin-bottom:8px}.page-head h1{font-size:27px;line-height:1.22;margin:0;color:#242b41;letter-spacing:-.6px}.page-head p{margin:8px 0 0;color:var(--muted);line-height:1.6}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:650;transition:.15s;white-space:nowrap}.btn:hover{border-color:#cbc8ff;color:var(--brand);background:#fbfbff}.btn-primary{background:var(--brand);border-color:var(--brand);color:white;box-shadow:0 6px 14px #665cf233}.btn-primary:hover{background:#574ce8;color:#fff;border-color:#574ce8}.btn-quiet{background:#f6f6fb}.btn-danger{color:#c33d50}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #29345108}.muted{color:var(--muted)}.chip{display:inline-flex;align-items:center;border-radius:999px;background:#f1f2f8;color:#687087;font-size:11px;font-weight:650;padding:4px 9px}.chip.demo{background:#fff4df;color:#a76c06}.chip.real{background:#e8f7ef;color:#22834d}.chip.policy{background:#eeedff;color:#5a50da}.chip.competitor{background:#fff0eb;color:#bd5e32}.chip.market{background:#e8f4ff;color:#3779ba}.empty{padding:36px 20px;text-align:center;color:#8c92a5;line-height:1.8}.loading{padding:20px;color:#81879a}.error{color:#b43c4b;background:#fff1f1;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}
+#dashboard{padding-top:37px}.welcome{max-width:1280px;margin:0 auto 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.welcome h1{font-size:28px;line-height:1.25;margin:0;letter-spacing:-.7px}.welcome p{color:var(--muted);margin:8px 0 0}.today{font-size:12px;color:#888fa3;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:10px;white-space:nowrap}.metric-grid{max-width:1280px;margin:0 auto 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metric-card{padding:18px 20px;min-height:119px}.metric-card-top{display:flex;justify-content:space-between;align-items:center;color:#7a8195;font-size:12px}.metric-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#f0efff;color:var(--brand);font-size:16px}.metric-number{font-size:28px;font-weight:750;letter-spacing:-.5px;margin-top:13px;color:#242b41}.metric-foot{font-size:11px;color:#9ba0ae;margin-top:4px}.dash-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.9fr);gap:16px}.panel-head{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f1f5}.panel-head h2{margin:0;font-size:15px}.panel-head .sub{font-size:11px;color:#9298a9;margin-top:4px}.link-btn{border:0;background:transparent;color:var(--brand);font-weight:650;padding:7px}.radar-list{padding:2px 18px}.radar-row{padding:14px 1px;border-bottom:1px solid #f0f1f5;cursor:pointer}.radar-row:last-child{border-bottom:0}.radar-row:hover .radar-title{color:var(--brand)}.radar-row-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#979caf}.radar-title{font-size:13px;font-weight:650;margin-top:8px;color:#313950;line-height:1.5}.radar-summary{font-size:12px;color:#83899c;line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.quick-grid{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-card{min-height:106px;text-align:left;border:1px solid #ececf4;background:linear-gradient(150deg,#fff,#fbfbff);border-radius:13px;padding:14px;transition:.16s}.quick-card:hover{border-color:#cfccff;transform:translateY(-1px);box-shadow:0 8px 20px #39335e0d}.quick-card .q-icon{font-size:18px;color:var(--brand)}.quick-card strong{display:block;margin-top:10px;font-size:13px}.quick-card small{display:block;color:#9096a8;margin-top:4px;line-height:1.45}
+#chat-page{padding:0;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,#f2f0ff 0,transparent 37%),#fafbfe}.chat-layout{max-width:1180px;height:100%;margin:auto;display:flex;flex-direction:column;padding:28px clamp(18px,4vw,55px) 20px}.chat-top{display:flex;justify-content:space-between;align-items:center;gap:14px}.chat-top h1{font-size:21px;margin:0}.chat-top p{font-size:12px;color:var(--muted);margin:5px 0 0}.chat-history{display:flex;gap:8px;overflow:auto;padding:15px 0 10px;min-height:57px}.history-pill{flex:0 0 auto;max-width:190px;border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:999px;color:#697187;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-pill.active{color:var(--brand);border-color:#c9c6ff;background:#f5f4ff}.chat-stream{flex:1;min-height:0;overflow:auto;padding:14px 4px 20px}.chat-welcome{max-width:750px;margin:5vh auto 22px;text-align:center}.chat-welcome h2{font-size:25px;margin:0}.chat-welcome p{color:#9298aa;line-height:1.65;margin:10px 0}.suggestion-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.suggestion{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:#697187;font-size:12px}.suggestion:hover{color:var(--brand);border-color:#c8c4ff}.chat-message{max-width:820px;margin:0 auto 17px}.bubble{padding:14px 16px;border-radius:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{margin-left:auto;max-width:78%;width:max-content;background:#eeedff;color:#39347e;border-bottom-right-radius:5px}.bubble.assistant{background:#fff;border:1px solid #ececf3;color:#30374c;border-bottom-left-radius:5px}.message-label{font-size:11px;color:#9399aa;margin:0 0 6px 3px}.citations{display:grid;gap:7px;margin-top:10px}.citation{display:block;text-decoration:none;background:#f8f8fc;border:1px solid #ececf4;border-radius:10px;padding:9px 11px;color:#5a6175;font-size:12px}.citation:hover{border-color:#c8c4ff;color:var(--brand)}.citation strong{display:block;color:#3a4155;margin-bottom:3px}.citation small{color:#9298a9}.chat-compose{flex:0 0 auto;border:1px solid #e4e6ef;background:#fff;border-radius:16px;padding:11px 12px;box-shadow:0 10px 30px #3336530a}.chat-compose textarea{display:block;width:100%;min-height:66px;max-height:180px;resize:vertical;border:0;outline:0;padding:7px 8px;color:#31384c}.compose-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 4px 0}.compose-hint{font-size:11px;color:#9aa0b0}.chat-compose button{min-width:78px}
+#radar-page{padding-top:34px}.radar-toolbar{max-width:1280px;margin:0 auto 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.search-field,.select-field,.text-field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:40px}.search-field{flex:1;min-width:180px}.select-field{min-width:150px}.radar-columns{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px;align-items:start}.radar-main{min-height:320px}.radar-filter-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:13px 17px;border-bottom:1px solid #f0f1f5}.filter-tab{border:1px solid transparent;background:#f4f5f9;border-radius:999px;padding:7px 12px;color:#6d7487;font-size:12px}.filter-tab.active{background:var(--brand-soft);color:var(--brand);border-color:#d8d5ff;font-weight:700}.feed-item{padding:17px 19px;border-bottom:1px solid #f0f1f5}.feed-item:last-child{border-bottom:0}.feed-item h3{font-size:14px;margin:9px 0 6px;line-height:1.5}.feed-item p{font-size:12px;line-height:1.65;color:#7f8698;margin:0}.feed-source{font-size:11px;color:#979daf;display:flex;gap:8px;flex-wrap:wrap}.source-panel{padding-bottom:10px}.source-list{padding:0 15px}.source-item{padding:12px 0;border-bottom:1px solid #f0f1f5}.source-item:last-child{border-bottom:0}.source-item-top{display:flex;justify-content:space-between;gap:8px}.source-name{font-weight:650;font-size:12px;overflow-wrap:anywhere}.source-status{font-size:10px;color:#8b91a3;margin-top:5px;line-height:1.5}.source-actions{display:flex;align-items:center;gap:5px}.mini-btn{border:0;background:#f4f4fa;border-radius:7px;padding:5px 7px;font-size:10px;color:#697187}.mini-btn:hover{color:var(--brand);background:var(--brand-soft)}.form-panel{padding:15px;margin:12px 14px;border:1px solid #ececf4;border-radius:12px;background:#fcfcff}.form-panel h3{font-size:13px;margin:0 0 12px}.form-grid{display:grid;gap:8px}.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;font-size:12px}.form-grid textarea{resize:vertical;min-height:66px}.form-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}.form-actions .btn{font-size:11px;padding:8px 10px}.hidden{display:none!important}.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;color:#878da0;font-size:11px}
+#map-screen{position:absolute;inset:0;z-index:1;display:none;background:#e8edf0}#map-screen.active{display:block}#map-screen canvas{position:absolute;inset:0;touch-action:none}#map-screen #labels{pointer-events:none}#map-screen header{position:fixed;left:calc(var(--sidebar) + 18px);top:20px;width:min(410px,calc(100% - var(--sidebar) - 36px));z-index:3}#map-screen form{height:54px;display:flex;align-items:center;padding:0 8px 0 14px;gap:9px}#map-screen header strong{font-size:17px;white-space:nowrap}#map-screen header input{min-width:0;flex:1;border-left:1px solid #dbe2e8;padding:3px 0 3px 12px;background:#fff}#map-screen form button{background:#e32e46;color:white;border-radius:9px;width:40px;height:40px}#map-screen .sheet,#map-screen #map-shortcuts button{background:#fff;border-radius:12px;box-shadow:0 3px 14px #17355221,0 0 0 1px #10293308}#map-screen #map-shortcuts{display:flex;gap:7px;margin-top:10px;width:max-content;max-width:100%;white-space:nowrap;overflow:auto}#map-screen #map-shortcuts button{font-size:12px;padding:8px 10px;border:0}#map-screen #map-shortcuts button:hover{color:#d82842;background:#fff2f4}#map-screen #results{margin-top:6px;max-height:52vh;overflow:auto}#map-screen #results button{display:block;width:100%;padding:13px 17px;text-align:left;border:0;border-bottom:1px solid #edf0f4}#map-screen #results small{float:right;margin-left:9px;color:#6c7f8e}#map-screen #tabs{display:flex;padding:4px;margin-top:10px;gap:3px}#map-screen #tabs button{flex:1;font-size:13px;font-weight:600;border-radius:9px;height:34px;border:0;background:#fff}#map-screen #tabs button.chosen{background:#dc1534;color:#fff}#map-screen #tools{margin-top:9px;padding:7px;width:100%}#map-screen #topics{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}#map-screen #topics button{border-radius:7px;padding:7px 2px;font-weight:600;font-size:12px;white-space:nowrap;border:0;background:#fff}#map-screen #topics button:before{content:"";display:inline-block;width:8px;height:8px;background:var(--dot);border-radius:50%;margin-right:5px}#map-screen #topics button[aria-pressed=true]{background:var(--ink);color:#fff}#map-screen #topics button[aria-pressed=true]:before{background:#fff}#map-screen #key{width:100%;margin-top:8px;padding:11px 13px;font-size:12px}#map-screen #key i{display:block;height:7px;margin:10px 0 4px;border-radius:6px}#map-screen #key #ticks{display:flex;justify-content:space-between}#map-screen #key p{margin:8px 0 0;color:#68727f;font-size:11px}#map-screen #source{float:right;border:0;background:transparent;color:#b10d29}#map-screen article{position:fixed;z-index:4;bottom:40px;left:calc(50% + var(--sidebar)/2);transform:translateX(-50%);width:max-content;max-width:min(700px,calc(100% - var(--sidebar) - 30px));padding:14px 18px;border-left:5px solid #e32e46}#map-screen article b{min-width:min(230px,46vw);font-size:16px;display:block;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#map-screen article button{float:right;padding:7px;margin-left:12px;border:0;border-radius:7px;color:#ce2941;background:#fff}#map-screen article small{display:block;margin-top:5px}#map-screen footer,#map-screen #scale{position:fixed;bottom:9px;font-size:11px;color:#405769;text-shadow:0 0 4px white,0 0 4px white}#map-screen footer{left:calc(var(--sidebar) + 12px);background:#ffffffdc;padding:4px 8px;border-radius:5px}#map-screen #scale{right:22px;text-align:center;border:solid currentColor;border-width:0 2px 2px;padding-bottom:2px}#map-screen #load{position:fixed;top:47%;width:100%;text-align:center}#map-screen #tip{position:fixed;background:#fff;padding:6px 10px;border-radius:6px;pointer-events:none;z-index:8}#map-screen dialog{border:0;border-radius:16px;width:min(450px,92vw);color:#22384b;padding:24px;line-height:1.8}#map-screen dialog::backdrop{background:#18263255}
+@media(max-width:980px){:root{--sidebar:220px}.dash-grid{grid-template-columns:1fr}.radar-columns{grid-template-columns:minmax(0,1fr) 285px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){:root{--sidebar:0px}#sidebar{position:fixed;left:0;top:0;width:252px;transform:translateX(-101%);box-shadow:12px 0 35px #252a4018}body.sidebar-open #sidebar{transform:translateX(0)}#workspace{width:100%}.page{padding:24px 16px 36px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:24px}.metric-grid{gap:9px}.metric-card{padding:14px;min-height:106px}.metric-number{font-size:24px}.dash-grid{gap:11px}.page-head{margin-bottom:18px}.page-head h1{font-size:23px}.radar-columns{grid-template-columns:1fr}.source-panel{order:2}.chat-layout{padding:20px 14px 12px}.chat-welcome{margin:7vh auto 20px}.chat-welcome h2{font-size:21px}.chat-top{align-items:flex-start}.chat-top .btn{padding:8px 10px}.chat-stream{padding-top:7px}.bubble.user{max-width:90%}.radar-toolbar{gap:7px}.search-field{min-width:100%}.select-field{flex:1;min-width:120px}.quick-grid{grid-template-columns:1fr 1fr}.today{display:none}#map-screen header{left:12px;top:10px;width:calc(100% - 24px)}#map-screen #map-shortcuts{width:100%;gap:4px}#map-screen #map-shortcuts button{padding:7px;font-size:11px}#map-screen article{left:50%;max-width:94%;width:94%;padding:10px}#map-screen article b{font-size:14px;max-width:70vw}#map-screen footer{left:8px}#map-screen footer span{display:none}}
+</style>
+<style>
+.toast{position:fixed;z-index:40;left:50%;bottom:22px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#24283a;color:#fff;border-radius:10px;padding:10px 15px;max-width:min(90vw,540px);box-shadow:0 8px 28px #15192b33;transition:.2s}.toast.visible{opacity:1;transform:translate(-50%,0)}.error-card{grid-column:1/-1;color:#aa3848;padding:18px;border:1px solid #f1cbd0;background:#fff5f5;border-radius:14px}.feed-detail{padding:10px 2px;color:#737b8f;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.feed-detail a{color:var(--brand);text-decoration:none;font-weight:650}.feed-item details summary{display:inline-block;margin:7px 0 0;cursor:pointer}.menu-toggle{display:none;position:fixed;z-index:30;top:13px;left:13px;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#5e6478;box-shadow:0 4px 12px #242b4010;font-size:18px}
+@media(max-width:720px){.menu-toggle{display:block}.page{padding-top:60px}.chat-layout{padding-top:62px}#map-screen header{top:58px}}
+
+.metric-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.field-map{display:grid;gap:8px}
+.history-wrap{display:flex;align-items:center;gap:2px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding-right:4px}.history-wrap .history-pill{border:0;max-width:180px}.history-wrap .history-pill.active{background:#f5f4ff}.history-delete{flex:0 0 auto;border:0;background:transparent;color:#a1a6b5;border-radius:50%;width:23px;height:23px;font-size:16px}.history-delete:hover{background:#fff0f0;color:#bd4353}
+@media(max-width:980px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#dashboard,#radar-page{padding-top:68px}}
+/* 联通红主题：保留原有白色工作台层次，用品牌红标记导航与关键操作。 */
+:root{--brand:#E60012;--brand-soft:#FFF0F2;--brand-hover:#C8102E;--brand-line:#F2B7BF}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#F0A5AF}
+.brand-mark{background:linear-gradient(145deg,#F02B40,#C8102E);box-shadow:0 6px 15px #E6001233}
+.side-link:hover{background:#FFF6F7;color:#A90C1E}
+.side-link[aria-current=page]{background:#FFF0F2;color:#C8102E;box-shadow:inset 3px 0 #E60012}
+.btn:hover{border-color:#F2B7BF;color:#C8102E;background:#FFF8F8}
+.btn-primary{box-shadow:0 6px 14px #E6001226}
+.btn-primary:hover{background:#C8102E;color:#fff;border-color:#C8102E}
+.chip.policy{background:#FFF0F2;color:#B80F22}
+.metric-icon{background:#FFF0F2}
+.quick-card{background:linear-gradient(150deg,#fff,#FFF9FA)}
+.quick-card:hover{border-color:#F2B7BF;box-shadow:0 8px 20px #E6001210}
+#chat-page{background:radial-gradient(ellipse at 70% 0%,#FFF0F2 0,transparent 37%),#fafbfe}
+.history-pill.active,.history-wrap .history-pill.active{color:#C8102E;border-color:#F2B7BF;background:#FFF3F4}
+.suggestion:hover{color:#C8102E;border-color:#F2B7BF}
+.bubble.user{background:#FFECEF;color:#85101F}
+.citation:hover{border-color:#F2B7BF;color:#C8102E}
+.filter-tab.active{border-color:#F2B7BF}
+.page#dashboard.twin-dashboard{padding:0;overflow:hidden;background:#f4f6f8}
+
+#map-screen[data-embedded="true"] header,#map-screen[data-embedded="true"] footer,#map-screen[data-embedded="true"] #scale,#map-screen[data-embedded="true"] #tip,#map-screen[data-embedded="true"] #load,#map-screen[data-embedded="true"] dialog{display:none!important}#map-screen[data-embedded="true"] article[hidden]{display:none!important}#map-screen[data-embedded="true"] article:not([hidden]){left:50%!important;bottom:40px!important;max-width:calc(100% - 18px)!important;padding:10px 12px!important}
+.twin-board{height:100%;min-height:0;padding:16px 18px 12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:11px;pointer-events:none;color:#20283d}
+.twin-topbar{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;background:#ffffffed;border:1px solid #fff;border-radius:15px;box-shadow:0 8px 26px #16283a12;backdrop-filter:blur(12px);pointer-events:auto}
+.twin-heading{display:flex;align-items:center;gap:12px;min-width:0}.twin-live-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#E60012;box-shadow:0 0 0 5px #E6001217;animation:twin-pulse 1.8s ease-out infinite}
+@keyframes twin-pulse{0%,100%{box-shadow:0 0 0 4px #E6001212}50%{box-shadow:0 0 0 8px #E6001208}}
+.twin-kicker{font-size:11px;font-weight:700;color:#C8102E;letter-spacing:.35px}.twin-heading h1{margin:2px 0 0;font-size:19px;line-height:1.25;letter-spacing:-.3px}.twin-heading p{margin:3px 0 0;font-size:11px;color:#7d8499}
+.twin-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.twin-demo-badge{padding:6px 9px;border-radius:999px;background:#FFF0F2;color:#B80F22;font-size:10px;font-weight:700}.twin-clock{font:600 12px/1.2 ui-monospace,Consolas,monospace;color:#596477;white-space:nowrap}.twin-focus-toggle{padding:8px 11px;font-size:11px}
+.twin-layout{position:relative;display:grid;grid-template-columns:minmax(205px,258px) minmax(270px,1fr) minmax(220px,280px);gap:11px;min-height:0;overflow:hidden;pointer-events:none}.twin-rail{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:thin;pointer-events:auto}.twin-left{grid-column:1}.twin-map-stage{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid #ffffff;border-radius:16px;background:#e9eef2;box-shadow:0 10px 28px #172a3a12;pointer-events:auto}.twin-right{grid-column:3;grid-row:1}
+.twin-panel{flex:0 0 auto;overflow:hidden;background:#ffffffed;border:1px solid #fff;border-radius:14px;box-shadow:0 8px 24px #172a3a12;backdrop-filter:blur(11px)}.twin-panel>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;cursor:pointer;font-size:12px;font-weight:750;color:#283448;border-bottom:1px solid #edf0f4}.twin-panel>summary::-webkit-details-marker{display:none}.twin-panel>summary::after{content:"⌄";order:2;color:#C8102E;font-size:14px;font-weight:800;transition:transform .16s ease}.twin-panel:not([open])>summary::after{transform:rotate(-90deg)}.twin-panel-tag{margin-left:auto;color:#A20B20;background:#FFF0F2;border-radius:999px;padding:4px 7px;font-size:9px;font-weight:700;white-space:nowrap}
+.twin-metric-grid{max-width:none;margin:0;padding:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.twin-metric-grid .metric-card{min-height:76px;padding:10px 11px;border-radius:11px;box-shadow:none}.twin-metric-grid .metric-card-top{font-size:10px;gap:4px}.twin-metric-grid .metric-icon{width:23px;height:23px;border-radius:8px;font-size:12px}.twin-metric-grid .metric-number{font-size:21px;margin-top:8px}.twin-metric-grid .metric-foot{font-size:9px;line-height:1.35}.twin-metric-grid .error-card{grid-column:1/-1}
+.twin-chart-panel{padding:10px 12px 11px}.twin-chart-top{display:flex;justify-content:space-between;align-items:center;color:#384357;font-size:11px}.twin-chart-top span{color:#A20B20;font-size:9px;font-weight:700}.twin-series-switch{display:flex;gap:4px;margin:9px 0 3px}.twin-series-switch button{min-width:0;flex:1;padding:5px 3px;border:1px solid transparent;border-radius:7px;background:#f4f5f8;color:#687087;font-size:9px;white-space:nowrap}.twin-series-switch button.active{background:#FFF0F2;color:#C8102E;border-color:#F2B7BF;font-weight:700}.twin-chart-panel canvas{display:block;width:100%;height:112px}.twin-chart-axis{display:flex;justify-content:space-between;color:#9298a9;font-size:8px;padding-top:1px}
+.twin-topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px}.twin-topic-list button{min-width:0;padding:7px 6px;border:1px solid #e8ebf0;border-radius:8px;background:#fff;color:#5f697b;font-size:10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.twin-topic-list button::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#9aa3b0}.twin-topic-list button.active{border-color:#F2B7BF;background:#FFF3F4;color:#B80F22;font-weight:700}.twin-topic-list button.active::before{background:#E60012}
+.twin-map-caption{position:absolute;top:12px;left:8px;display:flex;align-items:center;gap:8px;color:#25364a;font-size:11px;font-weight:750;text-shadow:0 1px 5px #fff}.twin-map-caption span+span{padding:4px 8px;border-radius:999px;background:#E60012;color:#fff;text-shadow:none}.twin-map-hint{position:absolute;left:8px;bottom:12px;color:#526174;font-size:10px;text-shadow:0 1px 5px #fff;pointer-events:none}.twin-map-search{position:absolute;z-index:3;top:48px;left:9px;display:flex;width:min(270px,calc(100% - 18px));padding:5px;border:1px solid #e6eaf0;border-radius:10px;background:#ffffffed;box-shadow:0 5px 16px #24364c18;backdrop-filter:blur(8px)}.twin-map-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:5px 7px;font-size:11px;color:#344054}.twin-map-search button{width:29px;height:29px;border:0;border-radius:7px;background:#E60012;color:white;font-size:18px}.twin-map-layers{position:absolute;z-index:3;top:93px;left:9px;display:flex;gap:4px;padding:4px;border:1px solid #e6eaf0;border-radius:9px;background:#ffffffed;box-shadow:0 4px 14px #24364c14}.twin-map-layers button{border:0;border-radius:6px;padding:5px 7px;background:transparent;color:#596579;font-size:9px}.twin-map-layers button.active{background:#FFF0F2;color:#B80F22;font-weight:750}
+.twin-radar-list{padding:0 12px;max-height:300px;overflow:auto}.twin-radar-list .radar-row{padding:11px 1px}.twin-radar-list .radar-row-meta{gap:5px;font-size:9px}.twin-radar-list .radar-title{font-size:11px;margin-top:6px;line-height:1.4}.twin-radar-list .radar-summary{font-size:10px;line-height:1.45}.twin-see-all{margin:1px 8px 7px;font-size:10px}.twin-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px}.twin-shortcuts button{min-width:0;padding:8px;border:1px solid #e8ebf0;border-radius:9px;background:#fff;text-align:left}.twin-shortcuts button:hover{border-color:#F2B7BF;background:#FFF8F8}.twin-shortcuts button>span{display:inline-grid;width:19px;height:19px;place-items:center;margin-right:5px;border-radius:6px;background:#FFF0F2;color:#C8102E;font-size:11px}.twin-shortcuts strong{font-size:10px}.twin-shortcuts small{display:block;padding:4px 0 0 24px;color:#9298a9;font-size:9px}.twin-data-note{display:flex;align-items:flex-start;gap:10px;padding:12px;background:#ffffffdf;border:1px solid #fff;border-radius:13px;box-shadow:0 7px 20px #172a3a10;backdrop-filter:blur(10px);pointer-events:auto}.twin-data-note .twin-live-dot{width:7px;height:7px;margin:4px 2px 0 3px}.twin-data-note strong,.twin-data-note small{display:block}.twin-data-note strong{font-size:10px}.twin-data-note small{margin-top:4px;color:#7d8499;font-size:9px;line-height:1.45}
+.twin-footbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:#ffffffdf;border:1px solid #fff;border-radius:11px;box-shadow:0 5px 17px #172a3a0c;backdrop-filter:blur(10px);color:#727d8f;font-size:9px;pointer-events:auto}.twin-footbar button{border:0;background:transparent;color:#C8102E;font-weight:700;font-size:10px;white-space:nowrap}
+.twin-layout.focus-mode{grid-template-columns:minmax(0,1fr)}.twin-layout.focus-mode .twin-rail{display:none}.twin-layout.focus-mode .twin-map-stage{grid-column:1}
+@media(max-width:1120px){.twin-board{padding:12px}.twin-layout{grid-template-columns:minmax(185px,225px) minmax(200px,1fr) minmax(190px,220px);gap:8px}.twin-topbar{padding:10px 12px}.twin-top-actions{gap:7px}}
+@media(max-width:860px){.twin-layout{grid-template-columns:minmax(175px,34%) minmax(0,1fr)}.twin-left{grid-column:1}.twin-map-stage{grid-column:2}.twin-right{position:absolute;top:0;right:0;bottom:0;width:min(245px,40%);z-index:2}.twin-layout.focus-mode{grid-template-columns:1fr}.twin-layout.focus-mode .twin-map-stage{grid-column:1}.twin-topbar{align-items:flex-start}.twin-heading h1{font-size:16px}.twin-demo-badge{font-size:9px}}
+@media(max-width:620px){.twin-board{padding:58px 9px 9px;gap:8px}.twin-topbar{gap:8px;padding:9px 10px}.twin-heading{gap:8px}.twin-heading h1{font-size:14px}.twin-heading p,.twin-kicker{font-size:9px}.twin-top-actions{gap:5px}.twin-clock{font-size:9px}.twin-demo-badge{display:none}.twin-focus-toggle{padding:6px 7px;font-size:9px}.twin-layout{display:block}.twin-map-stage{position:absolute;inset:0}.twin-left,.twin-right{position:absolute;top:0;bottom:0;width:min(260px,82vw);max-height:100%;z-index:2}.twin-left{left:0}.twin-right{right:0}.twin-layout.focus-mode .twin-rail{display:flex;visibility:hidden;pointer-events:none}.twin-layout.focus-mode .twin-map-stage{inset:0}.twin-footbar{font-size:8px}.twin-footbar>span:nth-child(2){display:none}.twin-map-search{top:42px;left:5px}.twin-map-layers{top:84px;left:5px}.twin-map-caption{left:5px;top:7px;font-size:9px}.twin-map-hint{left:5px;bottom:7px;font-size:8px}}
+</style>
+<style>
+.twin-distribution{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px;padding:8px 12px 10px;min-height:130px}.twin-distribution canvas{display:block;width:112px;height:112px}.twin-category-legend{display:grid;gap:10px;min-width:0}.twin-category-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:6px;color:#7d8499;font-size:10px}.twin-category-row strong{color:#30394d;font-size:12px;font-variant-numeric:tabular-nums}.twin-category-swatch{width:7px;height:7px;border-radius:50%}.twin-category-empty{font-size:10px;color:#9298aa;line-height:1.55}
+.twin-radar-trend-panel{padding-top:8px}.twin-line-legend{display:flex;flex-wrap:wrap;gap:8px 11px;padding:0 1px 5px;color:#858ca0;font-size:9px}.twin-line-legend span{display:inline-flex;align-items:center;gap:4px}.twin-line-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E60012}.twin-line-legend i.competitor-line{background:#EF8791}.twin-line-legend i.market-line{background:#A20B20}.twin-radar-trend-panel canvas{display:block;width:100%;height:100px}
+.twin-source-status{padding:10px 12px 12px}.twin-source-overview{display:flex;align-items:center;gap:11px}.twin-source-count{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-content:center;text-align:center;border:2px solid #F2B7BF;box-shadow:inset 0 0 0 4px #FFF3F4;color:#C8102E}.twin-source-count strong{font-size:17px;line-height:1.05}.twin-source-count small{font-size:8px;color:#9298aa}.twin-source-copy{min-width:0}.twin-source-copy strong{display:block;color:#414a5e;font-size:11px}.twin-source-copy small{display:block;margin-top:4px;color:#858ca0;font-size:9px;line-height:1.5}.twin-source-dot{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#d99a2b}.twin-source-dot.active{background:#25a66a}.twin-source-link{display:block;width:100%;margin-top:10px;padding:7px 9px;border:1px solid #F2B7BF;border-radius:7px;background:#FFF8F8;color:#B80F22;text-align:left;font-size:9px}.twin-source-link:hover{border-color:#E60012;color:#C8102E;background:#FFF0F2}
+@media(max-width:620px){.twin-distribution{grid-template-columns:100px minmax(0,1fr)}.twin-distribution canvas{width:100px;height:100px}}
+</style>
+<style>
+.chat-context-row{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 9px}.model-picker{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#747b8e;font-size:11px}.model-picker select{border:0;background:transparent;color:#353d51;font-weight:650;max-width:180px}.chat-file-button{font-size:11px;padding:8px 11px}.chat-tool-menu{position:relative}.chat-tool-menu>summary{list-style:none;padding:7px 11px;font-weight:800;color:#C8102E}.chat-tool-menu>summary::-webkit-details-marker{display:none}.tool-popover{position:absolute;z-index:25;left:0;bottom:calc(100% + 8px);width:270px;max-height:min(65vh,520px);overflow:auto;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 42px #1c274022}.tool-popover>strong{display:block;margin:7px 2px 5px;color:#9298aa;font-size:10px;letter-spacing:.3px}.tool-popover>button,.tool-popover>label{display:flex;align-items:center;gap:8px;width:100%;padding:8px 9px;border:0;border-radius:8px;background:#fff;text-align:left;color:#414a5e;font-size:11px}.tool-popover>button:hover,.tool-popover>label:hover{background:#FFF3F4;color:#C8102E}.tool-popover input{width:auto;flex:0 0 auto;accent-color:#E60012}.tool-feedback,.tool-action-history{padding:8px 4px 2px;color:#8a91a3;font-size:10px;line-height:1.5}.tool-action-history{border-top:1px solid #f0f1f5;margin-top:6px}.selected-file-list{display:flex;flex:1;gap:5px;flex-wrap:wrap}.file-chip{display:inline-flex;align-items:center;gap:4px;background:#FFF0F2;color:#9e1221;border-radius:999px;padding:5px 8px;font-size:10px}.file-chip button{border:0;background:transparent;color:inherit;padding:0 2px;font-size:13px}.chat-message .message-label .model-tag{margin-left:7px;color:#a01422;background:#fff0f2;border-radius:999px;padding:3px 6px;font-size:9px}
+.radar-search-results{max-width:1280px;margin:0 auto 13px;padding:12px 15px}.unified-result{padding:10px 1px;border-bottom:1px solid #f0f1f5}.unified-result:last-child{border-bottom:0}.unified-result button{border:0;background:transparent;padding:0;text-align:left;color:#30384c;font-weight:700}.unified-result small{display:block;margin-top:4px;color:#858ca0;font-size:10px;line-height:1.5}.sentiment-summary-panel{max-width:1280px;margin:0 auto 16px;overflow:hidden}.sentiment-summary-panel .panel-head{padding:12px 16px}.sentiment-summary-panel .panel-head h2{font-size:13px}.sentiment-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 15px}.sentiment-stat{padding:9px 11px;background:#fafbfc;border:1px solid #eef0f4;border-radius:10px}.sentiment-stat span{display:block;color:#82899b;font-size:10px}.sentiment-stat strong{display:block;margin-top:5px;font-size:18px;color:#30394d}.sentiment-themes{display:flex;flex-wrap:wrap;gap:6px;padding:0 15px 11px}.sentiment-caveat{padding:0 15px 12px;color:#9298aa;font-size:10px;line-height:1.55}.sentiment-label{display:inline-flex;margin-left:4px;padding:3px 6px;border-radius:999px;background:#f1f3f6;color:#667085;font-size:9px;font-weight:700}.sentiment-label.positive{background:#e8f7ef;color:#22834d}.sentiment-label.negative{background:#fff0f2;color:#b11e32}
+.workspace-dialog,.action-dialog{width:min(920px,94vw);max-width:94vw;border:0;border-radius:18px;padding:0;color:#273147;box-shadow:0 24px 80px #11182744}.action-dialog{width:min(520px,94vw)}.workspace-dialog::backdrop,.action-dialog::backdrop{background:#17213570;backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 19px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:16px}.dialog-close{width:30px;height:30px;border:0;border-radius:8px;background:#f4f5f8;font-size:18px}.workspace-dialog-body{display:grid;grid-template-columns:280px 1fr;min-height:360px;max-height:60vh}.workspace-tree{overflow:auto;padding:12px;border-right:1px solid var(--line)}.tree-path{padding:0 4px 8px;color:#83899a;font-size:10px;overflow-wrap:anywhere}.tree-entry{display:flex;width:100%;gap:8px;padding:8px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:11px;overflow-wrap:anywhere}.tree-entry:hover{background:#fff0f2;color:#b80f22}.workspace-preview{min-width:0;overflow:auto;padding:14px}.workspace-preview h3{margin:2px 0 8px;font-size:12px;overflow-wrap:anywhere}.workspace-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#596174;font:11px/1.65 Consolas,"Microsoft YaHei",sans-serif}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.action-form{display:grid;gap:10px;padding:17px}.action-form label{display:grid;gap:5px;color:#70788b;font-size:11px}.action-form input,.action-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}.action-form textarea{min-height:100px;resize:vertical}
+@media(max-width:720px){.chat-context-row{gap:6px}.compose-hint{max-width:68vw;line-height:1.4}.workspace-dialog-body{grid-template-columns:1fr;max-height:64vh}.workspace-tree{max-height:190px;border-right:0;border-bottom:1px solid var(--line)}.sentiment-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-popover{left:-36px}}
 </style>
 
+<style id="dashboard-map-layout">
+#map-screen{position:absolute!important;inset:0!important;display:none!important;z-index:1;background:#e8edf0;overflow:hidden}#map-screen.active{display:block!important}
+#map-screen header{position:absolute!important;left:18px!important;top:20px!important;width:min(410px,calc(100% - 36px))!important}
+#map-screen article{position:absolute!important;left:50%!important;bottom:40px!important;max-width:calc(100% - 30px)!important}
+#map-screen footer,#map-screen #scale{position:absolute!important}
+#map-screen footer{left:12px!important}
+#map-screen #load{position:absolute!important}
+#map-screen #tip{position:absolute!important}
+.twin-map-caption,.twin-map-hint{z-index:2;pointer-events:none}.twin-map-search,.twin-map-layers{z-index:3}
+@media(max-width:720px){#map-screen header{left:12px!important;top:10px!important;width:calc(100% - 24px)!important}#map-screen article{left:50%!important;bottom:40px!important;max-width:calc(100% - 18px)!important}#map-screen footer{left:8px!important}}
+</style>
 <style>
-nav{width:max-content;max-width:100%;white-space:nowrap}nav button{padding:8px 11px}
-@media(max-width:680px){nav{overflow:auto;width:100%;gap:4px}nav button{padding:7px;font-size:11px}#key{width:255px}#metrics small{font-size:10px}article small{max-width:100%}}
-</style><style>
-:root{--ink:#d80732}
-#tools{margin-top:9px;padding:7px;width:100%}
-#topics{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
-#topics button{border-radius:7px;padding:8px 2px;font-weight:600;font-size:13px;white-space:nowrap}
-#topics button:before{content:"";display:inline-block;width:8px;height:8px;background:var(--dot);border-radius:50%;margin-right:6px}
-#topics button[aria-pressed=true],#tabs .chosen{background:var(--ink);color:white}
-#topics button[aria-pressed=true]:before{background:white}
-#key{width:100%;margin-top:8px}#source,#metrics strong,article button{color:var(--ink)}article{border-color:var(--ink)}
-#key #ticks{display:flex}#results:not([hidden])~#tools{display:none}
-#metrics strong{font-size:27px}nav button{padding:8px 10px}#metrics{max-width:470px}
-@media(max-width:680px){#topics button{font-size:12px;padding:5px 0}#topics button:before{margin-right:3px;width:6px;height:6px}#metrics strong{font-size:21px}#key{max-width:100%}#key p{font-size:11px}nav button{padding:6px}article{bottom:40px}}
-@media(max-height:630px){nav,#key p{display:none}#tools,#key,#tabs{margin-top:4px}header{top:6px;max-width:340px}#topics button{padding:4px 0;font-size:12px}article{bottom:28px;padding:8px}}
-</style><canvas id="gl"></canvas><canvas id="labels"></canvas><div id="load">正在加载郑州行业竞争智能监测台…</div>
+/* Side panels slide horizontally so the map expands between them. */
+.twin-layout{grid-template-columns:minmax(0,258px) minmax(0,1fr) minmax(0,280px);transition:grid-template-columns .34s cubic-bezier(.2,.75,.25,1)}
+.twin-rail{width:258px;transition:transform .34s cubic-bezier(.2,.75,.25,1),opacity .22s ease;will-change:transform,opacity}
+.twin-left{justify-self:start}.twin-right{width:280px;justify-self:end}
+.twin-panel-head{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-bottom:1px solid #edf0f4;color:#283448;font-size:12px;font-weight:750}
+.twin-panel-head .twin-panel-tag{margin-left:auto}
+.twin-layout.focus-mode{grid-template-columns:minmax(0,0fr) minmax(0,1fr) minmax(0,0fr)}
+.twin-layout.focus-mode .twin-left{display:flex;transform:translateX(-105%);opacity:0;pointer-events:none}
+.twin-layout.focus-mode .twin-right{display:flex;transform:translateX(105%);opacity:0;pointer-events:none}
+.twin-layout.focus-mode .twin-map-stage{grid-column:2}
+@media(max-width:1120px){
+  .twin-layout{display:block}
+  .twin-map-stage{position:absolute;inset:0}
+  .twin-left,.twin-right{position:absolute;top:0;bottom:0;width:min(258px,40%);max-height:100%;z-index:2}
+  .twin-left{left:0}.twin-right{right:0}
+  .twin-map-caption{left:auto;right:12px}
+  .twin-map-search{top:12px;left:50%;transform:translateX(-50%)}
+  .twin-map-layers{top:57px;left:50%;transform:translateX(-50%)}
+  .twin-map-hint{left:50%;transform:translateX(-50%);white-space:nowrap}
+  .twin-layout.focus-mode .twin-rail{display:flex;visibility:visible}
+  .twin-layout.focus-mode .twin-map-stage{inset:0}
+}
+@media(max-width:620px){
+  .twin-left,.twin-right{width:min(270px,84vw)}
+  .twin-layout.focus-mode .twin-rail{visibility:visible;pointer-events:none}
+}
 
-<header><form class="sheet"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#e32e46" stroke-width="2.5"><path d="M26 14A12 12 0 1 1 14 2M21 14A7 7 0 1 1 14 7M14 14 24 4"/><circle cx="14" cy="14" r="2" fill="#e32e46"/></svg><strong>营销雷达</strong><input type="search" id="q" placeholder="搜小区、写字楼、道路" autocomplete="off"><button title="搜索"><svg width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="9" r="6.5"/><path d="M14 14 20 20"/></svg></button></form>
-<div id="results" class="sheet" hidden></div><nav><button>大玉米</button><button>未来路街道</button><button>浅水湾</button><button>正商博雅广场</button><button>全城</button></nav><div class="sheet" id="tabs"><button>城市底图</button><button>小区</button><button>办公区</button><button>街道</button></div>
-<section class="sheet" id="tools"><div id="topics" aria-label="经营专题"></div></section>
-<section class="sheet" id="key" hidden><button id="source">指标说明 ↗</button><b id="metric"></b><i id="gradient"></i><div id="ticks"></div><p id="cap"></p></section>
-</header>
-<article class="sheet" hidden><button id="close" title="取消选中">✕</button><button id="again">看全貌</button><b></b><small></small><div id="metrics" hidden></div></article><dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明 · 模拟演示</strong><p id="explain"></p>
-<p>2024 年 6 月，欢网大数据监测的河南联通家庭宽带份额约为 <b>35%</b>。这是全省第三方监测值。</p>
-<p>地图仅包含模拟经营数据。小区模拟家庭宽带账户，办公区模拟企业宽带账户。份额按联通账户数除以三家账户总数计算。街道只汇总已匹配小区，按账户数加权。</p>
-<p>柱高按当层图例归一化，最高档封顶。街道只汇总家庭宽带样本，流失率、覆盖率按账户数重算。柱宽由楼宇或片区轮廓决定。柱底固定在地图上，密集处可放大查看。没有柱子不代表零份额。</p>
-<small>专题模拟数据不代表运营商实际经营、网络能力或竞品行为。</small></dialog>
+/* EvoFlow inspired conversation start: centered task cards and a bottom composer dock. */
+#chat-page{background:radial-gradient(ellipse at 50% 12%,#fff0f2 0,transparent 42%),#fafbfe}
+.chat-layout{max-width:1120px;padding:24px clamp(18px,4vw,48px) 15px}
+.chat-top{padding:0 2px}
+.chat-top h1{font-size:20px;letter-spacing:-.25px}
+.chat-history{min-height:50px;padding:12px 0 8px}
+.chat-stream{display:flex;flex-direction:column;padding:10px 4px 20px}
+.chat-welcome{width:min(760px,100%);margin:auto;text-align:left;padding:26px 8px 34px}
+.chat-welcome-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#fff0f2;color:#c8102e;font-size:23px;box-shadow:0 7px 20px #e6001214}
+.chat-welcome-kicker{margin-top:22px;color:#c8102e;font-size:11px;font-weight:750;letter-spacing:.5px}
+.chat-welcome h2{margin-top:8px;font-size:30px;letter-spacing:-.8px;color:#242b41}
+.chat-welcome>p{max-width:610px;margin:9px 0 0;color:#81889a;font-size:13px;line-height:1.7}
+.suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.suggestion-card{min-height:86px;padding:14px 15px;border:1px solid #e8eaf0;border-radius:13px;background:#ffffffd9;text-align:left;transition:border-color .16s,transform .16s,box-shadow .16s}
+.suggestion-card:hover{transform:translateY(-2px);border-color:#f2b7bf;box-shadow:0 9px 22px #e6001210}
+.suggestion-card>span{display:inline-grid;width:26px;height:26px;place-items:center;border-radius:8px;background:#fff0f2;color:#c8102e;font-size:14px}
+.suggestion-card strong{display:block;margin-top:9px;color:#343c50;font-size:12px}
+.suggestion-card small{display:block;margin-top:4px;color:#9298aa;font-size:10px;line-height:1.45}
+.chat-dock{flex:0 0 auto;width:min(940px,100%);margin:0 auto}
+.chat-compose{padding:11px 13px 10px;border-color:#e4e6ed;border-radius:17px;box-shadow:0 12px 34px #30364c0c}
+.chat-compose textarea{min-height:60px;max-height:150px;resize:none;padding:7px 8px;font-size:13px}
+.chat-context-row{padding:9px 2px 0;gap:7px}
+.context-privacy-note{color:#9aa0b0;font-size:10px}
+.compose-hint{font-size:10px;color:#9aa0b0}
+.chat-compose .compose-hint{max-width:calc(100% - 110px)}
+@media(max-width:720px){
+  .chat-layout{padding:62px 13px 10px}
+  .chat-top p{max-width:68vw;line-height:1.5}
+  .chat-history{min-height:43px}
+  .chat-welcome{padding:12px 1px 22px}
+  .chat-welcome-kicker{margin-top:15px}
+  .chat-welcome h2{font-size:24px}
+  .suggestion-grid{gap:7px;margin-top:17px}
+  .suggestion-card{min-height:82px;padding:11px}
+  .chat-dock{width:100%}
+  .chat-context-row{padding-top:7px}
+}
+@media(max-width:420px){.suggestion-grid{grid-template-columns:1fr}.suggestion-card{min-height:70px}.suggestion-card strong{display:inline-block;margin:0 0 0 8px}.suggestion-card small{padding-left:34px}}
+</style>
+<style>
+/* Collapsible conversation history lives under New Chat in the sidebar. */
+.side-chat-group{display:grid;gap:2px;min-width:0}
+.sidebar-history{min-width:0;margin-left:32px}
+.sidebar-history>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:7px 9px;color:#8c93a4;font-size:10px;font-weight:650;cursor:pointer;border-radius:8px}
+.sidebar-history>summary::-webkit-details-marker{display:none}
+.sidebar-history>summary::after{content:"⌄";margin-left:auto;color:#a1a6b4;transition:transform .15s ease}
+.sidebar-history:not([open])>summary::after{transform:rotate(-90deg)}
+#sidebar-conversations{display:grid;gap:2px;max-height:min(32vh,260px);overflow:auto;padding:2px 0 5px}
+.sidebar-conversation{display:flex;align-items:center;gap:3px;min-width:0}
+.sidebar-conversation-title{min-width:0;flex:1;height:31px;padding:0 9px;border:0;border-radius:8px;background:transparent;color:#727a8e;text-align:left;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-conversation-title:hover,.sidebar-conversation-title.active{background:#fff0f2;color:#c8102e}
+.sidebar-conversation-delete{flex:0 0 22px;width:22px;height:24px;border:0;border-radius:7px;background:transparent;color:#a4a9b5;font-size:15px;opacity:.55}
+.sidebar-conversation:hover .sidebar-conversation-delete,.sidebar-conversation:focus-within .sidebar-conversation-delete{opacity:1}
+.sidebar-conversation-delete:hover{background:#fff0f2;color:#c8102e}
+.sidebar-history-empty{padding:5px 9px;color:#a0a5b2;font-size:10px}
 
-<footer>郑州 · 模拟演示 V4.0　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
-<script>/*APP*/</script></html>
+/* Keep model, workspace, tools and send controls on one composer toolbar. */
+.chat-compose{padding:10px 11px}
+.chat-compose textarea{min-height:58px;max-height:150px;resize:none}
+.composer-toolbar{display:flex;align-items:center;gap:7px;min-width:0;padding:4px 1px 0;overflow-x:auto;scrollbar-width:thin}
+.composer-toolbar .model-picker{flex:0 0 auto;padding:6px 9px;white-space:nowrap}
+.model-picker select{max-width:145px}
+.composer-toolbar .chat-file-button{flex:0 0 auto;padding:7px 10px;font-size:11px}
+.chat-tool-menu{flex:0 0 auto}
+.chat-tool-menu>summary.btn{display:grid;place-items:center;width:39px;height:36px;min-width:39px;padding:0;font-size:19px;border:1px solid var(--line);background:#fff}
+.composer-toolbar .selected-file-list{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto}
+.composer-toolbar .context-privacy-note{flex:0 0 auto;white-space:nowrap}
+.composer-send{flex:0 0 auto;min-width:72px!important;padding:8px 11px}
+.tool-popover>button{min-width:0}
+@media(max-width:720px){
+  .composer-toolbar{gap:5px;padding-top:6px}
+  .composer-toolbar .model-picker{gap:4px;padding:6px 7px;font-size:10px}
+  .composer-toolbar .model-picker select{max-width:105px;font-size:10px}
+  .composer-toolbar .chat-file-button{padding:7px 8px;font-size:10px}
+  .composer-toolbar .context-privacy-note{display:none}
+  .composer-toolbar .selected-file-list{flex:0 0 auto;max-width:96px}
+  .composer-send{padding:8px 9px}
+}
+
+/* Animated radar exploration header and compact tagged information entries. */
+.radar-explorer{max-width:1280px;min-height:104px;margin:0 auto 15px;padding:13px 18px;display:flex;align-items:center;gap:17px;position:relative;overflow:hidden;border:1px solid #f3d9dc;border-radius:16px;background:linear-gradient(110deg,#fff 0%,#fff7f8 58%,#fff 100%);box-shadow:0 5px 18px #68151b08}
+.radar-scope{position:relative;flex:0 0 72px;width:72px;height:72px;border:1px solid #f5c6cb;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#fff 0 16%,#fff8f8 17% 48%,#fff 49%)}
+.radar-scope::before{content:"";position:absolute;inset:2px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,#e6001225 92%,#e6001270 100%);mask:radial-gradient(circle,transparent 0 20%,#000 22% 100%);animation:radar-sweep 4.2s linear infinite}
+.radar-scope::after{content:"";position:absolute;inset:50% 5px auto;height:1px;background:#e6001233;box-shadow:0 0 0 0 #e6001214;transform:rotate(-28deg);transform-origin:center}
+.radar-scope i,.radar-scope b{position:absolute;z-index:1;inset:12px;border:1px solid #e6001226;border-radius:50%}
+.radar-scope b{inset:25px;border-color:#e6001233}
+.radar-scope span{position:absolute;z-index:2;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#e60012;box-shadow:0 0 0 5px #e6001217}
+.radar-scope em{position:absolute;z-index:2;top:19px;right:14px;width:5px;height:5px;border-radius:50%;background:#e60012;box-shadow:0 0 0 4px #e6001218;animation:radar-beacon 1.8s ease-out infinite}
+@keyframes radar-sweep{to{transform:rotate(360deg)}}
+@keyframes radar-beacon{0%,100%{box-shadow:0 0 0 3px #e6001215}50%{box-shadow:0 0 0 7px #e6001208}}
+.radar-explorer-copy{min-width:0}.radar-explorer-copy .eyebrow{margin:0 0 4px;font-size:9px;letter-spacing:1px}
+.radar-explorer-copy h2{margin:0;color:#30384c;font-size:16px;letter-spacing:-.2px}
+.radar-explorer-copy p{margin:4px 0 7px;color:#848b9d;font-size:11px}
+.radar-listener-state{display:flex;align-items:center;gap:7px;color:#888fa0;font-size:10px}
+.radar-status-dot{width:7px;height:7px;border-radius:50%;background:#e60012;box-shadow:0 0 0 4px #e6001214;animation:radar-beacon 1.8s ease-out infinite}
+.radar-scan-label{margin-left:auto;padding:6px 10px;border:1px solid #f2c3c8;border-radius:999px;background:#fff;color:#b60e23;font-size:10px;font-weight:700;white-space:nowrap}
+#radar-items{display:flex;flex-wrap:wrap;align-items:flex-start;gap:9px;padding:14px;min-height:110px}
+#radar-items>.empty{flex:1 0 100%}
+.radar-entry{position:relative;display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;min-height:40px;padding:6px 10px 6px 12px;border:1px solid #e8ebf1;border-radius:999px;background:#fff;cursor:zoom-in;transition:border-color .15s,box-shadow .15s,transform .15s}
+.radar-entry:hover,.radar-entry:focus-visible{z-index:5;border-color:#efb5bd;box-shadow:0 6px 18px #3a17200d;transform:translateY(-1px)}
+.radar-entry-heading{display:contents}
+.radar-entry h3{min-width:0;max-width:min(300px,38vw);margin:0;color:#30384c;font-size:11px;font-weight:700;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radar-entry-open-hint{display:none}
+.radar-entry-tags{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.radar-entry-tags .chip,.radar-entry-tags .sentiment-label{flex:0 0 auto;margin:0;padding:4px 7px;font-size:8px;line-height:1.2}
+.radar-source-chip{max-width:115px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radar-entry-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;color:#9a9faf;font-size:9px}
+.radar-entry-summary{position:absolute;display:none;left:0;right:auto;top:calc(100% + 5px);z-index:8;grid-template-columns:1fr;width:min(340px,calc(100vw - 48px));gap:7px;padding:12px 14px;border:1px solid #eceef3;border-radius:12px;background:#fff;box-shadow:0 12px 25px #2834491a;color:#687186;font-size:11px;line-height:1.6;white-space:normal}
+.radar-entry-summary strong{color:#30384c;font-size:10px}
+.radar-entry-summary small{color:#a1a6b2;font-size:9px}
+.radar-entry-detail-tags{margin:0}
+.radar-entry:hover .radar-entry-summary,.radar-entry:focus-within .radar-entry-summary{display:grid}
+.radar-detail-dialog{width:min(720px,94vw);max-width:94vw;max-height:88vh;overflow:hidden;border:0;border-radius:18px;padding:0;color:#273147;box-shadow:0 24px 80px #11182744}
+.radar-detail-dialog::backdrop{background:#17213570;backdrop-filter:blur(3px)}
+.radar-detail-dialog .dialog-head h2{max-width:min(580px,72vw);font-size:16px;line-height:1.5}
+.radar-detail-body{max-height:62vh;overflow:auto;padding:17px 20px}
+.radar-detail-tags{display:flex;gap:6px;flex-wrap:wrap}
+.radar-detail-summary{margin:15px 0;padding:12px 14px;border-left:3px solid #e60012;border-radius:0 10px 10px 0;background:#fff5f6;color:#41495d;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.radar-detail-content{color:#5d6578;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.radar-detail-times{margin-top:17px;padding-top:11px;border-top:1px solid #eef0f4;color:#9298a8;font-size:10px;line-height:1.6}
+.radar-detail-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 17px;border-top:1px solid var(--line);font-size:10px}
+@media(max-width:720px){
+  .radar-explorer{min-height:90px;padding:10px 12px;gap:11px}
+  .radar-scope{flex-basis:58px;width:58px;height:58px}
+  .radar-scope i{inset:10px}.radar-scope b{inset:20px}.radar-scope em{top:15px;right:11px}
+  .radar-explorer-copy h2{font-size:14px}.radar-explorer-copy p{font-size:10px}
+  .radar-scan-label{padding:5px 7px;font-size:9px}
+  #radar-items{padding:9px;gap:7px}
+  .radar-entry{width:100%;justify-content:flex-start;border-radius:13px;padding:8px 9px}
+  .radar-entry h3{max-width:none;flex:0 1 auto}
+  .radar-entry-tags{flex:0 1 auto}
+  .radar-entry-summary{width:min(340px,calc(100vw - 38px))}
+  .radar-detail-body{padding:14px;max-height:60vh}
+}
+</style>
+<style id="radar-source-links">
+.source-feed-link{display:inline-block;margin:4px 0;color:#b80f22;text-decoration:none}.source-feed-link:hover{text-decoration:underline}
+</style>
+<style>
+/* Explicit menu control keeps the plus menu operable inside the composer form. */
+.chat-tool-menu{position:relative;flex:0 0 auto}
+.chat-tool-trigger{display:grid;place-items:center;width:39px;height:36px;min-width:39px!important;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:#c8102e;font-size:20px;font-weight:750}
+.chat-tool-trigger:hover,.chat-tool-menu.open .chat-tool-trigger{background:#fff0f2;border-color:#f2b7bf;color:#c8102e}
+.chat-tool-menu .tool-popover{display:none;left:0;bottom:calc(100% + 9px);width:min(500px,calc(100vw - 32px));max-height:min(66vh,540px);grid-template-columns:142px minmax(0,1fr);gap:10px;padding:10px}
+.chat-tool-menu.open .tool-popover{display:block}
+.chat-tool-menu.open .tool-popover{display:grid}
+.tool-menu-nav{display:grid;align-content:start;gap:4px;padding-right:9px;border-right:1px solid #f0f1f5}
+.tool-menu-nav button{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:8px 9px;border:0;border-radius:9px;background:transparent;text-align:left;color:#545c70;font-size:12px}
+.tool-menu-nav button:hover,.tool-menu-nav button.active{background:#f2f2f3;color:#20283d}
+.tool-menu-nav button.active{font-weight:700}
+.tool-menu-content{min-width:0;max-height:min(62vh,515px);overflow:auto;padding:2px 3px}
+.tool-menu-panel{display:none}.tool-menu-panel.active{display:block}
+.tool-menu-panel h3{margin:4px 5px 8px;font-size:13px;color:#333b4f}
+.tool-menu-panel>button,.tool-command{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:8px 10px;border:0;border-radius:9px;background:#fff;text-align:left;color:#485064;font-size:12px}
+.tool-menu-panel>button:hover,.tool-command:hover{background:#f1f1f2;color:#1f2937}
+.tool-command span{flex:1}.tool-command small{color:#999faf;font-size:10px}
+.tool-menu-panel label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;color:#485064;font-size:12px;cursor:pointer}
+.tool-menu-panel label:hover{background:#f7f7f8}
+.tool-menu-panel input{accent-color:#E60012}
+.tool-menu-separator{height:1px;margin:9px 5px;background:#f0f1f5}
+.tool-menu-status{margin:9px 5px 0;padding:9px 10px;border-radius:9px;background:#fff5f6;color:#9b4b55;font-size:10px;line-height:1.55}
+.composer-toolbar{overflow:visible}
+.composer-toolbar .selected-file-list{overflow-x:auto;scrollbar-width:thin}
+.tool-menu-note{display:block;padding:3px 8px 7px;color:#9298aa;font-size:10px;line-height:1.55}
+.model-config-dialog .action-form{max-height:76vh;overflow:auto}
+.model-config-dialog .action-form select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}
+.model-config-note{margin:0;padding:10px 12px;border-radius:10px;background:#fff5f6;color:#9b4b55;font-size:10px;line-height:1.65}
+.profile-layout{max-width:1120px;margin:0 auto}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.88fr);gap:16px;align-items:start}
+.profile-card{padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #29345108}
+.profile-card h2{margin:0;font-size:16px}.profile-card>p{margin:6px 0 17px;color:var(--muted);font-size:12px;line-height:1.6}
+.profile-avatar{display:grid;place-items:center;width:58px;height:58px;margin-bottom:12px;border-radius:18px;background:#fff0f2;color:#c8102e;font-size:23px;font-weight:750}
+.profile-form{display:grid;gap:13px}.profile-form label,.profile-setting-row{display:grid;gap:6px;color:#535b70;font-size:12px;font-weight:650}
+.profile-form input{width:100%;min-height:41px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.profile-account-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0;padding:12px;border-radius:10px;background:#f8f8fa;color:#70788c;font-size:11px}
+.profile-account-meta strong{color:#364052}.profile-password-state{color:#9a6a22;font-size:11px;font-weight:600}
+.profile-form-note{margin:0;color:#969cad;font-size:10px;line-height:1.55}
+.profile-model-status{display:grid;gap:8px;padding:13px;border-radius:12px;background:#fafafb;border:1px solid #f0f1f5}
+.profile-model-status strong{font-size:13px;color:#30394c}.profile-model-status span{color:#7d8499;font-size:11px;line-height:1.5}
+.profile-model-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.profile-settings-list{display:grid;gap:9px}.profile-setting-row{grid-template-columns:1fr auto;align-items:center;padding:11px 12px;border:1px solid #f0f1f5;border-radius:10px}
+.profile-setting-row span{color:#83899c;font-weight:450}
+.model-test-status{display:block;min-height:18px;margin:0;color:#858b9c;font-size:11px;line-height:1.5}.model-test-status.success{color:#21804d}.model-test-status.error{color:#b43c4b;background:none;padding:0}
+@media(max-width:720px){
+  .chat-tool-menu .tool-popover{width:min(450px,calc(100vw - 24px));grid-template-columns:112px minmax(0,1fr);gap:7px;padding:8px}
+  .tool-menu-nav{padding-right:6px}.tool-menu-nav button{font-size:11px;padding:7px}
+  .profile-grid{grid-template-columns:1fr}
+  .composer-toolbar .model-picker{padding:6px 6px}
+  .composer-toolbar .model-picker select{max-width:78px}
+  .composer-toolbar .chat-file-button{width:63px;padding:6px 4px;font-size:0}
+  .composer-toolbar .chat-file-button::after{content:"本地目录";font-size:9px}
+  .chat-tool-trigger{width:34px;height:34px;min-width:34px!important}
+  .composer-send{min-width:64px!important;padding:7px 8px;font-size:11px}
+}
+@media(max-width:360px){
+  .composer-toolbar{gap:3px}
+  .composer-toolbar .model-picker{padding:5px 4px;gap:3px}
+  .composer-toolbar .model-picker select{max-width:64px}
+  .composer-toolbar .chat-file-button{width:58px}
+  .chat-tool-trigger{width:32px;height:32px;min-width:32px!important}
+  .composer-send{min-width:58px!important;padding:6px 6px}
+}
+</style>
+<style id="dashboard-left-visual-balance">
+@media(min-width:1121px){
+  .twin-left>.twin-panel{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  .twin-left>.twin-panel:first-child .twin-chart-panel{flex:1;min-height:0;display:flex;flex-direction:column}
+  .twin-left #twin-chart{flex:1;height:auto;min-height:150px}
+  .twin-left .twin-topic-list{flex:1;grid-auto-rows:minmax(34px,1fr);align-content:stretch}
+}
+</style>
+<style id="dashboard-side-collapse">
+.twin-rail-toggle{position:absolute;top:50%;z-index:8;display:grid;place-items:center;width:25px;height:58px;padding:0;transform:translateY(-50%);border:1px solid #F2B7BF;background:#fff;color:#C8102E;box-shadow:0 4px 14px #26364a1a;pointer-events:auto;font-size:22px;font-weight:600;line-height:1;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.twin-rail-toggle:hover{background:#FFF0F2;border-color:#E60012;color:#A20B20}.twin-rail-toggle:focus-visible{outline:3px solid #f3a5ae;outline-offset:2px}
+.twin-rail-toggle--left{left:269px;border-left:0;border-radius:0 10px 10px 0}.twin-rail-toggle--right{right:291px;border-right:0;border-radius:10px 0 0 10px}
+.twin-layout.left-collapsed{grid-template-columns:minmax(0,0fr) minmax(0,1fr) minmax(0,280px)}
+.twin-layout.right-collapsed{grid-template-columns:minmax(0,258px) minmax(0,1fr) minmax(0,0fr)}
+.twin-layout.left-collapsed.right-collapsed{grid-template-columns:minmax(0,0fr) minmax(0,1fr) minmax(0,0fr)}
+.twin-layout.left-collapsed.right-collapsed .twin-map-stage{grid-column:2;grid-row:1}
+.twin-layout.left-collapsed .twin-left{transform:translateX(-105%);opacity:0;visibility:hidden;pointer-events:none}
+.twin-layout.right-collapsed .twin-right{transform:translateX(105%);opacity:0;visibility:hidden;pointer-events:none}
+.twin-layout.left-collapsed .twin-rail-toggle--left{left:0}
+.twin-layout.right-collapsed .twin-rail-toggle--right{right:0}
+@media(max-width:1120px){
+  .twin-rail-toggle--left{left:min(258px,40%)}.twin-rail-toggle--right{right:min(258px,40%)}
+  .twin-layout.left-collapsed.right-collapsed .twin-map-stage{inset:0}
+}
+@media(max-width:620px){
+  .twin-rail-toggle--left{left:min(270px,50vw)}.twin-rail-toggle--right{right:min(270px,50vw)}
+  .twin-layout.left-collapsed .twin-rail-toggle--left{left:0}.twin-layout.right-collapsed .twin-rail-toggle--right{right:0}
+}
+</style>
+</head>
+<body>
+<button id="menu-toggle" class="menu-toggle" aria-label="打开主导航">☰</button>
+<div id="app-shell">
+  <aside id="sidebar" aria-label="主导航">
+    <div class="brand"><div class="brand-mark">雷</div><div>营销雷达<small>INTELLIGENCE WORKSPACE</small></div></div>
+    <div class="side-label">工作台</div>
+    <div class="side-nav">
+      <button class="side-link" data-page="dashboard" aria-current="page"><span class="side-icon">▦</span>仪表盘</button>
+      <div class="side-chat-group"><button class="side-link" data-page="chat"><span class="side-icon">✧</span>新对话</button><details class="sidebar-history" open><summary>历史对话</summary><div id="sidebar-conversations"><div class="sidebar-history-empty">还没有历史对话</div></div></details></div>
+      <button class="side-link" data-page="radar"><span class="side-icon">◉</span>信息雷达</button>
+    </div>
+    <div class="side-spacer"></div>
+    <button class="side-link" data-page="profile"><span class="side-icon">◉</span>个人页</button>
+    <div class="sidebar-note"><strong>本地演示工作台</strong><br>经营指标与示例情报均为模拟内容。</div>
+  </aside>
+  <main id="workspace">
+    <section class="page active twin-dashboard" id="dashboard">
+      <div class="twin-board" id="twin-board">
+        <header class="twin-topbar">
+          <div class="twin-heading"><span class="twin-live-dot"></span><div><div class="twin-kicker">营销雷达 · 城市经营驾驶舱</div><h1>郑州行业竞争数字孪生</h1><p>三维地图与经营指标联动展示</p></div></div>
+          <div class="twin-top-actions"><span class="twin-demo-badge">模拟演示 · 非实时经营数据</span><time class="twin-clock" id="twin-clock"></time><button class="btn twin-focus-toggle" id="twin-focus-toggle" type="button" aria-pressed="false">收起左右面板</button></div>
+        </header>
+        <div class="twin-layout" id="twin-layout">
+          <aside class="twin-rail twin-left" id="twin-left-panel" aria-label="经营数据面板">
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>24 小时趋势</span><span class="twin-panel-tag">模拟曲线</span></div>
+              <div class="twin-chart-panel">
+                <div class="twin-chart-top"><strong id="twin-series-title">市场热度</strong><span>模拟动态</span></div>
+                <div class="twin-series-switch" role="group" aria-label="选择趋势指标">
+                  <button type="button" class="active" data-twin-series="market">市场热度</button>
+                  <button type="button" data-twin-series="potential">营销潜力</button>
+                  <button type="button" data-twin-series="network">网络资源</button>
+                </div>
+                <canvas id="twin-chart" aria-label="24 小时模拟趋势图"></canvas>
+                <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
+              </div>
+            </section>
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>七类经营专题</span><span class="twin-panel-tag">点击切换地图</span></div>
+              <div class="twin-topic-list">
+                <button type="button" class="active" data-twin-topic="市场份额">市场份额</button>
+                <button type="button" data-twin-topic="用户密度">用户密度</button>
+                <button type="button" data-twin-topic="收入贡献">收入贡献</button>
+                <button type="button" data-twin-topic="用户流失">用户流失</button>
+                <button type="button" data-twin-topic="营销潜力">营销潜力</button>
+                <button type="button" data-twin-topic="竞品活动">竞品活动</button>
+                <button type="button" data-twin-topic="网络资源">网络资源</button>
+              </div>
+            </section>
+          </aside>
+
+          <section class="twin-map-stage" aria-label="郑州三维孪生地图">
+            <div class="twin-map-caption"><span>郑州市区 · 三维经营地图</span><span id="twin-active-topic">市场份额</span></div>
+            <form class="twin-map-search" id="twin-map-search-form"><input id="twin-map-search-input" type="search" placeholder="搜索小区、写字楼、道路" aria-label="搜索地图地点"><button type="submit" aria-label="搜索地图地点">⌕</button></form>
+            <div class="twin-map-layers" role="group" aria-label="地图范围"><button type="button" data-map-layer="城市底图">底图</button><button type="button" data-map-layer="小区">小区</button><button type="button" data-map-layer="办公区">办公区</button><button type="button" data-map-layer="街道">街道</button></div>
+            <div class="twin-map-hint">地图专题均为模拟数据 · 左键平移、右键旋转、滚轮缩放</div>
+          </section>
+
+          <aside class="twin-rail twin-right" id="twin-right-panel" aria-label="情报数据可视化">
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>情报类别构成</span><span class="twin-panel-tag">数据库统计</span></div>
+              <div class="twin-distribution">
+                <canvas id="twin-radar-donut" aria-label="行业政策、竞家公开信息和市场信息条目分布"></canvas>
+                <div class="twin-category-legend" id="twin-category-legend"><div class="loading">正在统计情报…</div></div>
+              </div>
+            </section>
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>舆情热度变化</span><span class="twin-panel-tag">模拟趋势</span></div>
+              <div class="twin-chart-panel twin-radar-trend-panel">
+                <div class="twin-line-legend"><span><i class="policy-line"></i>行业政策</span><span><i class="competitor-line"></i>竞家公开信息</span><span><i class="market-line"></i>市场信息</span></div>
+                <canvas id="twin-radar-trend" aria-label="三类信息的模拟热度趋势"></canvas>
+                <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
+              </div>
+            </section>
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>信息源监测</span><span class="twin-panel-tag">接入状态</span></div>
+              <div class="twin-source-status" id="twin-source-status"><div class="loading">正在读取来源状态…</div></div>
+            </section>
+            <section class="twin-panel twin-feed-panel">
+              <div class="twin-panel-head"><span>最新情报</span><span class="twin-panel-tag">平台索引</span></div>
+              <div class="radar-list twin-radar-list" id="dashboard-feed"><div class="loading">正在读取情报…</div></div>
+              <button class="link-btn twin-see-all" data-go="radar">查看全部情报　→</button>
+            </section>
+            <section class="twin-panel">
+              <div class="twin-panel-head"><span>快捷入口</span><span class="twin-panel-tag">工作台</span></div>
+              <div class="twin-shortcuts">
+                <button type="button" data-go="chat"><span>✧</span><strong>新对话</strong><small>检索平台资料</small></button>
+                <button type="button" data-go="radar"><span>◉</span><strong>信息雷达</strong><small>查看政策与市场</small></button>
+                <button type="button" data-go="radar" data-add-source="true"><span>＋</span><strong>配置来源</strong><small>添加 RSS / JSON</small></button>
+              </div>
+            </section>
+            <div class="twin-data-note"><span class="twin-live-dot"></span><div><strong>数据标记</strong><small>地图与趋势为模拟数据；情报列表按平台实际存储展示。</small></div></div>
+          </aside>
+          <button class="twin-rail-toggle twin-rail-toggle--left" id="toggle-left-panel" type="button" data-toggle-rail="left" aria-label="收起左侧面板" aria-controls="twin-left-panel" aria-expanded="true" title="收起左侧面板"><span aria-hidden="true">‹</span></button>
+          <button class="twin-rail-toggle twin-rail-toggle--right" id="toggle-right-panel" type="button" data-toggle-rail="right" aria-label="收起右侧面板" aria-controls="twin-right-panel" aria-expanded="true" title="收起右侧面板"><span aria-hidden="true">›</span></button>
+        </div>
+        <footer class="twin-footbar"><span>郑州 · 营销雷达工作台</span><span>动态趋势为演示数据，地图经营指标不代表真实经营情况</span><span>地图仅在仪表盘展示</span></footer>
+      </div>
+    </section>
+
+    <section class="page" id="chat-page">
+      <div class="chat-layout">
+        <div class="chat-top"><div><div class="eyebrow">平台内容检索</div><h1>新对话</h1><p>根据已索引内容检索并附上来源，不生成未经引用支持的结论。</p></div><button class="btn btn-primary" id="new-chat">＋ 新建对话</button></div>
+        <div class="chat-stream" id="chat-stream"><div class="chat-welcome" id="chat-welcome"><div class="chat-welcome-mark">✳</div><div class="chat-welcome-kicker">营销雷达 · 智能工作台</div><h2>今天想先了解什么？</h2><p>搜索行业政策、竞家公开信息与市场动态，也可以查询地图专题和本地资料。</p><div class="suggestion-grid"><button class="suggestion-card" data-question="最近有哪些行业政策情报？"><span>§</span><strong>行业政策追踪</strong><small>检索近期政策与公开通知</small></button><button class="suggestion-card" data-question="整理近期竞家公开信息，并附上来源。"><span>↗</span><strong>竞家公开信息</strong><small>梳理公开动态并查看引用</small></button><button class="suggestion-card" data-question="营销潜力专题的指标口径是什么？"><span>▦</span><strong>经营专题查询</strong><small>了解七类专题的指标说明</small></button><button class="suggestion-card" data-question="查找未来路街道的地图信息"><span>⌖</span><strong>地图地点搜索</strong><small>定位街道、小区与办公区</small></button></div></div></div>
+        <div class="chat-dock"><form class="chat-compose" id="chat-form"><textarea id="chat-input" placeholder="输入问题，搜索平台内容与本地资料…" aria-label="输入问题"></textarea><div class="composer-toolbar">
+          <div class="chat-tool-menu" id="chat-tool-menu"><button type="button" class="btn chat-tool-trigger" id="chat-tools-toggle" aria-label="打开文件、命令、插件和技能菜单" aria-expanded="false">＋</button><div class="tool-popover" role="dialog" aria-label="对话工具菜单">
+            <nav class="tool-menu-nav" aria-label="工具类别">
+              <button type="button" data-tool-section="files">▤ 文件</button><button type="button" data-tool-section="commands" class="active">⌘ 命令</button><button type="button" data-tool-section="plugins">▧ 插件</button><button type="button" data-tool-section="skills">⚒ 技能</button><button type="button" data-tool-section="reasoning">✧ 深度思考</button><button type="button" data-tool-section="settings">⚙ 模型与设置</button>
+            </nav>
+            <div class="tool-menu-content">
+              <section class="tool-menu-panel" data-tool-panel="files"><h3>添加项目资料</h3><button type="button" data-open-workspace-picker>▤ 浏览本地工作目录</button><div class="tool-menu-status">选择项目里的文本资料后，可加入当前对话检索。发送给大模型时，文件内容会传到所配置的模型服务。</div></section>
+              <section class="tool-menu-panel active" data-tool-panel="commands"><h3>快捷命令</h3><button type="button" class="tool-command" data-chat-command="side-chat"><span>⚡ Side Chat</span><small>新建对话</small></button><button type="button" class="tool-command" data-chat-command="spec"><span>▣ Spec</span><small>整理需求</small></button><button type="button" class="tool-command" data-create-action="plan"><span>⌘ Plan</span><small>新建计划</small></button><button type="button" class="tool-command" data-create-action="goal"><span>◎ Goal</span><small>新建目标</small></button><button type="button" class="tool-command" data-chat-command="browser"><span>↗ Browser</span><small>打开信息雷达</small></button><button type="button" class="tool-command" id="run-workspace-review"><span>⌕ Review</span><small>审核工作台</small></button><div class="tool-action-history" id="tool-action-history">读取计划、目标与审核记录…</div></section>
+              <section class="tool-menu-panel" data-tool-panel="plugins"><h3>启用插件</h3><label><input type="checkbox" data-chat-plugin="radar"> 信息雷达与公开订阅</label><label><input type="checkbox" data-chat-plugin="map"> 郑州三维地图与专题</label><label><input type="checkbox" data-chat-plugin="knowledge"> 本地舆情知识库</label><div class="tool-menu-status" id="tool-feedback">勾选的插件仅用于当前这条消息，决定站内检索范围。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="skills"><h3>选择技能</h3><button type="button" data-chat-skill="local-search">⌕ 本地资料检索</button><button type="button" data-chat-skill="sentiment-analysis">◉ 舆情分析</button><button type="button" data-chat-skill="workspace">▤ 读取工作目录</button><div class="tool-menu-status">技能会切换当前对话的处理方式；读取目录会打开本地文件选择器。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="reasoning"><h3>推理设置</h3><label><input type="checkbox" id="deep-thinking-toggle"> 为当前问题启用深度思考</label><div class="tool-menu-status">推理效果取决于已连接的模型能力。可配置 DeepSeek、Qwen 或兼容推理的模型。</div></section>
+              <section class="tool-menu-panel" data-tool-panel="settings"><h3>模型和个人设置</h3><button type="button" data-model-config-open>⚙ 配置大模型</button><button type="button" data-page="profile">◉ 打开个人页与设置</button></section>
+            </div>
+          </div></div>
+          <label class="model-picker">模型<select id="chat-model"><option value="local-search">本地资料检索</option><option value="sentiment-analysis">舆情分析引擎</option></select></label>
+          <button type="button" class="btn chat-file-button" id="open-workspace-picker" aria-label="浏览本地工作目录并选择资料" title="浏览本地工作目录并选择资料">▣ 本地工作目录</button>
+          <div class="selected-file-list" id="selected-files"></div><span class="context-privacy-note" id="context-privacy-note">本地文件只用于本机检索</span><button class="btn btn-primary composer-send" type="submit">发送　↑</button>
+        </div></form></div>
+      </div>
+    </section>
+
+    <section class="page" id="radar-page">
+      <div class="page-head"><div><div class="eyebrow">实时公开信息 · 本地演示</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容会标记来源及真实/演示状态。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
+      <section class="radar-explorer" aria-label="雷达探索与信息源监听状态"><div class="radar-scope" aria-hidden="true"><i></i><b></b><span></span><em></em></div><div class="radar-explorer-copy"><div class="eyebrow">RADAR EXPLORATION</div><h2>雷达探索 · 信息监听</h2><p>扫描已配置的公开来源与本地舆情索引</p><div class="radar-listener-state"><span class="radar-status-dot"></span><span id="radar-listener-state">正在读取信息源状态…</span></div></div><span class="radar-scan-label">探索扫描</span></section>
+      <div class="radar-toolbar"><input class="search-field" id="radar-search" type="search" placeholder="搜索情报标题、摘要、舆情知识库"><select class="select-field" id="radar-scope"><option value="all">全平台与本地资料</option><option value="radar">已采集情报</option><option value="sentiment">舆情分析样本</option><option value="local">本地舆情资料</option><option value="map">地图与专题</option></select><button class="btn" id="radar-search-run">站内检索</button><select class="select-field" id="radar-sort"><option value="published">按发布时间排序</option><option value="collected">按采集时间排序</option></select><button class="btn" id="refresh-all">刷新已配置来源</button></div>
+      <section class="panel radar-search-results hidden" id="radar-search-results"></section>
+      <section class="panel sentiment-summary-panel"><div class="panel-head"><div><h2>舆情分析引擎</h2><div class="sub">公开采集内容与本地历史样本的关键词线索分析</div></div><span class="chip">规则研判</span></div><div id="sentiment-overview"><div class="loading">正在读取分析样本…</div></div></section>
+      <div class="radar-columns">
+        <section class="panel radar-main"><div class="radar-filter-tabs" id="radar-tabs"><button class="filter-tab active" data-category="">全部</button><button class="filter-tab" data-category="行业政策">行业政策</button><button class="filter-tab" data-category="竞家公开信息">竞家公开信息</button><button class="filter-tab" data-category="市场信息">市场信息</button></div><div id="radar-items"><div class="loading">正在读取信息…</div></div><div class="pagination" id="radar-pagination"></div></section>
+        <aside class="panel source-panel"><div class="panel-head"><div><h2>信息源</h2><div class="sub">仅刷新你添加的公开来源</div></div><button class="link-btn" id="toggle-source">＋ 管理</button></div><form class="form-panel hidden" id="source-form"><h3>添加 RSS / JSON 来源</h3><div class="form-grid"><input name="name" placeholder="来源名称" required maxlength="100"><select name="category" required><option value="行业政策">行业政策</option><option value="竞家公开信息">竞家公开信息</option><option value="市场信息">市场信息</option></select><select name="type"><option value="rss">RSS / Atom</option><option value="json">公开 JSON API</option></select><input name="url" type="url" placeholder="https://…" required><div class="field-map hidden"><input name="titlePath" placeholder="标题字段路径，如 data.items"><input name="linkPath" placeholder="链接字段路径，如 url"><input name="summaryPath" placeholder="摘要字段路径，如 description"><input name="datePath" placeholder="发布时间字段路径，如 published_at"></div><div class="form-actions"><button class="btn" type="button" data-cancel-form="source-form">取消</button><button class="btn btn-primary" type="submit">保存来源</button></div></div></form><div class="form-panel hidden" id="manual-panel"><form id="manual-form"><h3>手动添加信息</h3><div class="form-grid"><input name="title" placeholder="标题" required maxlength="240"><select name="category"><option>行业政策</option><option>竞家公开信息</option><option>市场信息</option></select><input name="sourceName" placeholder="来源名称" required maxlength="160"><input name="url" type="url" placeholder="原文链接（可选）"><input name="publishedAt" type="datetime-local"><input name="summary" placeholder="摘要" maxlength="1200"><textarea name="body" placeholder="正文或补充说明"></textarea><div class="form-actions"><button class="btn" type="button" data-cancel-form="manual-panel">取消</button><button class="btn btn-primary" type="submit">保存信息</button></div></div></form></div><div class="source-list" id="source-list"><div class="loading">正在读取来源…</div></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="profile-page">
+      <div class="profile-layout">
+        <div class="page-head"><div><div class="eyebrow">PERSONAL WORKSPACE</div><h1>个人页与设置</h1><p>管理本机账号、大模型、外部信息接入，以及服务检查。</p></div><span class="chip">单人本机模式</span></div>
+        <nav class="profile-settings-tabs" aria-label="个人设置"><button type="button" class="active" data-profile-tab="info">个人信息</button><button type="button" data-profile-tab="model">模型配置</button><button type="button" data-profile-tab="external">外部接入</button><button type="button" data-profile-tab="updates">检查与更新</button></nav>
+        <section class="profile-settings-panel active" id="profile-tab-info" data-profile-panel="info"><div class="profile-card profile-card-narrow"><div class="profile-avatar" aria-hidden="true">欧</div><h2>个人信息</h2><p>个人资料保存在本机 SQLite 数据库中。</p><form class="profile-form" id="profile-form"><label>账号名称<input name="account" maxlength="80" required placeholder="输入账号名称"></label><div class="profile-account-meta"><span>工作台类型</span><strong>本机单人工作台</strong></div><label>设置或修改密码<input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="留空则保持当前密码"></label><span class="profile-password-state" id="profile-password-state">正在读取密码状态…</span><p class="profile-form-note">密码以不可逆摘要形式存储，不会显示或回传明文。请勿填写其他网站正在使用的密码。</p><button class="btn btn-primary" type="submit">保存个人资料</button></form><div class="profile-account-meta"><span>资料目录</span><strong>E:\联通黑客送</strong></div></div></section>
+        <section class="profile-settings-panel" id="profile-tab-model" data-profile-panel="model"><div class="profile-settings-list"><section class="profile-card"><h2>模型配置</h2><p>连接兼容 OpenAI 的大模型服务，配置后可在新对话中切换模型。</p><div class="profile-model-status"><strong id="profile-model-name">正在读取模型状态…</strong><span id="profile-model-detail">检查本机保存的服务地址和模型。</span></div><div class="profile-model-actions"><button type="button" class="btn btn-primary" data-model-config-open>模型配置</button><button type="button" class="btn" id="test-saved-model">测试连通性</button></div><p class="model-test-status" id="profile-model-test-status" role="status" aria-live="polite"></p></section><section class="profile-card"><h2>推理模式</h2><p>深度思考可在新对话加号菜单中按问题开启，效果取决于当前模型能力。</p></section></div></section>
+        <section class="profile-settings-panel" id="profile-tab-external" data-profile-panel="external"><div class="profile-settings-list"><section class="profile-card"><h2>指定网址检索</h2><p>添加公开搜索页、RSS/Atom 或 JSON 搜索 API。新对话勾选“指定网址检索”后，会从已启用的网址取回结果并附上引用。</p><form class="external-url-form" id="external-url-form"><label>公开 HTTPS URL<input name="url" type="url" required maxlength="1800" placeholder="https://example.com/search?q={query}"></label><button class="btn btn-primary" type="submit">添加 URL</button></form><p class="profile-form-note">URL 可用 <code>{query}</code> 标出关键词位置；未写占位符时自动追加 q 参数。只访问你指定的公网地址，不访问内网或跳转地址。</p><div class="external-source-list" id="external-source-list"><div class="loading">正在读取已保存的网址…</div></div><div class="external-search-test"><label>测试关键词<input id="external-test-query" type="search" placeholder="例如：行业政策" value="行业政策"></label><div class="external-test-results" id="external-test-results" role="status"></div></div></section><section class="profile-card"><h2>CLI 接入</h2><p>参照 LangBot CLI 运维入口，支持检查本机 LangBot 状态。检查只运行固定只读命令，不执行安装、升级或任意命令。</p><div class="profile-model-actions"><button type="button" class="btn" id="check-cli">检查 lbctl CLI</button><span class="chip" id="cli-status">尚未检查</span></div><pre class="cli-status-output hidden" id="cli-status-output"></pre></section></div></section>
+        <section class="profile-settings-panel" id="profile-tab-updates" data-profile-panel="updates"><div class="profile-settings-list"><section class="profile-card"><h2>检查与更新</h2><p>检查本机服务、数据库、模型配置和外部来源状态。</p><div class="profile-model-status" id="runtime-check-status"><strong>尚未检查</strong><span>点击下方按钮读取本机服务状态。</span></div><div class="profile-model-actions"><button type="button" class="btn btn-primary" id="check-runtime">立即检查</button></div></section><section class="profile-card"><h2>应用更新</h2><p>当前未配置远程发布渠道，因此无法查询新版本。服务检查不会安装或修改任何内容。</p><div class="profile-account-meta"><span>版本来源</span><strong>未配置</strong></div></section></div></section>
+      </div>
+    </section>
+
+    <section id="map-screen" aria-label="郑州三维地图">
+      <canvas id="gl"></canvas><canvas id="labels"></canvas><div id="load">正在加载郑州行业竞争智能监测台…</div>
+      <header><form class="sheet" id="map-search-form"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#e32e46" stroke-width="2.5"><path d="M26 14A12 12 0 1 1 14 2M21 14A7 7 0 1 1 14 7M14 14 24 4"/><circle cx="14" cy="14" r="2" fill="#e32e46"/></svg><strong>郑州三维地图</strong><input type="search" id="q" placeholder="搜小区、写字楼、道路" autocomplete="off"><button title="搜索" aria-label="搜索"><svg width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="9" r="6.5"/><path d="M14 14 20 20"/></svg></button></form>
+      <div id="results" class="sheet" hidden></div><nav id="map-shortcuts"><button>大玉米</button><button>未来路街道</button><button>浅水湾</button><button>正商博雅广场</button><button>全城</button></nav><div class="sheet" id="tabs"><button>城市底图</button><button>小区</button><button>办公区</button><button>街道</button></div>
+      <section class="sheet" id="tools"><div id="topics" aria-label="经营专题"></div></section>
+      <section class="sheet" id="key" hidden><button id="source">指标说明 ↗</button><b id="metric"></b><i id="gradient"></i><div id="ticks"></div><p id="cap"></p></section>
+      </header>
+      <article class="sheet" hidden><button id="close" title="取消选中">✕</button><button id="again">看全貌</button><b></b><small></small><div id="metrics" hidden></div></article>
+      <dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明 · 模拟演示</strong><p id="explain"></p><p>地图仅包含模拟经营数据。小区模拟家庭宽带账户，办公区模拟企业宽带账户。份额按联通账户数除以三家账户总数计算。街道只汇总已匹配小区，按账户数加权。</p><p>柱高按当层图例归一化，最高档封顶。街道只汇总家庭宽带样本，流失率、覆盖率按账户数重算。柱宽由楼宇或片区轮廓决定。没有柱子不代表零份额。</p><small>专题模拟数据不代表运营商实际经营、网络能力或竞品行为。</small></dialog>
+      <footer>郑州 · 模拟演示 V4.0　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417" target="_blank" rel="noreferrer">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
+    </section>
+  </main>
+</div>
+<dialog class="radar-detail-dialog" id="radar-detail-dialog">
+  <div class="dialog-head"><div><h2 id="radar-detail-title">情报详情</h2><small id="radar-detail-source" class="muted"></small></div><button type="button" class="dialog-close" data-close-dialog="radar-detail-dialog" aria-label="关闭详情">×</button></div>
+  <div class="radar-detail-body"><div class="radar-detail-tags" id="radar-detail-tags"></div><p class="radar-detail-summary" id="radar-detail-summary"></p><div class="radar-detail-content" id="radar-detail-content"></div><div class="radar-detail-times" id="radar-detail-times"></div></div>
+  <div class="radar-detail-footer"><span class="muted">按发布时间与采集时间展示</span><a class="btn btn-primary hidden" id="radar-detail-link" target="_blank" rel="noopener noreferrer">跳转原文 ↗</a></div>
+</dialog>
+<dialog class="action-dialog model-config-dialog" id="model-config-dialog">
+  <div class="dialog-head"><div><h2>连接大模型</h2><small class="muted">配置 OpenAI 兼容接口</small></div><button type="button" class="dialog-close" data-close-dialog="model-config-dialog" aria-label="关闭模型设置">×</button></div>
+  <form class="action-form" id="model-config-form"><label>服务类型<select name="provider"><option value="openai-compatible">OpenAI 兼容接口</option><option value="deepseek">DeepSeek</option><option value="dashscope">阿里云百炼 / Qwen</option><option value="ollama">Ollama 本地服务</option></select></label><label>接口地址<input name="baseUrl" type="url" required placeholder="https://api.openai.com/v1"></label><label>模型名称<input name="model" required maxlength="160" placeholder="例如 gpt-4o-mini / deepseek-chat / qwen-plus"></label><label>API Key<input name="apiKey" type="password" autocomplete="new-password" placeholder="本地模型可留空；留空时保留已保存的 Key"></label><p class="model-config-note">设置保存在本机。使用大模型时，问题和已选本地文件内容会发送到此处配置的服务；不要附加不应外传的资料。</p><p class="model-test-status" id="model-test-status" role="status" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="btn" data-close-dialog="model-config-dialog">取消</button><button type="button" class="btn" id="test-model-config">测试连通性</button><button type="submit" class="btn btn-primary">保存并启用</button></div></form>
+</dialog>
+<dialog class="workspace-dialog" id="workspace-picker-dialog">
+  <div class="dialog-head"><div><h2>选择本地工作目录文件</h2><small class="muted">仅可读取 E:\联通黑客送 内的文本文件，文件内容只用于本地检索</small></div><button type="button" class="dialog-close" data-close-dialog="workspace-picker-dialog" aria-label="关闭">×</button></div>
+  <div class="workspace-dialog-body"><div class="workspace-tree" id="workspace-tree"><div class="loading">正在读取目录…</div></div><div class="workspace-preview"><h3 id="workspace-preview-title">选择一个文件查看内容</h3><pre id="workspace-preview">选中的文件会作为本地检索资料附加到对话。</pre></div></div>
+  <div class="dialog-actions"><button type="button" class="btn" data-close-dialog="workspace-picker-dialog">取消</button><button type="button" class="btn btn-primary" id="attach-workspace-file" disabled>加入对话</button></div>
+</dialog>
+<dialog class="action-dialog" id="workspace-action-dialog">
+  <div class="dialog-head"><div><h2 id="workspace-action-title">新建计划</h2><small class="muted">保存在本机 SQLite 工作台数据库</small></div><button type="button" class="dialog-close" data-close-dialog="workspace-action-dialog" aria-label="关闭">×</button></div>
+  <form class="action-form" id="workspace-action-form"><input type="hidden" name="kind" value="plan"><label>标题<input name="title" required maxlength="160" placeholder="例如：核实郑州公开套餐信息"></label><label>说明<textarea name="body" maxlength="4000" placeholder="目标、步骤或完成条件"></textarea></label><div class="dialog-actions"><button type="button" class="btn" data-close-dialog="workspace-action-dialog">取消</button><button type="submit" class="btn btn-primary">保存</button></div></form>
+</dialog>
+<div id="toast" role="status" aria-live="polite" class="toast"></div>
+<!--WORKBENCH-->
+<script type="text/plain" id="map-app-bundle">/*APP*/</script>
+</body>
+</html>

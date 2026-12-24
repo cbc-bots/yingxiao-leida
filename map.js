@@ -99,7 +99,7 @@ for(const [n,k,p] of pois){
 }
 const tong=feature('通和盛世','电厂路35号 · 约位',[xy([113.60066,34.79516])])
 const square=feature('二七广场','广场周边',[xy([113.65985,34.75348])])
-const query=id('q'),results=id('results'),card=$('article'),nav=$('nav')
+const query=id('q'),results=id('results'),card=$('#map-screen article'),nav=id('map-shortcuts')
 function priority(f){if(f.style==="tower")return 530;if(f===square||f===tong)return 500;return (keyplaces.test(f.name)?100:0)+(f.type==='建筑'?15:f.type==='道路'?5:f.size?25:0)+Math.min(14,Math.sqrt((f.r-f.l)*(f.b-f.t))/40)+(f.k==='train_station'&&f.size<100?-35:0)}
 list.sort((a,b)=>priority(b)-priority(a))
 const tower=list.find(f=>f.osm===728907520)
@@ -300,7 +300,7 @@ function draw(){
  id('scale').textContent=len>=1000?len/1000+' km':len+' m';id('scale').style.width=len/m+'px'
 }
 function resize(){
- stop();W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio,1.7)
+ stop();const rect=id('map-screen').getBoundingClientRect();W=rect.width||innerWidth;H=rect.height||innerHeight;ratio=Math.min(devicePixelRatio,1.7)
  cam.aspect=W/H;renderer.setPixelRatio(ratio);renderer.setSize(W,H)
  const c=id('labels');c.width=W*ratio;c.height=H*ratio;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(ratio,0,0,ratio,0,0)
  if(selected)state=frame(selected)
@@ -323,17 +323,18 @@ function search(){
  if(!hits.length){results.textContent='　离线数据未收录，试试较短的关键词';results.style.lineHeight='50px'}else results.style.lineHeight=''
 }
 query.oninput=query.onfocus=search
-$('form').onsubmit=e=>{e.preventDefault();search();results.querySelector('button')?.click()}
+id('map-search-form').onsubmit=e=>{e.preventDefault();search();results.querySelector('button')?.click()}
 function reset(full=false){stop();clearSelection();query.value='';hideResults();if(mode){fly({...lowFrame(),x:0,z:0,d:Math.max(35500,53500*H/W),e:.36});return}fly(full?{x:0,y:0,z:0,d:Math.max(52500,54000*H/W),a:0,e:1.56}:{...initial})}
-for(const b of document.querySelectorAll('nav button'))b.onclick=()=>b.textContent==='全城'?reset(true):choose(find(b.textContent)[0])
+for(const b of document.querySelectorAll('#map-shortcuts button'))b.onclick=()=>b.textContent==='全城'?reset(true):choose(find(b.textContent)[0])
 id('close').onclick=()=>{stop();clearSelection();query.value='';hideResults();draw()}
 id('again').onclick=()=>fly(frame(selected))
-onkeydown=e=>{if(e.key==='Escape'){if(!results.hidden)hideResults();else id('close').click();query.blur()}}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&id('dashboard').classList.contains('active')&&id('map-screen').classList.contains('active')){if(!results.hidden)hideResults();else id('close').click();query.blur()}})
 function zoom(f,x=W/2,y=H/2){
  stop();const factor=clamp(state.d*f,80,Math.max(105000,55000*H/W))/state.d,p=ground(x,y)
  state.x+=(p.x-state.x)*(1-factor);state.z+=(p.z-state.z)*(1-factor);state.y*=factor;state.d*=factor;draw()
 }
-el.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012),e.clientX,e.clientY)}
+const pointerPoint=e=>{const rect=el.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top}}
+el.onwheel=e=>{e.preventDefault();const p=pointerPoint(e);zoom(Math.exp(e.deltaY*.0012),p.x,p.y)}
 function hit(x,y){
  const m=labels.find(l=>Math.abs(x-l.x)<l.u&&Math.abs(y-l.y)<l.v)
  if(m)return m.f.w?list.find(f=>f.parts&&f.name===m.f.name):m.f
@@ -353,10 +354,10 @@ let drag,hover
 el.oncontextmenu=e=>e.preventDefault()
 el.onpointerdown=e=>{
  stop();hideResults();clearTimeout(hover);id('tip').hidden=true
- el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.button,0]
+ const p=pointerPoint(e);el.setPointerCapture(e.pointerId);drag=[p.x,p.y,e.button,0]
 }
 el.onpointermove=e=>{
- const x=e.clientX,y=e.clientY,tip=id('tip');tip.hidden=true;clearTimeout(hover)
+ const point=pointerPoint(e),x=point.x,y=point.y,tip=id('tip');tip.hidden=true;clearTimeout(hover)
  if(!drag){if(!flight)hover=setTimeout(()=>{if(flight)return;const f=hit(x,y);el.style.cursor=f?'pointer':'grab';if(f){tip.textContent=f.market?labelText(f.market):f.name||'未命名建筑';tip.style.left=Math.min(W-165,x+14)+'px';tip.style.top=y+14+'px';tip.hidden=false}},140);return}
  const dx=x-drag[0],dy=y-drag[1]
  if(drag[2]){state.a-=dx*.006;state.e=clamp(state.e+dy*.005,mode?.10:.46,mode?1.49:1.5707)}
@@ -364,6 +365,32 @@ el.onpointermove=e=>{
  drag=[x,y,drag[2],drag[3]+Math.abs(dx)+Math.abs(dy)];draw()
 }
 el.onpointercancel=()=>drag=null
-el.onpointerup=e=>{const ok=drag&&!drag[2]&&drag[3]<5;drag=null;if(ok)choose(hit(e.clientX,e.clientY))}
+el.onpointerup=e=>{const p=pointerPoint(e),ok=drag&&!drag[2]&&drag[3]<5;drag=null;if(ok)choose(hit(p.x,p.y))}
 /*MARKET*/
-window.onresize=resize;resize();id('load').hidden=true
+window.addEventListener('resize',resize)
+const mapSizeObserver=new ResizeObserver(()=>requestAnimationFrame(resize))
+mapSizeObserver.observe(id('map-screen'))
+resize();id('load').hidden=true
+window.YingxiaoMap={
+ selectLayer(name){
+   const index=['城市底图','小区','办公区','街道'].indexOf(String(name||''));
+   if(index<0)return false;
+   switchMode(index);return true
+ },
+ getLayer(){return ['城市底图','小区','办公区','街道'][mode]||'城市底图'},
+ navigateTo(value){
+   const hits=find(String(value||''));
+   if(!hits.length)return false;
+   choose(hits[0]);return true
+ },
+ selectTopic(name){
+   const index=topics.findIndex(item=>item[0]===String(name||''));
+   if(index<0)return false;
+   topic=index;
+   if(!mode)switchMode(1);
+   else{updateTopic();mountColumns();rise();draw()}
+   return true
+ },
+ reset(){reset(true)},
+ resize
+}

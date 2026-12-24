@@ -1,0 +1,12 @@
+{
+  "name": "yingxiao-leida-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地营销雷达工作台与 SQLite 服务",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
