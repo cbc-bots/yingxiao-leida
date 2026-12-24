@@ -4,7 +4,7 @@
   "private": true,
   "description": "本地营销雷达工作台与 SQLite 服务",
   "scripts": {
-    "start": "node --experimental-sqlite server.js"
+    "start": "node --experimental-sqlite backend/server.js"
   },
   "engines": {
     "node": ">=22.5.0"

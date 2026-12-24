@@ -9,12 +9,12 @@
 ## 本地启动
 
 ```bash
-node --experimental-sqlite server.js
+node --experimental-sqlite backend/server.js
 ```
 
 然后打开启动日志显示的本地地址（默认 <http://127.0.0.1:4173>；若端口被占用，会自动尝试后续端口）。本地数据库会在首次启动时创建于 `.data/yingxiao-leida.sqlite`。服务仅监听本机地址。新对话可使用本地索引或已配置的大模型并展示来源。信息雷达支持手动录入、RSS/Atom 和无需鉴权的公开 JSON 接口；来源需由使用者明确配置并手动刷新。
 
-也可以运行 `npm start` 启动服务。若仅需查看旧版离线地图，可用桌面 Edge 或 Chrome 打开已生成的 `index.html`；完整工作台功能需要通过本地服务访问。
+也可以运行 `npm start` 启动服务。若仅需查看旧版离线地图，可用桌面 Edge 或 Chrome 打开已生成的 `frontend/index.html`；完整工作台功能需要通过本地服务访问。
 
 郑州三维地图仅在仪表盘中显示。中央地图支持地点搜索、城市底图/小区/办公区/街道范围切换和拖拽缩放；左侧专题面板提供七类指标切换，周边指标、趋势、专题和情报面板可折叠。侧边栏不提供独立地图入口。
 
@@ -27,7 +27,7 @@ node --experimental-sqlite server.js
 - 舆情部分复用该项目的宽带公开样本和历史关键词统计，并增加可解释的中文关键词规则分析。原项目没有独立的软件情感模型；历史数据只有 89 条可见评论记录，主题词可重叠且未完整翻页。统计会区分当前采集信息与历史本地样本，不推断总体满意率或实时舆情。
 - 雷达的“全平台与本地资料”搜索覆盖已采集 RSS/Atom、公开 JSON、本地舆情资料、地图专题和对话索引。联网内容通过你明确配置的公开来源手动刷新，不会自动抓取任意网页。
 
-![营销潜力专题预览](potential.png)
+![营销潜力专题预览](frontend/potential.png)
 
 ## 试用
 
@@ -49,10 +49,10 @@ node --experimental-sqlite server.js
 
 ## 开发
 
-- `server.js` 提供本地 HTTP API、SQLite 持久化和运行时页面组装；`workbench.js` 管理工作台导航、仪表盘、雷达与检索对话。
-- `template.html` 为工作台布局，`map.js` 管理地图与相机，`market.js` 管理样本与柱状图，`topics.js` 根据样本编号生成可复现的演示指标。
-- `node build.cjs` 仍可生成独立地图演示网页；完整工作台请运行本地服务访问 `http://127.0.0.1:4173`。
-- market.json 包含账户样本、建筑归属和街道映射。geometry.json 保存柱子位置与宽度，areas.json 为近似面积（平方米），均按样本顺序排列。
+- `backend/server.js` 提供本地 HTTP API、SQLite 持久化和运行时页面组装；`backend/sentiment.js` 提供舆情关键词规则分析。
+- `frontend/workbench.js` 管理工作台导航、仪表盘、雷达与检索对话；`frontend/template.html` 为工作台布局，`frontend/map.js` 管理地图与相机，`frontend/market.js` 管理样本与柱状图，`frontend/topics.js` 生成可复现的演示指标。
+- `node build.cjs` 生成 `frontend/index.html` 独立地图演示网页；完整工作台请运行本地服务访问 `http://127.0.0.1:4173`。
+- `frontend/market.json` 包含账户样本、建筑归属和街道映射。`frontend/geometry.json` 保存柱子位置与宽度，`frontend/areas.json` 为近似面积（平方米），均按样本顺序排列。
 - 原有地图测试脚本需要 playwright-core 和本机 Edge；工作台后端使用 Node.js 自带的 SQLite 模块，无第三方运行时依赖。
 - 公开版请勿写入客户资料或真实经营数据。网页内嵌的所有数据可由访问者读取。
 
@@ -60,5 +60,5 @@ node --experimental-sqlite server.js
 
 - 地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，源自 [Geofabrik 河南提取](https://download.geofabrik.de/asia/china/henan/)。随仓库提供的地图及派生数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 许可。
 - Zhang, Yecheng, Zhao, Huimin & Long, Ying (2025). [CMAB — The World's First National-Scale Multi-Attribute Building Dataset](https://doi.org/10.6084/m9.figshare.27992417), Figshare，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[郑州数据镜像](https://huggingface.co/datasets/DannHiroaki/China-Building-Footprints-CMAB-Mirror)。经坐标转换、筛选、简化、重叠去除和住宅矩形化。地块、地址和楼高均可能有误差。个别地标采用示意模型，见[郑州市应急管理局公开资料](https://yjj.zhengzhou.gov.cn/xsqkx/8324151.jhtml)。
-- map.json 依次为建筑、道路、区域和地点。覆盖郑州市区样本，非完整测绘成果。专题模式压低白模高度以改善可见性。
+- `frontend/map.json` 依次为建筑、道路、区域和地点。覆盖郑州市区样本，非完整测绘成果。专题模式压低白模高度以改善可见性。
 - Three.js r160 使用 [MIT 许可](LICENSE-three.txt)。

@@ -2,4 +2,6 @@ node_modules/
 .data/
 mobile.png
 income.png
+frontend/mobile.png
+frontend/income.png
 .env*

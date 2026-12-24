@@ -11,7 +11,8 @@ const { spawn } = require('node:child_process')
 const { DatabaseSync } = require('node:sqlite')
 const sentiment = require('./sentiment')
 
-const ROOT = __dirname
+const ROOT = path.resolve(__dirname, '..')
+const FRONTEND_ROOT = path.join(ROOT, 'frontend')
 const DATA_DIR = path.join(ROOT, '.data')
 const DB_PATH = path.join(DATA_DIR, 'yingxiao-leida.sqlite')
 const MODEL_CONFIG_PATH = path.join(DATA_DIR, 'model-config.json')
@@ -325,7 +326,7 @@ function excerpt(body, query) {
 }
 
 function seedStaticDocuments() {
-  const load = name => JSON.parse(fs.readFileSync(path.join(ROOT, `${name}.json`), 'utf8'))
+  const load = name => JSON.parse(fs.readFileSync(path.join(FRONTEND_ROOT, `${name}.json`), 'utf8'))
   const [buildings, streets, areas, pois] = load('map')
   const marketRows = load('market')[0]
   const sqm = load('areas')
@@ -724,12 +725,12 @@ async function refreshSource(sourceId) {
 let cachedMapApp = null
 let cachedMapAppGzip = null
 function renderIndex() {
-  return fs.readFileSync(path.join(ROOT, 'template.html'), 'utf8')
+  return fs.readFileSync(path.join(FRONTEND_ROOT, 'template.html'), 'utf8')
     .replace('<!--WORKBENCH-->', '<script src="/workbench.js" defer></script>')
     .replace('/*APP*/', '')
 }
 function renderMapApp() {
-  const read = name => fs.readFileSync(path.join(ROOT, name), 'utf8')
+  const read = name => fs.readFileSync(path.join(FRONTEND_ROOT, name), 'utf8')
   const escapedJson = name => read(`${name}.json`).replace(/</g, '\\u003c')
   const assets = ['map', 'market', 'geometry', 'areas'].map((file, index) => `const ${['data','market','dimensions','sqm'][index]}=${escapedJson(file)};`).join('\n')
   const scripts = read('map.js').replace('/*MARKET*/', () => read('market.js').replace('/*TOPICS*/', () => read('topics.js')))
@@ -1022,7 +1023,7 @@ const requestHandler = async (req, res) => {
       return req.method === 'HEAD' ? res.end() : res.end(body)
     }
     if (url.pathname === '/workbench.js') {
-      const script = fs.readFileSync(path.join(ROOT, 'workbench.js'))
+      const script = fs.readFileSync(path.join(FRONTEND_ROOT, 'workbench.js'))
       res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Content-Length': script.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
       return req.method === 'HEAD' ? res.end() : res.end(script)
     }
