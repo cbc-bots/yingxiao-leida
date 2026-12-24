@@ -34,7 +34,7 @@ function showMetrics(f){
  if(mode&&topic){detail(a,box)}else{
  const shares=[a.u,a.m,a.t].map(n=>n/a.total*100)
  const colors=['#df0c35','#969aa0','#d4d7db']
- box.innerHTML='<div><strong>'+pct(a)+'</strong>联通'+info+'份额　<em>模拟</em></div>'+
+ box.innerHTML='<div><strong>'+pct(a)+'</strong>联通'+info+'份额</div>'+
  '<div class="bar">'+shares.map((n,i)=>'<div style="width:'+n+'%;background:'+colors[i]+'"></div>').join('')+'</div>'+
  '<div class="row">'+shares.map((n,i)=>'<span>'+['联通','移动','电信'][i]+' '+n.toFixed(1)+'%</span>').join('')+'</div>'
  const note=document.createElement('small')

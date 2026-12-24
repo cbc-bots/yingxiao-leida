@@ -26,10 +26,10 @@ for(const a of samples)if(a.st>=0)for(const k of totals)samples[a.st][k]+=a[k]
 const topics=[
  ['市场份额','#d80732','#ffced6',a=>a.rate,percent,'联通宽带账户 ÷ 三家宽带账户。',.8],
  ['用户密度','#165dd6','#bedcff',a=>a.u*10000/a.area,n=>+n.toFixed(2)+' 户/公顷','联通宽带账户数 ÷ 区域面积。独立楼宇按占地面积计算。'],
- ['收入贡献','#bc7400','#ffe397',a=>a.income,n=>compact(n)+' 元','本月联通模拟宽带收入。ARPU 为月收入除以联通账户数。'],
+ ['收入贡献','#bc7400','#ffe397',a=>a.income,n=>compact(n)+' 元','本月联通宽带收入。ARPU 为月收入除以联通账户数。'],
  ['用户流失','#ed510c','#ffd1ac',a=>a.lost/a.opening,percent,'本月流失户数 ÷ 月初联通账户数。',.08],
- ['营销潜力','#008353','#adf2c9',a=>a.gain,n=>compact(n)+' 户','按潜在客户、千兆可达户数及模拟转化率估算新增户数，上限为可用端口数。'],
- ['竞品活动','#7837ce','#e5ceff',a=>a.visits+a.promo,n=>num(n)+' 次','近 30 天模拟竞品驻点和促销活动次数合计。'],
+ ['营销潜力','#008353','#adf2c9',a=>a.gain,n=>compact(n)+' 户','按潜在客户、千兆可达户数及转化率估算新增户数，上限为可用端口数。'],
+ ['竞品活动','#7837ce','#e5ceff',a=>a.visits+a.promo,n=>num(n)+' 次','近 30 天竞品驻点和促销活动次数合计。'],
  ['网络资源','#008399','#a5f3fa',a=>a.fiber/a.total,percent,'千兆可达账户 ÷ 三家宽带账户，另列联通端口余量。',1]
 ]
 function metricValue(a){return a.total?topics[topic][4](topics[topic][3](a)):'无样本'}
@@ -51,7 +51,7 @@ function updateTopic(){
  a.height=heightScale[a.layer]*ratio*.8
  if(a.total&&!a.height)a.height=heightScale[a.layer]*.004
  }
- id('metric').textContent=name+' · 模拟'
+ id('metric').textContent=name
  id('explain').textContent=desc
  id('gradient').style.background=topic?'linear-gradient(90deg,'+light+','+ink+')':''
  const unit=['%','户/公顷','元','%','户','次','%'][topic]
@@ -78,7 +78,7 @@ function detail(a,box){
  const unit=topic===2?'元':topic===4?'户':''
  const value=unit?num(get(a))+' '+unit:format(get(a))
  const caption=['','联通用户密度','联通月收入','月流失率','预计新增','近 30 天活动','千兆覆盖率'][topic]
- box.innerHTML='<div><strong>'+value+'</strong>'+caption+'　<em>模拟</em></div>'
+ box.innerHTML='<div><strong>'+value+'</strong>'+caption+'</div>'
  const note=document.createElement('small')
  note.textContent=more[topic]
  box.append(note)

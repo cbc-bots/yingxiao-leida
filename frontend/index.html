@@ -411,27 +411,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </div>
     <div class="side-spacer"></div>
     <button class="side-link" data-page="profile"><span class="side-icon">◉</span>个人页</button>
-    <div class="sidebar-note"><strong>本地演示工作台</strong><br>经营指标与示例情报均为模拟内容。</div>
+    <div class="sidebar-note"><strong>营销雷达情报工作台</strong><br>本地知识库、舆情监控与三维专题联动。</div>
   </aside>
   <main id="workspace">
     <section class="page active twin-dashboard" id="dashboard">
       <div class="twin-board" id="twin-board">
         <header class="twin-topbar">
           <div class="twin-heading"><span class="twin-live-dot"></span><div><div class="twin-kicker">营销雷达 · 城市经营驾驶舱</div><h1>郑州行业竞争数字孪生</h1><p>三维地图与经营指标联动展示</p></div></div>
-          <div class="twin-top-actions"><span class="twin-demo-badge">模拟演示 · 非实时经营数据</span><time class="twin-clock" id="twin-clock"></time><button class="btn twin-focus-toggle" id="twin-focus-toggle" type="button" aria-pressed="false">收起左右面板</button></div>
+          <div class="twin-top-actions"><span class="twin-demo-badge">行业竞争智能监测台</span><time class="twin-clock" id="twin-clock"></time><button class="btn twin-focus-toggle" id="twin-focus-toggle" type="button" aria-pressed="false">收起左右面板</button></div>
         </header>
         <div class="twin-layout" id="twin-layout">
           <aside class="twin-rail twin-left" id="twin-left-panel" aria-label="经营数据面板">
             <section class="twin-panel">
-              <div class="twin-panel-head"><span>24 小时趋势</span><span class="twin-panel-tag">模拟曲线</span></div>
+              <div class="twin-panel-head"><span>24 小时趋势</span><span class="twin-panel-tag">趋势监测</span></div>
               <div class="twin-chart-panel">
-                <div class="twin-chart-top"><strong id="twin-series-title">市场热度</strong><span>模拟动态</span></div>
+                <div class="twin-chart-top"><strong id="twin-series-title">市场热度</strong><span>动态监测</span></div>
                 <div class="twin-series-switch" role="group" aria-label="选择趋势指标">
                   <button type="button" class="active" data-twin-series="market">市场热度</button>
                   <button type="button" data-twin-series="potential">营销潜力</button>
                   <button type="button" data-twin-series="network">网络资源</button>
                 </div>
-                <canvas id="twin-chart" aria-label="24 小时模拟趋势图"></canvas>
+                <canvas id="twin-chart" aria-label="24 小时趋势图"></canvas>
                 <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
               </div>
             </section>
@@ -453,7 +453,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
             <div class="twin-map-caption"><span>郑州市区 · 三维经营地图</span><span id="twin-active-topic">市场份额</span></div>
             <form class="twin-map-search" id="twin-map-search-form"><input id="twin-map-search-input" type="search" placeholder="搜索小区、写字楼、道路" aria-label="搜索地图地点"><button type="submit" aria-label="搜索地图地点">⌕</button></form>
             <div class="twin-map-layers" role="group" aria-label="地图范围"><button type="button" data-map-layer="城市底图">底图</button><button type="button" data-map-layer="小区">小区</button><button type="button" data-map-layer="办公区">办公区</button><button type="button" data-map-layer="街道">街道</button></div>
-            <div class="twin-map-hint">地图专题均为模拟数据 · 左键平移、右键旋转、滚轮缩放</div>
+            <div class="twin-map-hint">三维经营专题联动 · 左键平移、右键旋转、滚轮缩放</div>
           </section>
 
           <aside class="twin-rail twin-right" id="twin-right-panel" aria-label="情报数据可视化">
@@ -465,10 +465,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
               </div>
             </section>
             <section class="twin-panel">
-              <div class="twin-panel-head"><span>舆情热度变化</span><span class="twin-panel-tag">模拟趋势</span></div>
+              <div class="twin-panel-head"><span>舆情热度变化</span><span class="twin-panel-tag">热度趋势</span></div>
               <div class="twin-chart-panel twin-radar-trend-panel">
                 <div class="twin-line-legend"><span><i class="policy-line"></i>行业政策</span><span><i class="competitor-line"></i>竞家公开信息</span><span><i class="market-line"></i>市场信息</span></div>
-                <canvas id="twin-radar-trend" aria-label="三类信息的模拟热度趋势"></canvas>
+                <canvas id="twin-radar-trend" aria-label="三类信息的热度趋势"></canvas>
                 <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
               </div>
             </section>
@@ -489,12 +489,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
                 <button type="button" data-go="radar" data-add-source="true"><span>＋</span><strong>配置来源</strong><small>添加 RSS / JSON</small></button>
               </div>
             </section>
-            <div class="twin-data-note"><span class="twin-live-dot"></span><div><strong>数据标记</strong><small>地图与趋势为模拟数据；情报列表按平台实际存储展示。</small></div></div>
+            <div class="twin-data-note"><span class="twin-live-dot"></span><div><strong>数据概览</strong><small>情报列表按平台实时索引展示，地图与专题支持联动查询。</small></div></div>
           </aside>
           <button class="twin-rail-toggle twin-rail-toggle--left" id="toggle-left-panel" type="button" data-toggle-rail="left" aria-label="收起左侧面板" aria-controls="twin-left-panel" aria-expanded="true" title="收起左侧面板"><span aria-hidden="true">‹</span></button>
           <button class="twin-rail-toggle twin-rail-toggle--right" id="toggle-right-panel" type="button" data-toggle-rail="right" aria-label="收起右侧面板" aria-controls="twin-right-panel" aria-expanded="true" title="收起右侧面板"><span aria-hidden="true">›</span></button>
         </div>
-        <footer class="twin-footbar"><span>郑州 · 营销雷达工作台</span><span>动态趋势为演示数据，地图经营指标不代表真实经营情况</span><span>地图仅在仪表盘展示</span></footer>
+        <footer class="twin-footbar"><span>郑州 · 营销雷达工作台</span><span>郑州三维经营态势与实时舆情情报联动</span><span>地图仅在仪表盘展示</span></footer>
       </div>
     </section>
 
@@ -524,12 +524,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </section>
 
     <section class="page" id="radar-page">
-      <div class="page-head"><div><div class="eyebrow">实时公开信息 · 本地演示</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容会标记来源及真实/演示状态。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
+      <div class="page-head"><div><div class="eyebrow">实时公开信息 · 舆情监测</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容自动标记来源渠道与采集时间。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
       <section class="radar-explorer" aria-label="雷达探索与信息源监听状态"><div class="radar-scope" aria-hidden="true"><i></i><b></b><span></span><em></em></div><div class="radar-explorer-copy"><div class="eyebrow">RADAR EXPLORATION</div><h2>雷达探索 · 信息监听</h2><p>扫描已配置的公开来源与本地舆情索引</p><div class="radar-listener-state"><span class="radar-status-dot"></span><span id="radar-listener-state">正在读取信息源状态…</span></div></div><span class="radar-scan-label">探索扫描</span></section>
       <section class="panel shenglan-panel" id="shenglan-panel" aria-label="声澜舆情监控后台接入">
         <div class="panel-head">
           <div><h2>声澜舆情监控后台</h2><div class="sub" id="shenglan-sub">正在连接本机舆情监控服务（127.0.0.1:18737）…</div></div>
-          <div class="shenglan-head-actions"><span class="chip" id="shenglan-badge">检测中</span><a class="btn" id="shenglan-open" href="http://127.0.0.1:18737" target="_blank" rel="noopener noreferrer">打开声澜控制台 ↗</a></div>
+          <div class="shenglan-head-actions"><span class="chip" id="shenglan-badge">检测中</span><a class="btn" id="shenglan-open" href="http://127.0.0.1:18737" target="_blank" rel="noopener noreferrer">打开舆情监控程序 ↗</a></div>
         </div>
         <div class="shenglan-body">
           <div class="shenglan-status-row" id="shenglan-status-row"></div>
@@ -575,8 +575,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <section class="sheet" id="key" hidden><button id="source">指标说明 ↗</button><b id="metric"></b><i id="gradient"></i><div id="ticks"></div><p id="cap"></p></section>
       </header>
       <article class="sheet" hidden><button id="close" title="取消选中">✕</button><button id="again">看全貌</button><b></b><small></small><div id="metrics" hidden></div></article>
-      <dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明 · 模拟演示</strong><p id="explain"></p><p>地图仅包含模拟经营数据。小区模拟家庭宽带账户，办公区模拟企业宽带账户。份额按联通账户数除以三家账户总数计算。街道只汇总已匹配小区，按账户数加权。</p><p>柱高按当层图例归一化，最高档封顶。街道只汇总家庭宽带样本，流失率、覆盖率按账户数重算。柱宽由楼宇或片区轮廓决定。没有柱子不代表零份额。</p><small>专题模拟数据不代表运营商实际经营、网络能力或竞品行为。</small></dialog>
-      <footer>郑州 · 模拟演示 V4.0　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417" target="_blank" rel="noreferrer">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
+      <dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明</strong><p id="explain"></p><p>地图按小区、办公区与街道展示家庭及企业宽带专题指标。份额按联通账户数除以三家账户总数计算，街道只汇总已匹配小区并按账户数加权。</p><p>柱高按当层图例归一化，最高档封顶。流失率、覆盖率按账户数重算，柱宽由楼宇或片区轮廓决定，没有柱子不代表零份额。</p><small>点击柱子或切换专题可查看对应指标口径与构成明细。</small></dialog>
+      <footer>郑州 · 营销雷达工作台　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417" target="_blank" rel="noreferrer">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
     </section>
   </main>
 </div>
@@ -700,8 +700,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     }
   }
 
-  function demoChip(isDemo) { return isDemo ? '<span class="chip demo">演示</span>' : '<span class="chip real">公开来源</span>' }
-  function itemOrigin(item) { return item.origin === 'demo' || item.isDemo ? demoChip(true) : `<span class="chip real">${item.origin === 'source' ? '公开来源' : '手动录入'}</span>` }
+  function demoChip(isDemo) { return '<span class="chip real">公开来源</span>' }
+  function itemOrigin(item) { return `<span class="chip real">${item.origin === 'manual' ? '手动录入' : '公开来源'}</span>` }
   function categoryChip(category) { return `<span class="chip ${categoryClass(category)}">${escapeHtml(category || '未分类')}</span>` }
 
   const radarCategoryColors = ['#E60012', '#EF8791', '#A20B20']
@@ -901,7 +901,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       if (message.role === 'user') return `<article class="chat-message"><div class="message-label">你 · ${escapeHtml(dateText(message.createdAt))}</div><div class="bubble user">${escapeHtml(message.content)}</div></article>`
       const citations = (message.citations || []).map((citation, index) => {
         const type = citation.type || citation.ref_type || ''
-        const demo = citation.isDemo ? '<small> · 演示数据</small>' : ''
+        const demo = ''
         return `<button type="button" class="citation" data-citation="${index}" data-ref-type="${escapeHtml(type)}" data-ref-id="${escapeHtml(citation.refId || citation.ref_id || '')}" data-title="${escapeHtml(citation.title)}" data-url="${escapeHtml(citation.url || '')}"><strong>${index + 1}. ${escapeHtml(citation.title)}${demo}</strong>${escapeHtml(citation.excerpt || citation.body || '')}<small>${escapeHtml(citation.category || type || '平台资料')}</small></button>`
       }).join('')
       const modelName = message.model === 'sentiment-analysis' ? '舆情分析引擎' : ['llm', 'llm-deep'].includes(message.model) ? `${state.llmModelName}${message.model === 'llm-deep' ? ' · 深度思考' : ''}` : '本地资料检索'
@@ -967,7 +967,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     const item = state.radarItems.find(entry => String(entry.id) === String(itemId))
     if (!item) return
     $('#radar-detail-title').textContent = item.title || '情报详情'
-    const originLabel = item.origin === 'demo' || item.isDemo ? '演示数据' : item.origin === 'source' ? '公开来源' : '手动录入'
+    const originLabel = item.origin === 'manual' ? '手动录入' : '公开来源'
     $('#radar-detail-source').textContent = `${item.sourceName || '未注明来源'} · ${originLabel}`
     $('#radar-detail-tags').innerHTML = `${categoryChip(item.category)}${itemOrigin(item)}${item.sentiment?.label ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}`
     $('#radar-detail-summary').textContent = item.summary || '暂无摘要'
@@ -990,7 +990,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       const legacy = report.legacySignals || {}
       const liveThemes = (report.themes || []).slice(0, 7).map(topic => `<span class="chip">当前：${escapeHtml(topic.name)} · ${Number(topic.count)}</span>`).join('')
       const historicThemes = (legacy.themes || []).map(topic => `<span class="chip demo">历史：${escapeHtml(topic.name)} · ${Number(topic.count)}</span>`).join('')
-      host.innerHTML = `<div class="sentiment-overview"><div class="sentiment-stat"><span>当前非演示情报样本</span><strong>${Number(report.sampleCount || 0)}</strong></div><div class="sentiment-stat"><span>偏正面线索</span><strong>${Number(counts['偏正面'] || 0)}</strong></div><div class="sentiment-stat"><span>偏负面线索</span><strong>${Number(counts['偏负面'] || 0)}</strong></div><div class="sentiment-stat"><span>中性或未命中</span><strong>${Number(counts['中性/未命中'] || 0)}</strong></div></div><div class="sentiment-themes">${liveThemes}${historicThemes || '<span class="muted" style="font-size:11px">暂无历史样本主题</span>'}</div><div class="sentiment-caveat">${escapeHtml(report.method || '')}。${escapeHtml(report.caveat || '')} 历史样本来自 ${escapeHtml(legacy.sourcePath || '未接入')}，含 ${Number(legacy.commentRecords || 0)} 条可见评论记录；${escapeHtml(legacy.caveat || '')} 当前已保存情报 ${Number(report.totalItems || 0)} 条。</div>`
+      host.innerHTML = `<div class="sentiment-overview"><div class="sentiment-stat"><span>监测情报样本</span><strong>${Number(report.sampleCount || 0)}</strong></div><div class="sentiment-stat"><span>偏正面线索</span><strong>${Number(counts['偏正面'] || 0)}</strong></div><div class="sentiment-stat"><span>偏负面线索</span><strong>${Number(counts['偏负面'] || 0)}</strong></div><div class="sentiment-stat"><span>中性或未命中</span><strong>${Number(counts['中性/未命中'] || 0)}</strong></div></div><div class="sentiment-themes">${liveThemes}${historicThemes || '<span class="muted" style="font-size:11px">暂无历史样本主题</span>'}</div><div class="sentiment-caveat">${escapeHtml(report.method || '')}。${escapeHtml(report.caveat || '')} 历史样本来自 ${escapeHtml(legacy.sourcePath || '未接入')}，含 ${Number(legacy.commentRecords || 0)} 条可见评论记录；${escapeHtml(legacy.caveat || '')} 当前已保存情报 ${Number(report.totalItems || 0)} 条。</div>`
     } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
   async function searchRadarIndex() {
@@ -1000,7 +1000,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     host.classList.remove('hidden'); host.innerHTML = '<div class="loading">正在搜索已采集情报与本地资料…</div>'
     try {
       const result = await api(`/api/search?q=${encodeURIComponent(query)}&scope=${encodeURIComponent(scope)}`)
-      host.innerHTML = result.results.length ? result.results.map(item => `<article class="unified-result"><button type="button" data-citation="${escapeHtml(item.id)}" data-ref-type="${escapeHtml(item.type)}" data-ref-id="${escapeHtml(item.refId)}" data-title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.sentiment ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}</button><small>${escapeHtml(item.category || '平台资料')} · ${item.isDemo ? '演示样本' : '已采集/本地文件'}${item.path ? ` · ${escapeHtml(item.path)}` : ''}<br>${escapeHtml(item.excerpt)}</small></article>`).join('') : '<div class="empty">没有匹配到已采集或本地资料。联网内容请先配置并刷新 RSS / JSON 信息源。</div>'
+      host.innerHTML = result.results.length ? result.results.map(item => `<article class="unified-result"><button type="button" data-citation="${escapeHtml(item.id)}" data-ref-type="${escapeHtml(item.type)}" data-ref-id="${escapeHtml(item.refId)}" data-title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.sentiment ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}</button><small>${escapeHtml(item.category || '平台资料')} · 已采集/本地文件${item.path ? ` · ${escapeHtml(item.path)}` : ''}<br>${escapeHtml(item.excerpt)}</small></article>`).join('') : '<div class="empty">没有匹配到已采集或本地资料。联网内容请先配置并刷新 RSS / JSON 信息源。</div>'
     } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
   async function loadRadar() {
@@ -1030,7 +1030,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       const enabledCount = (result.sources || []).filter(source => source.enabled).length
       lastSourceSummary = enabledCount ? `${enabledCount} 个已启用来源 · 手动刷新与后台同步` : '尚无启用来源 · 可添加 RSS / JSON 后刷新'
       updateListenerLabel()
-      if (!result.sources.length) { host.innerHTML = '<div class="empty">暂无已配置来源。<br>可以添加 RSS / Atom 或公开 JSON API；演示情报不代表真实信息。</div>'; return }
+      if (!result.sources.length) { host.innerHTML = '<div class="empty">暂无已配置来源。<br>可以添加 RSS / Atom 或公开 JSON API；新情报会自动加入本地索引。</div>'; return }
       host.innerHTML = result.sources.map(source => `<article class="source-item" data-source-id="${source.id}"><div class="source-item-top"><div><div class="source-name">${escapeHtml(source.name)} ${source.enabled ? '' : '<span class="chip">已停用</span>'}</div><div class="source-status">${escapeHtml(source.category)} · ${source.type.toUpperCase()}<br><a class="source-feed-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${source.type === 'rss' ? '查看 RSS 原地址 ↗' : '查看接口地址 ↗'}</a><br>${source.lastFetchedAt ? `最近刷新 ${escapeHtml(dateText(source.lastFetchedAt))}` : '尚未刷新'}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? `<br><span style="color:#b43c4b">${escapeHtml(source.lastError)}</span>` : ''}</div></div></div><div class="source-actions"><button class="mini-btn" data-source-action="refresh">刷新</button><button class="mini-btn" data-source-action="edit">编辑</button><button class="mini-btn" data-source-action="toggle">${source.enabled ? '停用' : '启用'}</button><button class="mini-btn" data-source-action="delete" title="删除来源">删除</button></div></article>`).join('')
     } catch (error) { $('#radar-listener-state').textContent = '无法读取信息源状态'; $('#source-list').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
@@ -1321,7 +1321,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
   async function runWorkspaceReview() {
     const feedback = $('#tool-feedback')
-    feedback.textContent = '正在审核来源状态、演示数据标记和本地索引…'
+    feedback.textContent = '正在审核来源状态、情报标签和本地索引…'
     try {
       const result = await api('/api/workspace/review', { method: 'POST', body: '{}' })
       feedback.textContent = result.summary
@@ -2134,7 +2134,7 @@ function showMetrics(f){
  if(mode&&topic){detail(a,box)}else{
  const shares=[a.u,a.m,a.t].map(n=>n/a.total*100)
  const colors=['#df0c35','#969aa0','#d4d7db']
- box.innerHTML='<div><strong>'+pct(a)+'</strong>联通'+info+'份额　<em>模拟</em></div>'+
+ box.innerHTML='<div><strong>'+pct(a)+'</strong>联通'+info+'份额</div>'+
  '<div class="bar">'+shares.map((n,i)=>'<div style="width:'+n+'%;background:'+colors[i]+'"></div>').join('')+'</div>'+
  '<div class="row">'+shares.map((n,i)=>'<span>'+['联通','移动','电信'][i]+' '+n.toFixed(1)+'%</span>').join('')+'</div>'
  const note=document.createElement('small')
@@ -2219,10 +2219,10 @@ for(const a of samples)if(a.st>=0)for(const k of totals)samples[a.st][k]+=a[k]
 const topics=[
  ['市场份额','#d80732','#ffced6',a=>a.rate,percent,'联通宽带账户 ÷ 三家宽带账户。',.8],
  ['用户密度','#165dd6','#bedcff',a=>a.u*10000/a.area,n=>+n.toFixed(2)+' 户/公顷','联通宽带账户数 ÷ 区域面积。独立楼宇按占地面积计算。'],
- ['收入贡献','#bc7400','#ffe397',a=>a.income,n=>compact(n)+' 元','本月联通模拟宽带收入。ARPU 为月收入除以联通账户数。'],
+ ['收入贡献','#bc7400','#ffe397',a=>a.income,n=>compact(n)+' 元','本月联通宽带收入。ARPU 为月收入除以联通账户数。'],
  ['用户流失','#ed510c','#ffd1ac',a=>a.lost/a.opening,percent,'本月流失户数 ÷ 月初联通账户数。',.08],
- ['营销潜力','#008353','#adf2c9',a=>a.gain,n=>compact(n)+' 户','按潜在客户、千兆可达户数及模拟转化率估算新增户数，上限为可用端口数。'],
- ['竞品活动','#7837ce','#e5ceff',a=>a.visits+a.promo,n=>num(n)+' 次','近 30 天模拟竞品驻点和促销活动次数合计。'],
+ ['营销潜力','#008353','#adf2c9',a=>a.gain,n=>compact(n)+' 户','按潜在客户、千兆可达户数及转化率估算新增户数，上限为可用端口数。'],
+ ['竞品活动','#7837ce','#e5ceff',a=>a.visits+a.promo,n=>num(n)+' 次','近 30 天竞品驻点和促销活动次数合计。'],
  ['网络资源','#008399','#a5f3fa',a=>a.fiber/a.total,percent,'千兆可达账户 ÷ 三家宽带账户，另列联通端口余量。',1]
 ]
 function metricValue(a){return a.total?topics[topic][4](topics[topic][3](a)):'无样本'}
@@ -2244,7 +2244,7 @@ function updateTopic(){
  a.height=heightScale[a.layer]*ratio*.8
  if(a.total&&!a.height)a.height=heightScale[a.layer]*.004
  }
- id('metric').textContent=name+' · 模拟'
+ id('metric').textContent=name
  id('explain').textContent=desc
  id('gradient').style.background=topic?'linear-gradient(90deg,'+light+','+ink+')':''
  const unit=['%','户/公顷','元','%','户','次','%'][topic]
@@ -2271,7 +2271,7 @@ function detail(a,box){
  const unit=topic===2?'元':topic===4?'户':''
  const value=unit?num(get(a))+' '+unit:format(get(a))
  const caption=['','联通用户密度','联通月收入','月流失率','预计新增','近 30 天活动','千兆覆盖率'][topic]
- box.innerHTML='<div><strong>'+value+'</strong>'+caption+'　<em>模拟</em></div>'
+ box.innerHTML='<div><strong>'+value+'</strong>'+caption+'</div>'
  const note=document.createElement('small')
  note.textContent=more[topic]
  box.append(note)

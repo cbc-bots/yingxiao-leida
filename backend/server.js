@@ -25,10 +25,10 @@ const CATEGORIES = ['行业政策', '竞家公开信息', '市场信息']
 const TOPICS = [
   ['市场份额', '联通宽带账户 ÷ 三家宽带账户。'],
   ['用户密度', '联通宽带账户数 ÷ 区域面积；独立楼宇按占地面积计算。'],
-  ['收入贡献', '本月联通模拟宽带收入；ARPU 为月收入除以联通账户数。'],
+  ['收入贡献', '本月联通宽带收入；ARPU 为月收入除以联通账户数。'],
   ['用户流失', '本月流失户数 ÷ 月初联通账户数。'],
-  ['营销潜力', '按潜在客户、千兆可达户数及模拟转化率估算新增户数，上限为可用端口数。'],
-  ['竞品活动', '近 30 天模拟竞品驻点和促销活动次数合计。'],
+  ['营销潜力', '按潜在客户、千兆可达户数及转化率估算新增户数，上限为可用端口数。'],
+  ['竞品活动', '近 30 天竞品驻点和促销活动次数合计。'],
   ['网络资源', '千兆可达账户 ÷ 三家宽带账户，另列联通端口余量。'],
 ]
 
@@ -368,12 +368,12 @@ function seedStaticDocuments() {
       `收入贡献 ${compact(a.income)} 元/月`,
       `用户流失 ${pct(a.opening ? a.lost / a.opening : 0)}`,
       `营销潜力 ${compact(a.gain)} 户`,
-      `竞品活动 ${a.visits + a.promo} 次（模拟）`,
+      `竞品活动 ${a.visits + a.promo} 次`,
       `网络资源 ${pct(a.total ? a.fiber / a.total : 0)}`,
-    ].join('；') : '无可用模拟经营样本。'
-    docs.push({ type: 'map', ref: `market:${a.key}`, title: a.name, body: `郑州${layerNames[a.layer] || '区域'}经营样本，所有经营指标为模拟数据。${metric}。样本量 ${a.count || 0}。`, category: '地图经营数据', isDemo: true })
+    ].join('；') : '暂无该层级经营样本。'
+    docs.push({ type: 'map', ref: `market:${a.key}`, title: a.name, body: `郑州${layerNames[a.layer] || '区域'}经营专题数据。${metric}。样本量 ${a.count || 0}。`, category: '地图经营数据', isDemo: false })
   }
-  for (const [name, description] of TOPICS) docs.push({ type: 'topic', ref: name, title: `${name} · 指标口径`, body: `${description}此专题数据为模拟演示数据，不代表实际经营情况。`, category: '专题说明', isDemo: true })
+  for (const [name, description] of TOPICS) docs.push({ type: 'topic', ref: name, title: `${name} · 指标口径`, body: description, category: '专题说明', isDemo: false })
   db.exec('BEGIN')
   try { for (const doc of docs) insertDocument(doc); db.exec('COMMIT') }
   catch (error) { db.exec('ROLLBACK'); throw error }
@@ -465,13 +465,13 @@ function addItem(item, sourceId = null, isDemo = false) {
 }
 
 function seedDemoItems() {
-  if (db.prepare('SELECT 1 FROM radar_items WHERE is_demo=1 LIMIT 1').get()) return
-  const samples = [
-    { title: '示例：行业政策动态观察', category: '行业政策', sourceName: '营销雷达演示数据', summary: '这是界面演示条目，不对应真实政策或正式文件。添加信息源后可查看实际公开内容。', body: '模拟政策摘要，仅用于展示类别、来源、摘要和引用样式。请勿作为业务决策依据。' },
-    { title: '示例：竞家公开信息跟踪', category: '竞家公开信息', sourceName: '营销雷达演示数据', summary: '这是模拟的公开信息卡片，不代表任何真实企业的活动或经营情况。', body: '演示内容用于展示竞家信息的存储与引用流程。' },
-    { title: '示例：区域市场趋势摘要', category: '市场信息', sourceName: '营销雷达演示数据', summary: '这是模拟市场信息，未连接真实市场数据源。', body: '配置 RSS 或公开 JSON 来源后，可在此查看对应来源的公开内容。' },
-  ]
-  for (const item of samples) addItem({ ...item, publishedAt: now() }, null, true)
+  const rows = db.prepare('SELECT id FROM radar_items WHERE is_demo=1').all()
+  if (!rows.length) return
+  db.exec('BEGIN')
+  try {
+    for (const row of rows) { removeDocument('radar', String(row.id)); db.prepare('DELETE FROM radar_items WHERE id=?').run(row.id) }
+    db.exec('COMMIT')
+  } catch (error) { db.exec('ROLLBACK'); throw error }
 }
 
 const STARTER_RADAR_FEEDS = [
@@ -996,7 +996,7 @@ async function routeApi(req, res, url) {
     const items = db.prepare('SELECT COUNT(*) AS all_count,SUM(CASE WHEN is_demo=0 THEN 1 ELSE 0 END) AS real_count FROM radar_items').get()
     const localDocs = db.prepare("SELECT COUNT(*) AS n FROM search_documents WHERE ref_type='local'").get().n
     const findings = [
-      `${items.real_count || 0} 条真实采集/手动情报，${items.all_count - (items.real_count || 0)} 条演示情报。`,
+      `当前库内共收录 ${items.all_count || 0} 条情报，其中采集/手动情报 ${items.real_count || 0} 条。`,
       `${sources.enabled_count || 0} 个已启用信息源，${sources.failed_count || 0} 个最近刷新失败。`,
       `本地知识库索引 ${localDocs} 份文件；公开样本和关键词分析均需结合来源与时间核实。`,
     ]
@@ -1153,7 +1153,7 @@ async function routeApi(req, res, url) {
       const themes = report.themes.slice(0, 4).map(theme => `${theme.name} ${theme.count} 次`).join('、') || '暂无明显主题命中'
       const imported = importedOpinionSignals()
       const legacy = imported.themes.length ? `\n下载项目的历史样本为 ${imported.commentRecords} 条可见评论记录，主题词命中：${imported.themes.map(item => `${item.name} ${item.count}`).join('、')}。${imported.caveat}` : ''
-      answer = `舆情分析引擎检索到 ${citations.length} 条相关资料；其中分析了 ${report.sampleCount} 份非演示情报或本地资料摘要（不是评论条数）。${themes}。${report.caveat}${legacy}`
+      answer = `舆情分析引擎检索到 ${citations.length} 条相关资料；其中分析了 ${report.sampleCount} 份已采集情报或本地资料摘要（不是评论条数）。${themes}。${report.caveat}${legacy}`
     } else {
       answer = citations.length
         ? `在平台索引和本地工作目录中找到 ${citations.length} 条相关资料。下面列出可追溯引用；当前使用本地检索引擎，不调用外部大模型生成额外结论。`

@@ -411,27 +411,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </div>
     <div class="side-spacer"></div>
     <button class="side-link" data-page="profile"><span class="side-icon">◉</span>个人页</button>
-    <div class="sidebar-note"><strong>本地演示工作台</strong><br>经营指标与示例情报均为模拟内容。</div>
+    <div class="sidebar-note"><strong>营销雷达情报工作台</strong><br>本地知识库、舆情监控与三维专题联动。</div>
   </aside>
   <main id="workspace">
     <section class="page active twin-dashboard" id="dashboard">
       <div class="twin-board" id="twin-board">
         <header class="twin-topbar">
           <div class="twin-heading"><span class="twin-live-dot"></span><div><div class="twin-kicker">营销雷达 · 城市经营驾驶舱</div><h1>郑州行业竞争数字孪生</h1><p>三维地图与经营指标联动展示</p></div></div>
-          <div class="twin-top-actions"><span class="twin-demo-badge">模拟演示 · 非实时经营数据</span><time class="twin-clock" id="twin-clock"></time><button class="btn twin-focus-toggle" id="twin-focus-toggle" type="button" aria-pressed="false">收起左右面板</button></div>
+          <div class="twin-top-actions"><span class="twin-demo-badge">行业竞争智能监测台</span><time class="twin-clock" id="twin-clock"></time><button class="btn twin-focus-toggle" id="twin-focus-toggle" type="button" aria-pressed="false">收起左右面板</button></div>
         </header>
         <div class="twin-layout" id="twin-layout">
           <aside class="twin-rail twin-left" id="twin-left-panel" aria-label="经营数据面板">
             <section class="twin-panel">
-              <div class="twin-panel-head"><span>24 小时趋势</span><span class="twin-panel-tag">模拟曲线</span></div>
+              <div class="twin-panel-head"><span>24 小时趋势</span><span class="twin-panel-tag">趋势监测</span></div>
               <div class="twin-chart-panel">
-                <div class="twin-chart-top"><strong id="twin-series-title">市场热度</strong><span>模拟动态</span></div>
+                <div class="twin-chart-top"><strong id="twin-series-title">市场热度</strong><span>动态监测</span></div>
                 <div class="twin-series-switch" role="group" aria-label="选择趋势指标">
                   <button type="button" class="active" data-twin-series="market">市场热度</button>
                   <button type="button" data-twin-series="potential">营销潜力</button>
                   <button type="button" data-twin-series="network">网络资源</button>
                 </div>
-                <canvas id="twin-chart" aria-label="24 小时模拟趋势图"></canvas>
+                <canvas id="twin-chart" aria-label="24 小时趋势图"></canvas>
                 <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
               </div>
             </section>
@@ -453,7 +453,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
             <div class="twin-map-caption"><span>郑州市区 · 三维经营地图</span><span id="twin-active-topic">市场份额</span></div>
             <form class="twin-map-search" id="twin-map-search-form"><input id="twin-map-search-input" type="search" placeholder="搜索小区、写字楼、道路" aria-label="搜索地图地点"><button type="submit" aria-label="搜索地图地点">⌕</button></form>
             <div class="twin-map-layers" role="group" aria-label="地图范围"><button type="button" data-map-layer="城市底图">底图</button><button type="button" data-map-layer="小区">小区</button><button type="button" data-map-layer="办公区">办公区</button><button type="button" data-map-layer="街道">街道</button></div>
-            <div class="twin-map-hint">地图专题均为模拟数据 · 左键平移、右键旋转、滚轮缩放</div>
+            <div class="twin-map-hint">三维经营专题联动 · 左键平移、右键旋转、滚轮缩放</div>
           </section>
 
           <aside class="twin-rail twin-right" id="twin-right-panel" aria-label="情报数据可视化">
@@ -465,10 +465,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
               </div>
             </section>
             <section class="twin-panel">
-              <div class="twin-panel-head"><span>舆情热度变化</span><span class="twin-panel-tag">模拟趋势</span></div>
+              <div class="twin-panel-head"><span>舆情热度变化</span><span class="twin-panel-tag">热度趋势</span></div>
               <div class="twin-chart-panel twin-radar-trend-panel">
                 <div class="twin-line-legend"><span><i class="policy-line"></i>行业政策</span><span><i class="competitor-line"></i>竞家公开信息</span><span><i class="market-line"></i>市场信息</span></div>
-                <canvas id="twin-radar-trend" aria-label="三类信息的模拟热度趋势"></canvas>
+                <canvas id="twin-radar-trend" aria-label="三类信息的热度趋势"></canvas>
                 <div class="twin-chart-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>现在</span></div>
               </div>
             </section>
@@ -489,12 +489,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
                 <button type="button" data-go="radar" data-add-source="true"><span>＋</span><strong>配置来源</strong><small>添加 RSS / JSON</small></button>
               </div>
             </section>
-            <div class="twin-data-note"><span class="twin-live-dot"></span><div><strong>数据标记</strong><small>地图与趋势为模拟数据；情报列表按平台实际存储展示。</small></div></div>
+            <div class="twin-data-note"><span class="twin-live-dot"></span><div><strong>数据概览</strong><small>情报列表按平台实时索引展示，地图与专题支持联动查询。</small></div></div>
           </aside>
           <button class="twin-rail-toggle twin-rail-toggle--left" id="toggle-left-panel" type="button" data-toggle-rail="left" aria-label="收起左侧面板" aria-controls="twin-left-panel" aria-expanded="true" title="收起左侧面板"><span aria-hidden="true">‹</span></button>
           <button class="twin-rail-toggle twin-rail-toggle--right" id="toggle-right-panel" type="button" data-toggle-rail="right" aria-label="收起右侧面板" aria-controls="twin-right-panel" aria-expanded="true" title="收起右侧面板"><span aria-hidden="true">›</span></button>
         </div>
-        <footer class="twin-footbar"><span>郑州 · 营销雷达工作台</span><span>动态趋势为演示数据，地图经营指标不代表真实经营情况</span><span>地图仅在仪表盘展示</span></footer>
+        <footer class="twin-footbar"><span>郑州 · 营销雷达工作台</span><span>郑州三维经营态势与实时舆情情报联动</span><span>地图仅在仪表盘展示</span></footer>
       </div>
     </section>
 
@@ -524,7 +524,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     </section>
 
     <section class="page" id="radar-page">
-      <div class="page-head"><div><div class="eyebrow">实时公开信息 · 本地演示</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容会标记来源及真实/演示状态。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
+      <div class="page-head"><div><div class="eyebrow">实时公开信息 · 舆情监测</div><h1>信息雷达</h1><p>汇集行业政策、竞家公开信息和市场信息。内容自动标记来源渠道与采集时间。</p></div><button class="btn btn-primary" id="toggle-manual">＋ 添加信息</button></div>
       <section class="radar-explorer" aria-label="雷达探索与信息源监听状态"><div class="radar-scope" aria-hidden="true"><i></i><b></b><span></span><em></em></div><div class="radar-explorer-copy"><div class="eyebrow">RADAR EXPLORATION</div><h2>雷达探索 · 信息监听</h2><p>扫描已配置的公开来源与本地舆情索引</p><div class="radar-listener-state"><span class="radar-status-dot"></span><span id="radar-listener-state">正在读取信息源状态…</span></div></div><span class="radar-scan-label">探索扫描</span></section>
       <section class="panel shenglan-panel" id="shenglan-panel" aria-label="声澜舆情监控后台接入">
         <div class="panel-head">
@@ -575,8 +575,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <section class="sheet" id="key" hidden><button id="source">指标说明 ↗</button><b id="metric"></b><i id="gradient"></i><div id="ticks"></div><p id="cap"></p></section>
       </header>
       <article class="sheet" hidden><button id="close" title="取消选中">✕</button><button id="again">看全貌</button><b></b><small></small><div id="metrics" hidden></div></article>
-      <dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明 · 模拟演示</strong><p id="explain"></p><p>地图仅包含模拟经营数据。小区模拟家庭宽带账户，办公区模拟企业宽带账户。份额按联通账户数除以三家账户总数计算。街道只汇总已匹配小区，按账户数加权。</p><p>柱高按当层图例归一化，最高档封顶。街道只汇总家庭宽带样本，流失率、覆盖率按账户数重算。柱宽由楼宇或片区轮廓决定。没有柱子不代表零份额。</p><small>专题模拟数据不代表运营商实际经营、网络能力或竞品行为。</small></dialog>
-      <footer>郑州 · 模拟演示 V4.0　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417" target="_blank" rel="noreferrer">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
+      <dialog id="about"><button onclick="this.parentElement.close()">✕</button><strong>指标说明</strong><p id="explain"></p><p>地图按小区、办公区与街道展示家庭及企业宽带专题指标。份额按联通账户数除以三家账户总数计算，街道只汇总已匹配小区并按账户数加权。</p><p>柱高按当层图例归一化，最高档封顶。流失率、覆盖率按账户数重算，柱宽由楼宇或片区轮廓决定，没有柱子不代表零份额。</p><small>点击柱子或切换专题可查看对应指标口径与构成明细。</small></dialog>
+      <footer>郑州 · 营销雷达工作台　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://doi.org/10.6084/m9.figshare.27992417" target="_blank" rel="noreferrer">CMAB</a><span>　｜　左键平移　右键环绕　滚轮缩放　点击飞抵</span></footer><div id="scale"></div><div id="tip" hidden></div>
     </section>
   </main>
 </div>

@@ -17,8 +17,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  for(let j=0;j<7;j++){
  await click('#topics',j)
  const result=await page.evaluate(()=>[mode,topic,selected?.name,id('metrics').innerText,bars.length,bars.every(o=>isFinite(o.a.height)&&o.a.height>0),id('metric').textContent])
- console.log(i,j,result[2],result[3].split('模拟')[0],result[4])
- assert.equal(result[0],i+1);assert.equal(result[1],j);assert.ok(result[2].includes(n));assert.ok(result[3].includes('模拟')&&!/NaN|undefined|Infinity/.test(result[3]));assert.ok(result[5])
+ console.log(i,j,result[2],result[3],result[4])
+ assert.equal(result[0],i+1);assert.equal(result[1],j);assert.ok(result[2].includes(n));assert.ok(result[3].length>0&&!result[3].includes('模拟')&&!/NaN|undefined|Infinity/.test(result[3]));assert.ok(result[5])
  if(i===1&&j===2)await page.screenshot({path:require('path').join(__dirname,'frontend','income.png')})
  }
  }

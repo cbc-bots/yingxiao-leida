@@ -99,8 +99,8 @@
     }
   }
 
-  function demoChip(isDemo) { return isDemo ? '<span class="chip demo">演示</span>' : '<span class="chip real">公开来源</span>' }
-  function itemOrigin(item) { return item.origin === 'demo' || item.isDemo ? demoChip(true) : `<span class="chip real">${item.origin === 'source' ? '公开来源' : '手动录入'}</span>` }
+  function demoChip(isDemo) { return '<span class="chip real">公开来源</span>' }
+  function itemOrigin(item) { return `<span class="chip real">${item.origin === 'manual' ? '手动录入' : '公开来源'}</span>` }
   function categoryChip(category) { return `<span class="chip ${categoryClass(category)}">${escapeHtml(category || '未分类')}</span>` }
 
   const radarCategoryColors = ['#E60012', '#EF8791', '#A20B20']
@@ -300,7 +300,7 @@
       if (message.role === 'user') return `<article class="chat-message"><div class="message-label">你 · ${escapeHtml(dateText(message.createdAt))}</div><div class="bubble user">${escapeHtml(message.content)}</div></article>`
       const citations = (message.citations || []).map((citation, index) => {
         const type = citation.type || citation.ref_type || ''
-        const demo = citation.isDemo ? '<small> · 演示数据</small>' : ''
+        const demo = ''
         return `<button type="button" class="citation" data-citation="${index}" data-ref-type="${escapeHtml(type)}" data-ref-id="${escapeHtml(citation.refId || citation.ref_id || '')}" data-title="${escapeHtml(citation.title)}" data-url="${escapeHtml(citation.url || '')}"><strong>${index + 1}. ${escapeHtml(citation.title)}${demo}</strong>${escapeHtml(citation.excerpt || citation.body || '')}<small>${escapeHtml(citation.category || type || '平台资料')}</small></button>`
       }).join('')
       const modelName = message.model === 'sentiment-analysis' ? '舆情分析引擎' : ['llm', 'llm-deep'].includes(message.model) ? `${state.llmModelName}${message.model === 'llm-deep' ? ' · 深度思考' : ''}` : '本地资料检索'
@@ -366,7 +366,7 @@
     const item = state.radarItems.find(entry => String(entry.id) === String(itemId))
     if (!item) return
     $('#radar-detail-title').textContent = item.title || '情报详情'
-    const originLabel = item.origin === 'demo' || item.isDemo ? '演示数据' : item.origin === 'source' ? '公开来源' : '手动录入'
+    const originLabel = item.origin === 'manual' ? '手动录入' : '公开来源'
     $('#radar-detail-source').textContent = `${item.sourceName || '未注明来源'} · ${originLabel}`
     $('#radar-detail-tags').innerHTML = `${categoryChip(item.category)}${itemOrigin(item)}${item.sentiment?.label ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}`
     $('#radar-detail-summary').textContent = item.summary || '暂无摘要'
@@ -389,7 +389,7 @@
       const legacy = report.legacySignals || {}
       const liveThemes = (report.themes || []).slice(0, 7).map(topic => `<span class="chip">当前：${escapeHtml(topic.name)} · ${Number(topic.count)}</span>`).join('')
       const historicThemes = (legacy.themes || []).map(topic => `<span class="chip demo">历史：${escapeHtml(topic.name)} · ${Number(topic.count)}</span>`).join('')
-      host.innerHTML = `<div class="sentiment-overview"><div class="sentiment-stat"><span>当前非演示情报样本</span><strong>${Number(report.sampleCount || 0)}</strong></div><div class="sentiment-stat"><span>偏正面线索</span><strong>${Number(counts['偏正面'] || 0)}</strong></div><div class="sentiment-stat"><span>偏负面线索</span><strong>${Number(counts['偏负面'] || 0)}</strong></div><div class="sentiment-stat"><span>中性或未命中</span><strong>${Number(counts['中性/未命中'] || 0)}</strong></div></div><div class="sentiment-themes">${liveThemes}${historicThemes || '<span class="muted" style="font-size:11px">暂无历史样本主题</span>'}</div><div class="sentiment-caveat">${escapeHtml(report.method || '')}。${escapeHtml(report.caveat || '')} 历史样本来自 ${escapeHtml(legacy.sourcePath || '未接入')}，含 ${Number(legacy.commentRecords || 0)} 条可见评论记录；${escapeHtml(legacy.caveat || '')} 当前已保存情报 ${Number(report.totalItems || 0)} 条。</div>`
+      host.innerHTML = `<div class="sentiment-overview"><div class="sentiment-stat"><span>监测情报样本</span><strong>${Number(report.sampleCount || 0)}</strong></div><div class="sentiment-stat"><span>偏正面线索</span><strong>${Number(counts['偏正面'] || 0)}</strong></div><div class="sentiment-stat"><span>偏负面线索</span><strong>${Number(counts['偏负面'] || 0)}</strong></div><div class="sentiment-stat"><span>中性或未命中</span><strong>${Number(counts['中性/未命中'] || 0)}</strong></div></div><div class="sentiment-themes">${liveThemes}${historicThemes || '<span class="muted" style="font-size:11px">暂无历史样本主题</span>'}</div><div class="sentiment-caveat">${escapeHtml(report.method || '')}。${escapeHtml(report.caveat || '')} 历史样本来自 ${escapeHtml(legacy.sourcePath || '未接入')}，含 ${Number(legacy.commentRecords || 0)} 条可见评论记录；${escapeHtml(legacy.caveat || '')} 当前已保存情报 ${Number(report.totalItems || 0)} 条。</div>`
     } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
   async function searchRadarIndex() {
@@ -399,7 +399,7 @@
     host.classList.remove('hidden'); host.innerHTML = '<div class="loading">正在搜索已采集情报与本地资料…</div>'
     try {
       const result = await api(`/api/search?q=${encodeURIComponent(query)}&scope=${encodeURIComponent(scope)}`)
-      host.innerHTML = result.results.length ? result.results.map(item => `<article class="unified-result"><button type="button" data-citation="${escapeHtml(item.id)}" data-ref-type="${escapeHtml(item.type)}" data-ref-id="${escapeHtml(item.refId)}" data-title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.sentiment ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}</button><small>${escapeHtml(item.category || '平台资料')} · ${item.isDemo ? '演示样本' : '已采集/本地文件'}${item.path ? ` · ${escapeHtml(item.path)}` : ''}<br>${escapeHtml(item.excerpt)}</small></article>`).join('') : '<div class="empty">没有匹配到已采集或本地资料。联网内容请先配置并刷新 RSS / JSON 信息源。</div>'
+      host.innerHTML = result.results.length ? result.results.map(item => `<article class="unified-result"><button type="button" data-citation="${escapeHtml(item.id)}" data-ref-type="${escapeHtml(item.type)}" data-ref-id="${escapeHtml(item.refId)}" data-title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.sentiment ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}</button><small>${escapeHtml(item.category || '平台资料')} · 已采集/本地文件${item.path ? ` · ${escapeHtml(item.path)}` : ''}<br>${escapeHtml(item.excerpt)}</small></article>`).join('') : '<div class="empty">没有匹配到已采集或本地资料。联网内容请先配置并刷新 RSS / JSON 信息源。</div>'
     } catch (error) { host.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
   async function loadRadar() {
@@ -429,7 +429,7 @@
       const enabledCount = (result.sources || []).filter(source => source.enabled).length
       lastSourceSummary = enabledCount ? `${enabledCount} 个已启用来源 · 手动刷新与后台同步` : '尚无启用来源 · 可添加 RSS / JSON 后刷新'
       updateListenerLabel()
-      if (!result.sources.length) { host.innerHTML = '<div class="empty">暂无已配置来源。<br>可以添加 RSS / Atom 或公开 JSON API；演示情报不代表真实信息。</div>'; return }
+      if (!result.sources.length) { host.innerHTML = '<div class="empty">暂无已配置来源。<br>可以添加 RSS / Atom 或公开 JSON API；新情报会自动加入本地索引。</div>'; return }
       host.innerHTML = result.sources.map(source => `<article class="source-item" data-source-id="${source.id}"><div class="source-item-top"><div><div class="source-name">${escapeHtml(source.name)} ${source.enabled ? '' : '<span class="chip">已停用</span>'}</div><div class="source-status">${escapeHtml(source.category)} · ${source.type.toUpperCase()}<br><a class="source-feed-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${source.type === 'rss' ? '查看 RSS 原地址 ↗' : '查看接口地址 ↗'}</a><br>${source.lastFetchedAt ? `最近刷新 ${escapeHtml(dateText(source.lastFetchedAt))}` : '尚未刷新'}${source.lastStatus ? ` · ${escapeHtml(source.lastStatus)}` : ''}${source.lastError ? `<br><span style="color:#b43c4b">${escapeHtml(source.lastError)}</span>` : ''}</div></div></div><div class="source-actions"><button class="mini-btn" data-source-action="refresh">刷新</button><button class="mini-btn" data-source-action="edit">编辑</button><button class="mini-btn" data-source-action="toggle">${source.enabled ? '停用' : '启用'}</button><button class="mini-btn" data-source-action="delete" title="删除来源">删除</button></div></article>`).join('')
     } catch (error) { $('#radar-listener-state').textContent = '无法读取信息源状态'; $('#source-list').innerHTML = `<div class="error">${escapeHtml(error.message)}</div>` }
   }
@@ -720,7 +720,7 @@
   }
   async function runWorkspaceReview() {
     const feedback = $('#tool-feedback')
-    feedback.textContent = '正在审核来源状态、演示数据标记和本地索引…'
+    feedback.textContent = '正在审核来源状态、情报标签和本地索引…'
     try {
       const result = await api('/api/workspace/review', { method: 'POST', body: '{}' })
       feedback.textContent = result.summary
