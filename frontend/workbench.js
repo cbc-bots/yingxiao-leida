@@ -102,6 +102,7 @@
   function demoChip(isDemo) { return '<span class="chip real">公开来源</span>' }
   function itemOrigin(item) { return `<span class="chip real">${item.origin === 'manual' ? '手动录入' : '公开来源'}</span>` }
   function categoryChip(category) { return `<span class="chip ${categoryClass(category)}">${escapeHtml(category || '未分类')}</span>` }
+  function platformChip(item) { return /抖音/.test(item.sourceName || '') ? '<span class="chip">短视频 · 抖音</span>' : '' }
 
   const radarCategoryColors = ['#E60012', '#EF8791', '#A20B20']
   let latestDashboardData = null
@@ -357,7 +358,7 @@
     host.innerHTML = result.items.map(item => {
       const tone = item.sentiment?.label === '偏正面' ? 'positive' : item.sentiment?.label === '偏负面' ? 'negative' : ''
       const summary = item.summary || item.body || '暂无摘要'
-      return `<article class="radar-entry" id="radar-item-${escapeHtml(item.id)}" data-radar-entry="${escapeHtml(item.id)}" tabindex="0" aria-label="${escapeHtml(item.title)}，悬停查看概要，双击查看详情"><div class="radar-entry-heading"><h3>${escapeHtml(item.title)}</h3><span class="radar-entry-open-hint">双击查看详情</span></div><div class="radar-entry-tags">${categoryChip(item.category)}${itemOrigin(item)}</div><div class="radar-entry-summary"><strong>信息概要</strong><span>${escapeHtml(summary)}</span><div class="radar-entry-tags radar-entry-detail-tags"><span class="chip radar-source-chip">来源：${escapeHtml(item.sourceName || '未注明来源')}</span><span class="sentiment-label ${tone}">${escapeHtml(item.sentiment?.label || '待分析')}</span></div><div class="radar-entry-meta"><span>发布 ${escapeHtml(dateText(item.publishedAt))}</span><span>采集 ${escapeHtml(dateText(item.collectedAt))}</span></div><small>双击词条可查看正文并跳转原文</small></div></article>`
+      return `<article class="radar-entry" id="radar-item-${escapeHtml(item.id)}" data-radar-entry="${escapeHtml(item.id)}" tabindex="0" aria-label="${escapeHtml(item.title)}，悬停查看概要，双击查看详情"><div class="radar-entry-heading"><h3>${escapeHtml(item.title)}</h3><span class="radar-entry-open-hint">双击查看详情</span></div><div class="radar-entry-tags">${categoryChip(item.category)}${platformChip(item)}${itemOrigin(item)}</div><div class="radar-entry-summary"><strong>信息概要</strong><span>${escapeHtml(summary)}</span><div class="radar-entry-tags radar-entry-detail-tags"><span class="chip radar-source-chip">来源：${escapeHtml(item.sourceName || '未注明来源')}</span><span class="sentiment-label ${tone}">${escapeHtml(item.sentiment?.label || '待分析')}</span></div><div class="radar-entry-meta"><span>发布 ${escapeHtml(dateText(item.publishedAt))}</span><span>采集 ${escapeHtml(dateText(item.collectedAt))}</span></div><small>双击词条可查看正文并跳转原文</small></div></article>`
     }).join('')
     const pagination = $('#radar-pagination')
     pagination.innerHTML = `<button class="mini-btn" data-radar-page="${Math.max(1, result.page - 1)}" ${result.page <= 1 ? 'disabled' : ''}>← 上一页</button><span>第 ${result.page} / ${Math.max(1, result.pages)} 页 · 共 ${result.total} 条</span><button class="mini-btn" data-radar-page="${Math.min(result.pages || 1, result.page + 1)}" ${result.page >= result.pages ? 'disabled' : ''}>下一页 →</button>`
@@ -368,7 +369,7 @@
     $('#radar-detail-title').textContent = item.title || '情报详情'
     const originLabel = item.origin === 'manual' ? '手动录入' : '公开来源'
     $('#radar-detail-source').textContent = `${item.sourceName || '未注明来源'} · ${originLabel}`
-    $('#radar-detail-tags').innerHTML = `${categoryChip(item.category)}${itemOrigin(item)}${item.sentiment?.label ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}`
+    $('#radar-detail-tags').innerHTML = `${categoryChip(item.category)}${platformChip(item)}${itemOrigin(item)}${item.sentiment?.label ? `<span class="sentiment-label">${escapeHtml(item.sentiment.label)}</span>` : ''}`
     $('#radar-detail-summary').textContent = item.summary || '暂无摘要'
     $('#radar-detail-content').textContent = item.body || item.summary || '暂无正文'
     $('#radar-detail-times').textContent = `发布时间：${dateText(item.publishedAt)}　·　采集时间：${dateText(item.collectedAt)}`

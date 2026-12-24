@@ -77,6 +77,8 @@ function mapEntry(raw = {}) {
   const publishedAt = /^\d{4}-\d{2}-\d{2}/.test(dateText) ? dateText.slice(0, 10) : ''
   const info = String(raw.info || raw.summary || '')
   const meta = [`来源渠道：${src}`, `标签：${raw.tag || '未标注'}`]
+  if (raw.author) meta.push(`账号：${raw.author}`)
+  if (raw.area) meta.push(`地域：${raw.area}`)
   if (raw.topic) meta.push(`主题：${raw.topic}`)
   if (raw.query) meta.push(`监测关键词：${raw.query}`)
   if (raw.date) meta.push(`原始日期：${raw.date}`)
